@@ -1,0 +1,34 @@
+# ----------------------------------------------------------------------
+# 1. IGNORAR CÓDIGO FUENTE Y ARCHIVOS DEL PROYECTO WEB
+# ----------------------------------------------------------------------
+*.html
+*.css
+*.js
+*.ts
+*.jsx
+*.tsx
+*.json
+*.config.js
+
+# Ignorar directorios típicos de desarrollo
+node_modules/
+dist/
+build/
+public/
+src/
+
+# ----------------------------------------------------------------------
+# 2. IGNORAR CONFIGURACIONES PERSONALES DE OBSIDIAN
+# ----------------------------------------------------------------------
+# Permite sincronizar notas pero ignora estados de ventana locales
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/appearance.json
+.obsidian/hotkeys.json
+
+# ----------------------------------------------------------------------
+# 3. ARCHIVOS DE SISTEMA Y TEMPORALES
+# ----------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.tmp
