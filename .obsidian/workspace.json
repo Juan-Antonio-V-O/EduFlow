@@ -197,8 +197,10 @@
       "obsidian-excalidraw-plugin:Nuevo Bosquejo": false
     }
   },
-  "active": "c68799d6142069f5",
+  "active": "f0c6bf052df3cb55",
   "lastOpenFiles": [
+    "Sin título.base",
+    "Sin título.canvas",
     "Excalidraw/Drawing 2026-09-13 10.12.17.excalidraw.md",
     "Excalidraw",
     "Bitacoras_Desarrolladores/Bitácora de Desarrollo.md",
@@ -226,14 +228,11 @@
     "@FT2_Angel.md",
     "@UXUI_Belen.md",
     "@FT1_Carmen.md",
-    "Bienvenido.md",
     "00_EduFlow_Index/04_Tareas_y_Backlog",
     "00_EduFlow_Index/03_BackEnd",
     "00_EduFlow_Index/02_FrontEnd",
     "00_EduFlow_Index/01_Diseño_UX_UI",
     "00_EduFlow_Index",
-    "Sin título.base",
-    "Sin título 1.base",
-    "Sin título.canvas"
+    "Sin título 1.base"
   ]
 }
