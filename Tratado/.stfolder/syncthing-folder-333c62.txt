@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: juvy5-lntho
+created: 2026-09-13T14:29:21-06:00
