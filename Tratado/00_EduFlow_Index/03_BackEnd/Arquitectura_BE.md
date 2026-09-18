@@ -4,7 +4,7 @@
 
 
 ---
-Relaciones: [[Especificacion_API_REST.md]], [[01_Visión_y_Alcance.md]]
+Relaciones: [[Especificacion_API_REST]], [[01_Visión_y_Alcance]]
 
 ## 🛠️ Stack Tecnológico
 - **Entorno de Ejecución:** Node.js (v20+ LTS) o Bun

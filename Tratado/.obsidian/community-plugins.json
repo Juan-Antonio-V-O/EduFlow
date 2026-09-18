@@ -4,5 +4,6 @@
   "codeblock-language-detector",
   "dataview",
   "nl-syntax-highlighting",
-  "mlir-syntax-highlight"
+  "mlir-syntax-highlight",
+  "execute-code"
 ]

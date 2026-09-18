@@ -1,8 +1,10 @@
+Relaciones: [[@BK2_Antonio]], [[Sprint_01]], [[Especificacion_API_REST]].
+
 # 👤 Bitácora de Desarrollo - [[@BK2_Antonio]]
 
 ## 🛠️ Módulos y Tareas Asignadas
-- [x] Tarea A -> Vinculado a [[Sprint_01.md]]
-- [ ] Tarea B -> Vinculado a [[Especificacion_API_REST.md]]
+- [x] Tarea A -> Vinculado a [[Sprint_01]]
+- [ ] Tarea B -> Vinculado a [[Especificacion_API_REST]]
 
 ---
 

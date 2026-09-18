@@ -15,9 +15,9 @@ kanban-plugin: board
 
 ## ⏳ Por Hacer (Sprint 01)
 
-- [ ] [UX/UI] Flujos de usuario: Carga y envío de tareas [[@UXUI_Belen]] #ux-ui [[00_EduFlow_Index/01_Diseño_UX_UI/Wireframes_y_Flujos.md|Wireframes_y_Flujos.md]]
-- [ ] [Backend] Endpoint `POST /api/v1/assignments/:id/submit` [[@BK2_Antonio]] #backend [[00_EduFlow_Index/03_BackEnd/Especificacion_API_REST.md|Especificacion_API_REST.md]]
-- [ ] [Frontend] Layout base del Dashboard con Sidebar fija [[@FT2_Angel]] #frontend [[00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md|Arquitectura_FE.md]]
+- [ ] [UX/UI] Flujos de usuario: Carga y envío de tareas [[@UXUI_Belen]] #ux-ui [[Wireframes_y_Flujos|Wireframes_y_Flujos.md]]
+- [ ] [Backend] Endpoint `POST /api/v1/assignments/:id/submit` [[@BK2_Antonio]] #backend [[Especificacion_API_REST|Especificacion_API_REST.md]]
+- [ ] [Frontend] Layout base del Dashboard con Sidebar fija [[@FT2_Angel]] #frontend [[Arquitectura_FE|Arquitectura_FE.md]]
 - [ ] [Backend] Endpoint de calificación `PUT /api/v1/submissions/:id/grade` [[@BK2_Antonio]] #backend
 
 
@@ -25,7 +25,7 @@ kanban-plugin: board
 
 - [ ] [Backend] Diseñar esquema e implementar modelos de datos (Usuario, Curso, Tarea) [[@BK1_Miguel]] #backend
 - [ ] [UX/UI] Wireframes de alta fidelidad y UI Kit inicial en Figma [[@UXUI_Belen]] #ux-ui
-- [ ] [Frontend] Setup de proyecto con Vite/TS, Tailwind y estructura de rutas [[@FT1_Carmen]] #frontend [[00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md|Arquitectura_FE.md]]
+- [ ] [Frontend] Setup de proyecto con Vite/TS, Tailwind y estructura de rutas [[@FT1_Carmen]] #frontend [[Arquitectura_FE|Arquitectura_FE.md]]
 - [ ] [Frontend] Pantalla de Login / Registro [[@FT1_Carmen]] #frontend
 - [ ] [Frontend] Vista del Dashboard de Estudiante con lista de tareas [[@FT2_Angel]] #frontend
 

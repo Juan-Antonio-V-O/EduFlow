@@ -2,7 +2,7 @@
 
 #roadmap #planificacion
 
-Relaciones: [[01_Visión_y_Alcance.md]], [[Sprint_01.md]]
+Relaciones: [[01_Visión_y_Alcance]], [[Sprint_01]]
 
 ## 📌 Fase 1: Planificación y Arquitectura (Semanas 1-2)
 - **UX/UI:** Wireframes de baja fidelidad y flujos de pantalla.
