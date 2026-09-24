@@ -8,20 +8,31 @@
         "type": "tabs",
         "children": [
           {
-            "id": "47d002fa4131ec6a",
+            "id": "0a954397fdc185dd",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_EduFlow_Index/03_BackEnd/Especificacion_API_REST.md",
+                "file": "00_EduFlow_Index/01_Diseño_UX_UI/Diagrama de Flujo General.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Especificacion_API_REST"
+              "title": "Diagrama de Flujo General"
+            }
+          },
+          {
+            "id": "47d002fa4131ec6a",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -191,23 +202,27 @@
       "obsidian-excalidraw-plugin:Nuevo Bosquejo": false
     }
   },
-  "active": "47d002fa4131ec6a",
+  "active": "c68799d6142069f5",
   "lastOpenFiles": [
-    "00_EduFlow_Index/03_BackEnd/Arquitectura_BE.md",
-    "00_EduFlow_Index/03_BackEnd/Especificacion_API_REST.md",
-    "00_EduFlow_Index/03_BackEnd/Modelo_ER_y_Tablas.md",
-    "00_EduFlow_Index/02_Roadmap_y_Sprints.md",
-    "00_EduFlow_Index/Autenticacion_y_Roles.md",
+    "00_EduFlow_Index/01_Diseño_UX_UI/Diagrama de Flujo General.md",
     "00_EduFlow_Index/Estrategia_Almacenamiento.md",
     "00_EduFlow_Index/04_Tareas_y_Backlog/Backlog.md",
-    "00_EduFlow_Index/04_Tareas_y_Backlog/Sprint_01.md",
+    "00_EduFlow_Index/02_Roadmap_y_Sprints.md",
+    "00_EduFlow_Index/Autenticacion_y_Roles.md",
+    "00_EduFlow_Index/03_BackEnd/Arquitectura_BE.md",
+    "00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md",
+    "00_EduFlow_Index/01_Diseño_UX_UI/Pseudocódigo General(Selenium).md",
+    "00_EduFlow_Index/01_Diseño_UX_UI/Algoritmo General(Selenium).md",
     "00_EduFlow_Index/01_Diseño_UX_UI/Wireframes_y_Flujos.md",
     "00_EduFlow_Index/01_Diseño_UX_UI/Guía_de_Estilos_y_Tokens.md",
-    "00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md",
-    "00_EduFlow_Index/02_FrontEnd/Componentes_y_Vistas.md",
-    "Bitacoras_Desarrolladores/Bitácora de Desarrollo (Ejemplo).md",
+    "00_EduFlow_Index/03_BackEnd/Modelo_Firestore.md",
+    "00_EduFlow_Index/03_BackEnd/Especificacion_API_REST.md",
     "Excalidraw/Login-Draw.excalidraw.md",
+    "00_EduFlow_Index/02_FrontEnd/Componentes_y_Vistas.md",
+    "00_EduFlow_Index/04_Tareas_y_Backlog/Sprint_01.md",
     "00_EduFlow_Index/01_Visión_y_Alcance.md",
+    "Bitacoras_Desarrolladores/Bitácora de Desarrollo (Ejemplo).md",
+    "Bitacoras_Desarrolladores/Ideas futuras.md",
     "Sin título.md",
     "Sin título.base",
     "@BK2_Antonio.md",
@@ -217,10 +232,6 @@
     "Bitacoras_Desarrolladores",
     "Especificacion_API_REST.md",
     "Arquitectura_FE.md",
-    "Wireframes_y_Flujos.md",
-    "BK2_Antonio.md",
-    "@FT2_Angel.md",
-    "@UXUI_Belen.md",
     "00_EduFlow_Index/04_Tareas_y_Backlog",
     "00_EduFlow_Index/03_BackEnd",
     "00_EduFlow_Index/02_FrontEnd",

@@ -8,12 +8,12 @@ Relaciones: [[Especificacion_API_REST]], [[01_Visión_y_Alcance]]
 
 ## 🛠️ Stack Tecnológico
 - **Entorno de Ejecución:** Node.js (v20+ LTS) o Bun
-- **Lenguaje:** TypeScript
+- **Lenguaje:** Java
 - **Framework Web:** Express.js (o Fastify para alto rendimiento)
-- **Base de Datos:** PostgreSQL
+- **Base de Datos:** Firebase NoSQL
 - **ORM / Query Builder:** Prisma ORM (o TypeORM / Knex)
 - **Autenticación:** JSON Web Tokens (JWT) + Bcrypt para hashing
-- **Almacenamiento de Archivos:** AWS S3 / Cloudinary (o almacenamiento local articulado vía Multer)
+- **Almacenamiento de Archivos:** Cloudflare
 - **Validación de Datos:** Zod
 
 ---
@@ -79,3 +79,4 @@ src/
 │   └── submission.dto.ts
 ├── app.ts                 # Configuración del servidor Express
 └── server.ts              # Punto de entrada / Inicio del servidor HTTP
+```

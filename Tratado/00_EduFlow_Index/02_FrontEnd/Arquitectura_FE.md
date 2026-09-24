@@ -5,8 +5,8 @@
 ---
 
 ## 🛠️ Stack Tecnológico
-- **Framework:** React + Vite (o Next.js App Router)
-- **Lenguaje:** TypeScript
+- **Framework:** CSS
+- **Lenguaje:** JavaScript
 - **Estilos:** Tailwind CSS + Shadcn UI / Radix UI
 - **Manejo de Estado Global:** Zustand (o Context API)
 - **Cliente HTTP / Data Fetching:** TanStack Query (React Query) + Axios
@@ -46,3 +46,4 @@ src/
 ├── 📁 utils/              # Funciones auxiliares y helpers (formato de fechas, parseo de JWT)
 ├── App.tsx
 └── main.tsx
+```
