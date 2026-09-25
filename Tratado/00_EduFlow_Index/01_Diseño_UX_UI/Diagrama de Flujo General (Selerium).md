@@ -1,4 +1,4 @@
-Relaciones: [[Algoritmo General(Selenium)]], [[Pseudocódigo General(Selenium)]].
+Relaciones: [[Algoritmo General (Selerium)]], [[Pseudocódigo General (Selerium)]].
 
 ---
 flowchart TD

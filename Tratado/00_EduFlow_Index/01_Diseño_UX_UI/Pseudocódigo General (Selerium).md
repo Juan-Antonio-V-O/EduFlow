@@ -1,4 +1,4 @@
-Relaciones: [[Algoritmo General(Selenium)]], [[Wireframes_y_Flujos]].
+Relaciones: [[Algoritmo General (Selerium)]], [[Wireframes_y_Flujos]].
 
 ---
 ALGORITMO Sistema_Selenium_Provisional_EduFlow
