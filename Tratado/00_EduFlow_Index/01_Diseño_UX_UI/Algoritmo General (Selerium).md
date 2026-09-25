@@ -2,16 +2,17 @@ Relaciones: [[@UXUI_Belen]], [[@FT2_Angel]], [[@FT1_Carmen]], [[@BK1_Miguel]], [
 
 ---
 - **INICIO**
+
+1. Usar el navegador se su preferencia y entrar a selerium.edu
+2. El usuario ingresa a la plataforma y envía credenciales en el **Login** (Correo y Contraseña).
     
-1. El usuario ingresa a la plataforma y envía credenciales en el **Login** (Correo y Contraseña).
-    
-2. El sistema valida las credenciales contra la Base de Datos:
+3. El sistema valida las credenciales contra la Base de Datos:
     
     1. **Si son incorrectas:** Muestra mensaje de error y regresa al paso 2.
         
     2. **Si son correctas:** Genera el token de sesión (JWT), identifica el **Rol del Usuario** (`Alumno`, `Profesor`, `Coordinador`) y permite el acceso.
         
-3. **Evaluación de Rol:**
+4. **Evaluación de Rol:**
     
     1. **Si es ALUMNO:**
         
@@ -35,9 +36,9 @@ Relaciones: [[@UXUI_Belen]], [[@FT2_Angel]], [[@FT1_Carmen]], [[@BK1_Miguel]], [
             
         2. Consulta y despliega el **Resumen Institucional** (Horarios globales, lista de profesores y asignaciones de cursos).
             
-4. El usuario realiza sus operaciones dentro de la plataforma.
+5. El usuario realiza sus operaciones dentro de la plataforma.
     
-5. El usuario selecciona **Cerrar Sesión** $\rightarrow$ Se destruye el token de sesión y regresa al **Login**.
+6. El usuario selecciona **Cerrar Sesión** $\rightarrow$ Se destruye el token de sesión y regresa al **Login**.
     
 - **FIN**
 

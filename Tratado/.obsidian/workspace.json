@@ -11,10 +11,14 @@
             "id": "cc1e5c4d7a1d06e8",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "00_EduFlow_Index/01_Diseño_UX_UI/Algoritmo General (Selerium).md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Nueva pestaña"
+              "title": "Algoritmo General (Selerium)"
             }
           }
         ]
@@ -187,8 +191,9 @@
       "obsidian-excalidraw-plugin:Nuevo Bosquejo": false
     }
   },
-  "active": "c68799d6142069f5",
+  "active": "cc1e5c4d7a1d06e8",
   "lastOpenFiles": [
+    "00_EduFlow_Index/01_Diseño_UX_UI/Diagrama de Flujo General (Selerium).md",
     "00_EduFlow_Index/01_Diseño_UX_UI/Guía_de_Estilos_y_Tokens.md",
     "00_EduFlow_Index/01_Diseño_UX_UI/Pseudocódigo General (Selerium).md",
     "00_EduFlow_Index/01_Diseño_UX_UI/Diagrama de Flujo General.md",
@@ -217,7 +222,6 @@
     "@BK1_Miguel.md",
     "Bitacoras_Desarrolladores",
     "Especificacion_API_REST.md",
-    "Arquitectura_FE.md",
     "00_EduFlow_Index/04_Tareas_y_Backlog",
     "00_EduFlow_Index/03_BackEnd",
     "00_EduFlow_Index/02_FrontEnd",
