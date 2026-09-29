@@ -12,3 +12,7 @@ Thumbs.db
 docs/.obsidian/workspace.json
 docs/.obsidian/workspace-mobile.json
 docs/.obsidian/appearance.json
+
+# Scripts locales de sincronización
+auto_push.sh
+auto_push.bat
