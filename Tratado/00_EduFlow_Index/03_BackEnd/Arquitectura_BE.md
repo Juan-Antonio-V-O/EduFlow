@@ -1,4 +1,4 @@
-# ⚙️ EduFlow — Arquitectura Backend
+mkdir# ⚙️ EduFlow — Arquitectura Backend
 
 #backend #arquitectura #nodejs #express #postgresql #cleanarchitecture
 
@@ -18,7 +18,7 @@ Relaciones: [[Especificacion_API_REST]], [[01_Visión_y_Alcance]]
 
 ---
 
-## 🏗️ Patrón Arquitectónico: Capas (Controller-Service-Repository)
+🏗️ Patrón Arquitectónico: Capas (Controller-Service-Repository) ANTIGÜO.
 
 El flujo de datos en el servidor sigue un camino estrictamente unidireccional:
 
@@ -80,3 +80,26 @@ src/
 ├── app.ts                 # Configuración del servidor Express
 └── server.ts              # Punto de entrada / Inicio del servidor HTTP
 ```
+
+
+## Arquitectura del Proyecto Backend (Estructura de Carpetas)
+
+```ini
+eduflow-backend/
+├── src/
+│   ├── config/             # Configuración global (conexión a BD, variables .env)
+│   ├── controllers/        # Reciben las peticiones HTTP y envían respuestas
+│   │   └── auth.controller.js
+│   ├── services/           # Lógica de negocio pura (validación de contraseñas, JWT)
+│   │   └── auth.service.js
+│   ├── routes/             # Definición de las URLs de la API REST
+│   │   └── auth.routes.js
+│   ├── middlewares/        # Validadores de tokens JWT y de roles
+│   │   └── auth.middleware.js
+│   └── models/             # Esquemas o consultas a la Base de Datos
+│       └── user.model.js
+├── .env                    # Variables secretas (contraseñas de BD, clave JWT)
+├── index.js                # Punto de entrada del servidor Express
+└── package.json            # Dependencias del proyecto
+```
+

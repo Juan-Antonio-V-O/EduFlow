@@ -1,0 +1,99 @@
+{
+  "version": 2,
+  "triggerBehavior": "auto-on-edit",
+  "confidenceThreshold": 70,
+  "detectorConfigurations": {
+    "vscode-ml": {
+      "enabled": true,
+      "confidenceThreshold": 10,
+      "order": 0,
+      "config": {}
+    },
+    "highlight-js": {
+      "enabled": true,
+      "confidenceThreshold": 70,
+      "order": 1,
+      "config": {}
+    },
+    "pattern-matching": {
+      "enabled": true,
+      "confidenceThreshold": 70,
+      "order": 2,
+      "config": {
+        "enabledLanguages": [
+          "javascript",
+          "typescript",
+          "python",
+          "java",
+          "cpp",
+          "bash"
+        ]
+      }
+    }
+  },
+  "enableHistory": true,
+  "maxHistoryEntries": 100,
+  "showNotifications": true,
+  "enabledPatternLanguages": [
+    "javascript",
+    "typescript",
+    "python",
+    "java",
+    "cpp",
+    "bash"
+  ],
+  "processingScope": "current-note",
+  "historyData": [
+    {
+      "fileName": "Lógica de Login.md",
+      "filePath": "00_EduFlow_Index/03_BackEnd/Lógica de Login.md",
+      "codeBlock": {
+        "content": "eduflow-backend/\n├── src/\n│   ├── config/             # Configuración global (conexión a BD, variables .env)\n│   ├── controllers/        # Reciben las peticiones HTTP y envían respuestas\n│   │   └── auth.controller.js\n│   ├── services/           # Lógica de negocio pura (validación de contraseñas, JWT)\n│   │   └── auth.service.js\n│   ├── routes/             # Definición de las URLs de la API REST\n│   │   └── auth.routes.js\n│   ├── middlewares/        # Validadores de tokens JWT y de roles\n│   │   └── auth.middleware.js\n│   └── models/             # Esquemas o consultas a la Base de Datos\n│       └── user.model.js\n├── .env                    # Variables secretas (contraseñas de BD, clave JWT)\n├── index.js                # Punto de entrada del servidor Express\n└── package.json            # Dependencias del proyecto",
+        "startLine": 32,
+        "endLine": 49,
+        "hasLanguage": false
+      },
+      "detectedLanguage": "ini",
+      "confidence": 50,
+      "method": "vscode-ml",
+      "applied": true,
+      "id": "1790705105343-d2gq91p6a",
+      "timestamp": 1790705105343
+    },
+    {
+      "fileName": "Arquitectura_BE.md",
+      "filePath": "00_EduFlow_Index/03_BackEnd/Arquitectura_BE.md",
+      "codeBlock": {
+        "content": "eduflow-backend/\n├── src/\n│   ├── config/             # Configuración global (conexión a BD, variables .env)\n│   ├── controllers/        # Reciben las peticiones HTTP y envían respuestas\n│   │   └── auth.controller.js\n│   ├── services/           # Lógica de negocio pura (validación de contraseñas, JWT)\n│   │   └── auth.service.js\n│   ├── routes/             # Definición de las URLs de la API REST\n│   │   └── auth.routes.js\n│   ├── middlewares/        # Validadores de tokens JWT y de roles\n│   │   └── auth.middleware.js\n│   └── models/             # Esquemas o consultas a la Base de Datos\n│       └── user.model.js\n├── .env                    # Variables secretas (contraseñas de BD, clave JWT)\n├── index.js                # Punto de entrada del servidor Express\n└── package.json            # Dependencias del proyecto",
+        "startLine": 25,
+        "endLine": 42,
+        "hasLanguage": false
+      },
+      "detectedLanguage": "ini",
+      "confidence": 50,
+      "method": "vscode-ml",
+      "applied": true,
+      "id": "1790704999507-1zlo6yszu",
+      "timestamp": 1790704999507
+    },
+    {
+      "fileName": "Lógica de Login.md",
+      "filePath": "00_EduFlow_Index/03_BackEnd/Lógica de Login.md",
+      "codeBlock": {
+        "content": "[Inicio de Sesión: POST /api/v1/auth/login]\n                 │\n                 ▼\n  1. ¿Existe el correo o matrícula en la BD?\n        ├── NO ──► Retorna Error HTTP 401 (\"Credenciales inválidas\")\n        │\n       SÍ\n                 ▼\n  2. ¿La contraseña enviada coincide con la BD (comprobando el hash)?\n        ├── NO ──► Retorna Error HTTP 401 (\"Credenciales inválidas\")\n        │\n       SÍ\n                 ▼\n  3. Evaluar la bandera `isFirstLogin`:\n        ├── TRUE ─► Retorna HTTP 200 con { status: \"REQUIRE_PASSWORD_CHANGE\", userId }\n        │\n       FALSE\n                 ▼\n  4. Generar Token JWT (con id del usuario y rol)\n        │\n        └─────────► Retorna HTTP 200 con { status: \"SUCCESS\", token, user: { role, email } }",
+        "startLine": 5,
+        "endLine": 27,
+        "hasLanguage": false
+      },
+      "detectedLanguage": "ini",
+      "confidence": 49,
+      "method": "vscode-ml",
+      "applied": true,
+      "id": "1790704041470-ry09rkklr",
+      "timestamp": 1790704041470
+    }
+  ],
+  "uiState": {
+    "expandedDetectorCards": {}
+  }
+}
