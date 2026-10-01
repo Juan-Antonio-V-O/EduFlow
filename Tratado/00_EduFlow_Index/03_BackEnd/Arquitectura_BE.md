@@ -87,19 +87,20 @@ src/
 ```ini
 eduflow-backend/
 ├── src/
-│   ├── config/             # Configuración global (conexión a BD, variables .env)
-│   ├── controllers/        # Reciben las peticiones HTTP y envían respuestas
+│   ├── config/             
+│   │   ├── firebase.js              <-- [NUEVO] Inicialización de Firebase Admin
+│   │   └── serviceAccountKey.json   <-- [NUEVO] Llaves secretas descargadas de Firebase
+│   ├── controllers/        
 │   │   └── auth.controller.js
-│   ├── services/           # Lógica de negocio pura (validación de contraseñas, JWT)
-│   │   └── auth.service.js
-│   ├── routes/             # Definición de las URLs de la API REST
+│   ├── services/           
+│   │   └── auth.service.js          <-- Lógica conectada a Firestore / Firebase Auth
+│   ├── routes/             
 │   │   └── auth.routes.js
-│   ├── middlewares/        # Validadores de tokens JWT y de roles
-│   │   └── auth.middleware.js
-│   └── models/             # Esquemas o consultas a la Base de Datos
-│       └── user.model.js
-├── .env                    # Variables secretas (contraseñas de BD, clave JWT)
-├── index.js                # Punto de entrada del servidor Express
-└── package.json            # Dependencias del proyecto
+│   ├── middlewares/        
+│   │   └── auth.middleware.js       <-- [NUEVO] Middleware que valida el idToken de Firebase
+│   └── models/                      <-- (Opcional en NoSQL/Firestore) O esquemas en JSON
+├── .env                    
+├── index.js                
+└── package.json
 ```
 
