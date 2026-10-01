@@ -16,3 +16,6 @@ docs/.obsidian/appearance.json
 # Scripts locales de sincronización
 auto_push.sh
 auto_push.bat
+
+# Archivos JSON.
+src/config/serviceAccountKey.json
