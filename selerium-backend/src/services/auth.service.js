@@ -1,46 +1,47 @@
-const bcrypt = require('bcrypt');
-const jwt = require('jsonwebtoken');
-const userModel = require('../models/user.model'); // Tu consulta a la BD
+//src/service/auth.services.js
+const { db, auth } = require("../config/firebase");
 
-async function authenticateUser(identifier, inputPassword) {
-  // 1. Buscar usuario por matrícula o email
-  const user = await userModel.findByIdentifier(identifier);
-  if (!user) {
-    throw new Error('Credenciales inválidas.');
+const loginSerivice = async (email, password) => {
+  //Verificar credenciales con Firebase Auth o buscar al usuario en Firebase
+  /*Nota: Firebase Client maneja la autenticación directa, pero en Backend
+  buscamos el documento del ususario en la colección 'users' de Firestore*/
+
+  const userSnapshot = await db.collection('users').where('email', '==', email).get();
+
+  if (userSnapshot.empty) {//Comprobamos que el campo "Usuario" no este vacío
+    throw new Error('Usuario no encontrado');
   }
 
-  // 2. Comparar la contraseña ingresada con el hash
-  const isMatch = await bcrypt.compare(inputPassword, user.passwordHash);
-  if (!isMatch) {
-    throw new Error('Credenciales inválidas.');
-  }
+  let userData = null;
+  let userId = null;
 
-  // 3. Evaluar primer inicio de sesión
-  if (user.isFirstLogin) {
+  userSnapshot.forEach(doc => {
+    userId = doc.id;
+    userData = doc.data();
+  });
+
+  //Evaluamos la condición de activación de la cuenta
+  if (!userData.isActivated) {
     return {
-      status: 'REQUIRE_PASSWORD_CHANGE',
-      message: 'Debe cambiar su contraseña comodín antes de continuar.',
-      userId: user.id
+      status: 'REQUIERES_ACTIVACION',
+      message: 'Primer inicio de sesión detectado. Debe cambiar su contraseña',
+      userId: userId,
+      email: userData.email,
+      role: userData.role
     };
   }
 
-  // 4. Si no es primer inicio, emitir Token JWT definitivo
-  const token = jwt.sign(
-    { userId: user.id, role: user.role },
-    process.env.JWT_SECRET || 'clave_secreta_provisoria',
-    { expiresIn: '8h' }
-  );
-
+  //Si la cuenta ya está activa retornamos el acceso normal
   return {
     status: 'SUCCESS',
-    token,
+    message: 'Inicio de sesión exitoso.',
     user: {
-      id: user.id,
-      fullName: user.fullName,
-      role: user.role, // 'ALUMNO' o 'PROFESOR'
-      email: user.email
+      uid: userId,
+      name: userData.name,
+      email: userData.email,
+      role: userData.role
     }
   };
-}
+};
 
-module.exports = { authenticateUser };
+module.exports = { loginSerivice };

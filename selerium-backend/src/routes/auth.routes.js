@@ -1,10 +1,9 @@
-const { Router } = require('express');
+//src/routes/auth.routes.js
+const express = require('express');
+const router = express.Router();
 const authController = require('../controllers/auth.controller');
 
-const router = Router();
-
-// Endpoints del Módulo de Autenticación
+//POST /api/auth/login
 router.post('/login', authController.login);
-router.post('/change-password', authController.changePassword);
 
 module.exports = router;
