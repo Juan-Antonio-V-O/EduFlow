@@ -1,18 +1,20 @@
 @echo off
-echo 1. Sincronizando cambios remotos...
-git pull origin main --rebase
+setlocal enabledelayedexpansion
 
-echo.
-echo 2. Agregando archivos...
+echo 1. Agregando archivos modificados...
 git add .
 
 echo.
 set /p commit_msg="Ingresa el mensaje para tu avance (o presiona Enter para usar por defecto): "
-if "%commit_msg%"=="" set commit_msg=docs: avances actualizados
+if "%commit_msg%"=="" set commit_msg=chore: avances en Selerium
 
 echo.
-echo 3. Guardando commit...
+echo 2. Guardando commit...
 git commit -m "%commit_msg%"
+
+echo.
+echo 3. Sincronizando cambios remotos...
+git pull origin main --rebase
 
 echo.
 echo 4. Subiendo a GitHub...
