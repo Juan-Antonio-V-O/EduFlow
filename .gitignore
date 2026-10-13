@@ -8,7 +8,7 @@ build/
 .DS_Store
 Thumbs.db
 
-# Configuraciones locales de Obsidian (para que no rompa la vista de tus compañeros)
+# Configuraciones locales de Obsidian
 docs/.obsidian/workspace.json
 docs/.obsidian/workspace-mobile.json
 docs/.obsidian/appearance.json
@@ -17,5 +17,5 @@ docs/.obsidian/appearance.json
 auto_push.sh
 auto_push.bat
 
-# Archivos JSON.
-src/config/serviceAccountKey.json
+# Claves privadas y credenciales
+serviceAccountKey.json
