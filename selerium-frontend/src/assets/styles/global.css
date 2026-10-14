@@ -1,0 +1,29 @@
+:root {
+  --bg-main: #0B0F19;
+  --card-bg: rgba(18, 24, 38, 0.75);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --primary-purple: #6C5CE7;
+  --primary-purple-hover: #5A4AD1;
+  --text-white: #FFFFFF; //color de titulos
+  --text-muted: #94A3B8; //color de subtitulos etiquetas e iconos 
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif; //define el tipo de letra
+}
+
+* {
+  box-sizing: border-box; //tamaño de los botones 
+  margin: 0; //elimina los margenes 
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main); //le asigna color al fondo, usando los codigos que creamos en el root
+  color: var(--text-white);
+  font-family: var(--font-family);
+  min-height: 100vh; //altura de pantalla 
+  display: flex;
+  justify-content: center;
+  align-items: center; //centra el contenido horizonalmente de izquierda a derecha
+  background-image: 
+    radial-gradient(circle at 10% 90%, rgba(108, 92, 231, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+}
