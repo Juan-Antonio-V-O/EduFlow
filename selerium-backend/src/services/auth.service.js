@@ -109,5 +109,43 @@ const loginService = async (identifier, password) => {
   };
 };
 
+/*
+ * Servicio para activar la cuenta de un usuario cambiando su contraseña temporal.
+ * @param {string} userId - El ID del documento del usuario en Firestore/Firebase Auth.
+ * @param {string} newPassword - La nueva contraseña elegida por el usuario.
+ */
+const activateAccountService = async (userId, newPassword) => {
+  // 1. Validad la longitud mínima de la nueva cntraseña (Firebase Auth exige mínimo 6 caracteres)
+  if (newPassword.length < 6) {
+    throw new Error('La nueva contraseña debe tener al menos 6 caracteres.');
+  }
+
+  // 2. Buscar el documento del susuario en Firestore por su ID directo
+  const userRef = db.collection('users').doc(userId);
+  const userDoc = await userRef.get();
+
+  //Si no existe el documento
+  if (!userDoc.exists) {
+    throw new Error('Usuario no encontrado.');
+  }
+
+  // 3. Verificar si la cuenta ya estaba ativa
+  if (userDoc.isActivated) {
+    throw new Error('La cuenta ya está activada. Por favor inicie secuón normalmente.');
+  }
+
+  //4. Actualizar la contraseña en el sistema de autenticación de Firebase
+  //auth.updateUser() cambia la contraseña en Firebase Authentication
+  await auth.updateUser(userId, { password: newPassword });
+
+  // 5. Actualizar el estado en Firestore a 'isActivated: true'
+  await userRef.update({ isActivated: true, activatedAt: new Date() }); // Guardamos la fecha de activación con nrew Date()
+
+  return {
+    status: 'SUCCESS',
+    message: 'Cuenta activada exitosamente. Ahora puede iniciar sesión con su nueva contraseña.'
+  };
+};
+
 // Exportamos la función para que el controlador pueda utilizarla
-module.exports = { loginService };
+module.exports = { loginService, activateAccountService };

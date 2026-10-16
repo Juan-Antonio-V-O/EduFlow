@@ -1,7 +1,7 @@
 // src/controllers/auth.controller.js
 
 // 1. Importamos la función lógica desde la capa de servicios
-const { loginService } = require('../services/auth.service');
+const { loginService, activateAccountService } = require('../services/auth.service');
 
 /**
  * Controlador para la ruta POST /api/auth/login.
@@ -49,5 +49,29 @@ const login = async (req, res) => {
   }
 };
 
+const activate = async (req, res) => {
+  try {
+    // 1. Extraemos los datos que envía el frontend en el cuerpo de la petición (JSON)
+    const { userId, newPassword } = req.body;
+
+    // 2. Validadción básica de presencia de datos obligatorios
+    if (!userId || !newPassword) {
+      return res.status(400).json({
+        message: 'El identificador de usuario y la nueva contraseña son requeridos.'
+      });
+    }
+
+    // 3. Ejecutamos la lógica en el servicio
+    const result = await activateAccountService(userId, newPassword);
+
+    // 4. Respodemos con éxito (código 200) y un mensaje de confirmación
+    return re.status(200).json(result);
+
+  } catch (error) {
+    // Si la contrasela era menor a 6 caracteres, el ususario no existe o ya estaba activo
+    return res.status(400).json({ message: error.message });
+  }
+};
+
 // Exportamos el controlador para registrarlo en el archivo de rutas (auth.routes.js)
-module.exports = { login };
+module.exports = { login, activate };
