@@ -27,6 +27,16 @@ Se construyó y corrigió la arquitectura base del módulo de autenticación, as
    - Se protegió la clave privada `serviceAccountKey.json` y dependencias en `.gitignore`.
 
 ---
+# Variables de la BD
+
+> - `name` _(string)_: Nombre completo del usuario (ej: `"Juan Pérez"`).
+> - `email` _(string)_: Correo institucional en minúsculas (ej: `"juan@escuela.edu"`).
+> - `matricula` _(string)_: Matrícula en mayúsculas (ej: `"A2024001"` o `"P9876543"`).
+> - `role` _(string)_: `"Alumno"` o `"Profesor"` _(respetando mayúsculas/minúsculas)_.
+> - `isActivated` _(boolean)_: `false` si es alumno nuevo que requiere activar cuenta, o `true` si ya está activo.
+> - `createdAt` _(timestamp)_: Fecha de creación.
+
+---
 
 ## 2. 🗂️ Archivos Intervenidos
 
@@ -75,33 +85,19 @@ Se construyó y corrigió la arquitectura base del módulo de autenticación, as
 El FrontEnd debe redirigir al Dashboard principal según el rol.
 
 ```json
-
 {
-
   "requiresActivation": false,
-
   "data": {
-
     "status": "SUCCESS",
-
     "message": "Inicio de sesión exitoso.",
-
     "user": {
-
       "uid": "abc123userDocId",
-
       "name": "Juan Pérez",
-
       "email": "juan.perez@selerium.com",
-
       "matricula": "A2024001",
-
       "role": "Alumno"
-
     }
-
   }
-
 }
 ```
 
@@ -110,42 +106,24 @@ El FrontEnd debe redirigir al Dashboard principal según el rol.
 El FrontEnd **debe capturar el `userId`** y redirigir a la vista de _"Crear nueva contraseña"_.
 
 ```json
-
 {
-
   "requiresActivation": true,
-
   "data": {
-
     "status": "REQUIERES_ACTIVACION",
-
     "message": "Primer inicio de sesión detectado. Debe cambiar su contraseña.",
-
     "userId": "abc123userDocId",
-
     "email": "juan.perez@selerium.com",
-
     "matricula": "A2024001",
-
     "role": "Alumno"
-
   }
-
 }
-
 ##### **Caso C: Error en credenciales o datos `[Status: 400 Bad Request]`**
-
 json
-
 {
-
   "message": "Usuario no encontrado."
-
 }
-
 _(Otros posibles mensajes: `"Correo/Matrícula y contraseña son requeridos"`, `"Matrícula inválida. Debe iniciar con A (Alumno) o P (Profesor)."`, `"Acceso denegado: El rol '...' no tiene permiso de acceso."`)_.
-```markdown
-
+```
 ---
 
 ### **Endpoint 2: Activar Cuenta / Cambio de Contraseña Inicial**
@@ -163,43 +141,29 @@ _(Otros posibles mensajes: `"Correo/Matrícula y contraseña son requeridos"`, `
 **Ejemplo de Request:**
 
 ```json
-
 {
-
   "userId": "abc123userDocId",
-
   "newPassword": "MiNuevaPasswordSegura2026!"
-
 }
-```markdown
+```
 
 ---
-
 #### **📤 Respuestas que devuelve el BackEnd:**
-
 ##### **Caso A: Activación exitosa `[Status: 200 OK]`**
-
 El FrontEnd puede mostrar un mensaje de éxito y redirigir al usuario al login.
 
 ```json
 {
-
   "status": "ACTIVATED",
 
   "message": "Cuenta activada exitosamente. Ya puedes iniciar sesión con tu nueva contraseña."
-
 }
-
+```
 ##### **Caso B: Error de validación `[Status: 400 Bad Request]`**
-
-json
-
+```json
 {
-
-  "message": "La nueva contraseña debe tener al menos 6 caracteres."
-
+  "message": "La nueva contraseña debe tener al menos 6 caracteres.
 }
-
 _(O `"Esta cuenta ya ha sido activada anteriormente. Por favor, inicia sesión normalmente."`)_.
 ```
 ---

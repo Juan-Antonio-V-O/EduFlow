@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso al campus · Selerium</title>
+
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap)" rel="stylesheet">
+
+  <link rel="stylesheet" href="./src/assets/styles/login.css">
+</head>
+
+<body>
+
+  <svg class="svg-definitions" aria-hidden="true">
+    <defs>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 5C8 2 3 3 2 4v15c3-2 7-1 10 1 3-2 7-3 10-1V4c-1-1-6-2-10 1Z"/>
+        <path d="M12 5v15"/>
+      </symbol>
+
+      <symbol id="cap" viewBox="0 0 24 24">
+        <path d="m2 8 10-5 10 5-10 5L2 8Z"/>
+        <path d="M6 10v6c4 3 8 3 12 0v-6M22 8v7"/>
+      </symbol>
+
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="m3 6 9 7 9-7"/>
+      </symbol>
+
+      <symbol id="lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="2"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+      </symbol>
+
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </symbol>
+
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6"/>
+      </symbol>
+
+      <symbol id="sparkles" viewBox="0 0 24 24">
+        <path d="m12 3 1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/>
+      </symbol>
+
+      <symbol id="shield" viewBox="0 0 24 24">
+        <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/>
+        <path d="m8 12 3 3 5-6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="login">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="brand">
+        <div class="brand-icon-box">
+          <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+        </div>
+        <span class="brand-name">Selerium</span>
+        <span class="brand-school">Plataforma Escolar</span>
+      </div>
+
+      <div class="welcome-content">
+        <span class="badge">
+          ✨ Portal Académico
+        </span>
+
+        <h2 id="welcome-title">
+          Cada día, un paso más cerca de tu futuro.
+        </h2>
+
+        <p class="welcome-description">
+          Tus clases, horarios, calificaciones y avisos. Todo conectado en un solo lugar.
+        </p>
+      </div>
+
+      <div class="welcome-footer">
+        <span>Ciclo Escolar 2026 — 2027</span>
+        <span>Aprender. Conectar. Avanzar.</span>
+      </div>
+    </section>
+
+    <section class="access" aria-labelledby="login-title">
+      <header class="help">
+        <span>¿Dudas o problemas?</span>
+        <a href="#soporte">Soporte técnico ↗</a>
+      </header>
+
+      <div class="form-container">
+        <div class="emblem-header">
+          <div class="emblem">
+            <svg class="icon" aria-hidden="true"><use href="#cap"/></svg>
+          </div>
+          <div>
+            <h1 id="login-title">Iniciar Sesión</h1>
+            <p class="intro">Ingresa tus credenciales institucionales.</p>
+          </div>
+        </div>
+
+        <form id="login-form" method="post">
+          <div class="field">
+            <label for="identifier">Correo institucional o Matrícula</label>
+            <div class="input-wrapper">
+              <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+              <input
+                id="identifier"
+                name="identifier"
+                type="text"
+                placeholder="usuario@escuela.edu o A2024001"
+                autocomplete="username"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <div class="input-wrapper">
+              <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="••••••••••••"
+                autocomplete="current-password"
+                required
+              >
+              <button
+                class="toggle-password"
+                type="button"
+                id="toggle-password"
+                aria-label="Mostrar contraseña"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#eye"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="preferences">
+            <label class="remember">
+              <input type="checkbox" name="remember" checked>
+              Recordar mi cuenta
+            </label>
+            <a href="#recuperar">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button class="button button-primary" type="submit">
+            Entrar al campus
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </form>
+
+        <div class="activation-card">
+          <p>¿Eres estudiante o docente de <span>nuevo ingreso</span>?</p>
+          <a href="#activar-cuenta" class="btn-activation">
+            <svg class="icon" aria-hidden="true"><use href="#sparkles"/></svg>
+            Activar mi cuenta institucional
+          </a>
+        </div>
+
+        <div class="notice">
+          <svg class="icon" aria-hidden="true"><use href="#shield"/></svg>
+          <p>
+            Acceso seguro. Si es tu primer acceso, debes activar tu cuenta previa autorización del colegio.
+          </p>
+        </div>
+
+        <p class="status" id="status" role="status"></p>
+      </div>
+
+      <footer class="legal">
+        <span>© 2026 Selerium · Sistema Escolar</span>
+        <div class="legal-links">
+          <a href="#privacidad">Privacidad</a>
+          <span aria-hidden="true">·</span>
+          <a href="#terminos">Términos</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./src/js/login.js"></script>
+</body>
+</html>
