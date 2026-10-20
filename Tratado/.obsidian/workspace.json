@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md",
+                "file": "Bitacoras_Desarrolladores/Creación de Activación de Cuenta.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Arquitectura_FE"
+              "title": "Creación de Activación de Cuenta"
             }
           },
           {
@@ -207,14 +207,14 @@
   },
   "active": "6b2ee109b9141571",
   "lastOpenFiles": [
-    "00_EduFlow_Index/01_Diseño_UX_UI/Diagrama de Flujo General (Selerium).md",
     "Bitacoras_Desarrolladores/Creación del Login BackEnd.md",
+    "00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md",
+    "00_EduFlow_Index/01_Diseño_UX_UI/Diagrama de Flujo General (Selerium).md",
     "Bitacoras_Desarrolladores/Creación de Activación de Cuenta.md",
     "@BK2_Antonio.md",
     "00_EduFlow_Index/01_Visión_y_Alcance.md",
     "Bitacoras_Desarrolladores/Bitácora de Desarrollo (Ejemplo).md",
     "00_EduFlow_Index/01_Diseño_UX_UI/Paginas para UX_UI.md",
-    "00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md",
     "00_EduFlow_Index/04_Tareas_y_Backlog/Backlog.md",
     "00_EduFlow_Index/04_Tareas_y_Backlog/Sprint_01.md",
     "00_EduFlow_Index/03_BackEnd/Especificacion_API_REST.md",

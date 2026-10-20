@@ -66,3 +66,150 @@ Se construyó y corrigió la arquitectura base del módulo de autenticación, as
   "identifier": "A2024001",
   "password": "PasswordProvisional123"
 }
+```
+
+#### **Respuestas que devuelve el BackEnd:**
+
+##### **Caso A: Cuenta normal (Ya activada) `[Status: 200 OK]`**
+
+El FrontEnd debe redirigir al Dashboard principal según el rol.
+
+```json
+
+{
+
+  "requiresActivation": false,
+
+  "data": {
+
+    "status": "SUCCESS",
+
+    "message": "Inicio de sesión exitoso.",
+
+    "user": {
+
+      "uid": "abc123userDocId",
+
+      "name": "Juan Pérez",
+
+      "email": "juan.perez@selerium.com",
+
+      "matricula": "A2024001",
+
+      "role": "Alumno"
+
+    }
+
+  }
+
+}
+```
+
+##### **Caso B: Primer inicio de sesión `[Status: 200 OK]`**
+
+El FrontEnd **debe capturar el `userId`** y redirigir a la vista de _"Crear nueva contraseña"_.
+
+```json
+
+{
+
+  "requiresActivation": true,
+
+  "data": {
+
+    "status": "REQUIERES_ACTIVACION",
+
+    "message": "Primer inicio de sesión detectado. Debe cambiar su contraseña.",
+
+    "userId": "abc123userDocId",
+
+    "email": "juan.perez@selerium.com",
+
+    "matricula": "A2024001",
+
+    "role": "Alumno"
+
+  }
+
+}
+
+##### **Caso C: Error en credenciales o datos `[Status: 400 Bad Request]`**
+
+json
+
+{
+
+  "message": "Usuario no encontrado."
+
+}
+
+_(Otros posibles mensajes: `"Correo/Matrícula y contraseña son requeridos"`, `"Matrícula inválida. Debe iniciar con A (Alumno) o P (Profesor)."`, `"Acceso denegado: El rol '...' no tiene permiso de acceso."`)_.
+```markdown
+
+---
+
+### **Endpoint 2: Activar Cuenta / Cambio de Contraseña Inicial**
+
+- **Método:** `POST`
+- **URL:** `http://localhost:3000/api/auth/activate`
+
+#### **📥 Datos que FrontEnd debe enviar (Body en JSON):**
+
+|Variable|Tipo|Requerido|Descripción|
+|---|---|---|---|
+|`userId`|`string`|**Sí**|El ID del usuario recibido previamente en el login (`data.userId`).|
+|`newPassword`|`string`|**Sí**|La nueva contraseña definitiva elegida por el usuario (mínimo 6 caracteres).|
+
+**Ejemplo de Request:**
+
+```json
+
+{
+
+  "userId": "abc123userDocId",
+
+  "newPassword": "MiNuevaPasswordSegura2026!"
+
+}
+```markdown
+
+---
+
+#### **📤 Respuestas que devuelve el BackEnd:**
+
+##### **Caso A: Activación exitosa `[Status: 200 OK]`**
+
+El FrontEnd puede mostrar un mensaje de éxito y redirigir al usuario al login.
+
+```json
+{
+
+  "status": "ACTIVATED",
+
+  "message": "Cuenta activada exitosamente. Ya puedes iniciar sesión con tu nueva contraseña."
+
+}
+
+##### **Caso B: Error de validación `[Status: 400 Bad Request]`**
+
+json
+
+{
+
+  "message": "La nueva contraseña debe tener al menos 6 caracteres."
+
+}
+
+_(O `"Esta cuenta ya ha sido activada anteriormente. Por favor, inicia sesión normalmente."`)_.
+```
+---
+
+## **4. ⚠️ Reglas de Negocio Clave para FrontEnd**
+
+1. **Detección de Identificador:**
+    - Si el campo contiene `@`, se valida como formato correo.
+    - Si no contiene `@`, el input debe sugerirse en mayúsculas y validar que empiece por:
+        - `A` para Alumnos.
+        - `P` para Profesores.
+2. **Requisitos de Contraseña:**
+    - Longitud mínima de **6 caracteres** obligatoria para Firebase Authentication.

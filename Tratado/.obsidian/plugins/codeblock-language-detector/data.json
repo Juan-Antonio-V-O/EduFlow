@@ -45,6 +45,38 @@
   "processingScope": "current-note",
   "historyData": [
     {
+      "fileName": "Creación de Activación de Cuenta.md",
+      "filePath": "Bitacoras_Desarrolladores/Creación de Activación de Cuenta.md",
+      "codeBlock": {
+        "content": "---\n\n### **Endpoint 2: Activar Cuenta / Cambio de Contraseña Inicial**\n\n- **Método:** `POST`\n- **URL:** `http://localhost:3000/api/auth/activate`\n\n#### **📥 Datos que FrontEnd debe enviar (Body en JSON):**\n\n|Variable|Tipo|Requerido|Descripción|\n|---|---|---|---|\n|`userId`|`string`|**Sí**|El ID del usuario recibido previamente en el login (`data.userId`).|\n|`newPassword`|`string`|**Sí**|La nueva contraseña definitiva elegida por el usuario (mínimo 6 caracteres).|\n\n**Ejemplo de Request:**",
+        "startLine": 146,
+        "endLine": 164,
+        "hasLanguage": false
+      },
+      "detectedLanguage": "markdown",
+      "confidence": 81,
+      "method": "vscode-ml",
+      "applied": true,
+      "id": "1792461235069-26je319eh",
+      "timestamp": 1792461235069
+    },
+    {
+      "fileName": "Creación de Activación de Cuenta.md",
+      "filePath": "Bitacoras_Desarrolladores/Creación de Activación de Cuenta.md",
+      "codeBlock": {
+        "content": "---\n\n#### **📤 Respuestas que devuelve el BackEnd:**\n\n##### **Caso A: Activación exitosa `[Status: 200 OK]`**\n\nEl FrontEnd puede mostrar un mensaje de éxito y redirigir al usuario al login.",
+        "startLine": 173,
+        "endLine": 183,
+        "hasLanguage": false
+      },
+      "detectedLanguage": "markdown",
+      "confidence": 11,
+      "method": "vscode-ml",
+      "applied": true,
+      "id": "1792461235069-q3c4cqwu0",
+      "timestamp": 1792461235069
+    },
+    {
       "fileName": "Lógica de Login.md",
       "filePath": "00_EduFlow_Index/03_BackEnd/Lógica de Login.md",
       "codeBlock": {
