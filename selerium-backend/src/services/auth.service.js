@@ -115,9 +115,9 @@ const loginService = async (identifier, password) => {
  * @param {string} newPassword - La nueva contraseña elegida por el usuario.
  */
 const activateAccountService = async (userId, newPassword) => {
-  // 1. Validad la longitud mínima de la nueva cntraseña (Firebase Auth exige mínimo 6 caracteres)
-  if (newPassword.length < 6) {
-    throw new Error('La nueva contraseña debe tener al menos 6 caracteres.');
+  // 1. Validad la longitud mínima de la nueva cntraseña (Firebase Auth exige mínimo 8 caracteres)
+  if (newPassword.length < 8) {
+    throw new Error('La nueva contraseña debe tener al menos 8 caracteres.');
   }
 
   // 2. Buscar el documento del susuario en Firestore por su ID directo
