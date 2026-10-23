@@ -1,18 +1,22 @@
 // src/config/firebase.js
+const dotenv = require('dotenv');
+dotenv.config();
 
-// Si MOCK_MODE está activo, no intentamos conectar a Firebase
-// Esto evita el error de "serviceAccountKey.json vacío"
+// MOCK MODE: Si está activado, devolvemos objetos nulos sin cargar Firebase Admin
 if (process.env.MOCK_MODE === 'true') {
   console.log('⚠️  [MOCK MODE] Firebase desactivado. Usando datos simulados.');
   module.exports = { admin: null, db: null, auth: null };
 } else {
-  // Conexión real a Firebase (solo cuando MOCK_MODE=false y la clave esté disponible)
-  const admin = require('firebase-admin');
+  // Conexión real a Firebase (resuelve ESM/CommonJS para Node 22)
+  const firebaseAdminPkg = require('firebase-admin');
+  const admin = firebaseAdminPkg.default || firebaseAdminPkg;
   const serviceAccount = require('./serviceAccountKey.json');
 
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount)
-  });
+  if (!admin.apps.length) {
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount)
+    });
+  }
 
   const db = admin.firestore();
   const auth = admin.auth();
