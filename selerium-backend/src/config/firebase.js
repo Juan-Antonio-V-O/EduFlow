@@ -7,19 +7,20 @@ if (process.env.MOCK_MODE === 'true') {
   console.log('⚠️  [MOCK MODE] Firebase desactivado. Usando datos simulados.');
   module.exports = { admin: null, db: null, auth: null };
 } else {
-  // Conexión real a Firebase (resuelve ESM/CommonJS para Node 22)
-  const firebaseAdminPkg = require('firebase-admin');
-  const admin = firebaseAdminPkg.default || firebaseAdminPkg;
+  const admin = require('firebase-admin');
+  const { getFirestore } = require('firebase-admin/firestore');
+  const { getAuth } = require('firebase-admin/auth');
   const serviceAccount = require('./serviceAccountKey.json');
 
-  if (!admin.apps.length) {
+  // getApps() es el método oficial para validar si ya fue inicializado
+  if (!admin.getApps().length) {
     admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount)
+      credential: admin.cert(serviceAccount)
     });
   }
 
-  const db = admin.firestore();
-  const auth = admin.auth();
+  const db = getFirestore();
+  const auth = getAuth();
 
   module.exports = { admin, db, auth };
 }
