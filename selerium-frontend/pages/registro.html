@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro - Selerium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Hojas de estilos -->
+<link rel="stylesheet" href="../src/assets/styles/global.css">
+<link rel="stylesheet" href="../src/assets/styles/registro.css">
+</head>
+<body>
+<div class="left">
+
+    <div class="selerium"><span style="font-size:56px;"></span> SELERIUM</div>
+    <p>Portal Estudiantil • Acceso Seguro</p>
+  </div>
+</div>
+
+<div class="right">
+  <div class="form-box">
+    <h2>🎓 Crear Cuenta</h2>
+    <div class="subtitle">Regístrate con tus credenciales institucionales.</div>
+    
+    <form id="f">
+      <label>Correo institucional</label>
+      <div class="input"><span>✉️</span><input type="email" placeholder="usuario@escuela.edu" required></div>
+      
+      <label>Contraseña</label>
+      <div class="input"><span>🔒</span><input type="password" id="pass" placeholder="Crea tu contraseña" required></div>
+      
+      <div class="rules">
+        <b>La contraseña debe tener:</b>
+        <div class="rule" id="r1"><i>✕</i> 8 a 16 dígitos</div>
+        <div class="rule" id="r2"><i>✕</i> 1 Mayúscula (A-Z)</div>
+        <div class="rule" id="r3"><i>✕</i> 1 minúscula (a-z)</div>
+        <div class="rule" id="r4"><i>✕</i> 1 número (0-9)</div>
+        <div class="rule" id="r5"><i>✕</i> 1 signo (@ # $ % & *)</div>
+      </div>
+
+      <div class="check"><input type="checkbox" required> <span>Acepto el <a href="/privacidad">Aviso de Privacidad</a> y <a href="/terminos">Términos y Condiciones</a></span></div>
+      <button class="btn" id="btn" disabled>Registrarme →</button>
+      <div class="bottom">¿Ya tienes cuenta? <a href="index.html">Inicia Sesión</a></div>
+    </form>
+  </div>
+</div>
+
+<!-- JavaScript vinculado -->
+<script src="../src/js/registro.js"></script>
+</body>
+</html>
