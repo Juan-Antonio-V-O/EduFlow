@@ -65,7 +65,7 @@ const activate = async (req, res) => {
     const result = await activateAccountService(userId, newPassword);
 
     // 4. Respodemos con éxito (código 200) y un mensaje de confirmación
-    return re.status(200).json(result);
+    return res.status(200).json(result);
 
   } catch (error) {
     // Si la contrasela era menor a 6 caracteres, el ususario no existe o ya estaba activo

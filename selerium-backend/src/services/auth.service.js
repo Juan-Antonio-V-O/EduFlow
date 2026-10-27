@@ -167,8 +167,8 @@ const loginService = async (identifier, password) => {
  * activateAccountService - Activa la cuenta en el primer inicio de sesión.
  */
 const activateAccountService = async (userId, newPassword) => {
-  if (newPassword.length < 6) {
-    throw new Error('La nueva contraseña debe tener al menos 6 caracteres.');
+  if (newPassword.length < 8) {
+    throw new Error('La nueva contraseña debe tener al menos 8 caracteres.');
   }
 
   // ==================================================================
@@ -209,10 +209,14 @@ const activateAccountService = async (userId, newPassword) => {
     throw new Error('Esta cuenta ya ha sido activada anteriormente. Por favor, inicia sesión normalmente.');
   }
 
-  // Actualiza la contraseña en Firebase Authentication
-  await auth.updateUser(userId, { password: newPassword });
+  // Intentamos actualizar la contraseña en Firebase Auth si el usuario existe ahí
+  try {
+    await auth.updateUser(userId, { password: newPassword });
+  } catch (authError) {
+    console.warn(`Aviso Auth: ${authError.message}. Se procede a activar en Firestore.`);
+  }
 
-  // Actualiza el documento en Firestore
+  // Actualiza el documento en Firestore marcando la cuenta activa
   await userRef.update({
     isActivated: true,
     activatedAt: new Date()
