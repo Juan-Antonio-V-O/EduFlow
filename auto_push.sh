@@ -39,3 +39,4 @@ echo -e "${GREEN}4. Subiendo cambios a GitHub...${NC}"
 git push origin "$BRANCH"
 
 echo -e "${GREEN}✅ ¡Listo! Repositorio actualizado con éxito.${NC}"
+git status
