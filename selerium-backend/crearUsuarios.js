@@ -1,4 +1,5 @@
 // Ojo aquí: la ruta cambió porque ahora firebase.js está en src/config/
+const bcrypt = require('bcryptjs');
 const { db, admin, auth } = require('./src/config/firebase');
 
 const usuarios = [
@@ -26,13 +27,18 @@ async function crearUsuarios() {
                 displayName: user.name
             });
 
+            // Generar hash de la contraseña con bcrypt
+            const salt = await bcrypt.genSalt(10);
+            const hashedPassword = await bcrypt.hash(user.password, salt);
+
             // 2. Guardar en Firestore
             await db.collection('users').doc(userRecord.uid).set({
                 name: user.name,
                 email: user.email,
                 matricula: user.matricula,
                 role: user.role,
-                isActivated: true,
+                passwordHash: hashedPassword,
+                isActivated: false,
                 createdAt: new Date(),
                 updatedAt: new Date()
             });

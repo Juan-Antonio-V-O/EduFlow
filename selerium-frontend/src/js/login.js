@@ -54,12 +54,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Caso A: Primer inicio de sesión (Requiere cambio de contraseña)
         if (result.requiresActivation) {
-          showStatus("⚠️ Primer inicio de sesión. Debes activar tu cuenta cambiando tu contraseña.", false);
+          showStatus("⚠️ Primer inicio de sesión. Redirigiendo para activar tu cuenta...", false);
           if (result.data?.userId) {
             sessionStorage.setItem("activationUserId", result.data.userId);
             sessionStorage.setItem("activationEmail", result.data.email || "");
           }
-          alert(`Hola ${result.data?.email || "usuario"}. Es tu primer acceso al campus. Debes activar tu cuenta y cambiar tu contraseña provisional.`);
+          setTimeout(() => {
+            window.location.href = "./pages/registro.html";
+          }, 1000);
           return;
         }
 

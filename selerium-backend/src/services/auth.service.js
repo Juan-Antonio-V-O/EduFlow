@@ -263,6 +263,8 @@ const loginService = async (identifier, password) => {
     if (!isValid) {
       throw new Error('Contraseña incorrecta.');
     }
+  } else {
+    throw new Error('Contraseña incorrecta o cuenta sin inicializar.');
   }
 
   return {
