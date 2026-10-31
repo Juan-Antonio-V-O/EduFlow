@@ -14,7 +14,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const isPassword = passwordInput.type === "password";
       passwordInput.type = isPassword ? "text" : "password";
       toggleBtn.setAttribute("aria-label", isPassword ? "Ocultar contraseña" : "Mostrar contraseña");
-      toggleBtn.style.color = isPassword ? "var(--azul)" : "var(--texto-secundario)";
+      // Cambia el ícono SVG de forma limpia
+      if (isPassword) {
+        toggleBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#eye"/></svg>';
+      } else {
+        toggleBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#eye-off"/></svg>';
+      }
     });
   }
 

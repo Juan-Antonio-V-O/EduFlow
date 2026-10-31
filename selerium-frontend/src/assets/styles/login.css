@@ -489,3 +489,61 @@
       background: var(--error-fondo);
       color: var(--error);
     }
+    /* 1. Ocultar el ojo nativo que pone el navegador (Edge / Chrome) */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+/* 2. Dejar tu botón personalizado con el color azul por defecto */
+.toggle-password {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--azul); /* Aquí queda en azul fijo */
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.toggle-password:hover {
+  color: #2143b3; /* Un azul un poco más oscuro al pasar el cursor */
+}
+
+.toggle-password:active {
+  transform: scale(0.95);
+}
+
+.toggle-password .icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+/* Fija el tamaño exacto del botón y del icono para evitar saltos */
+.toggle-password {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toggle-password .icon {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+}
