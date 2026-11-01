@@ -9,6 +9,7 @@ const cors = require('cors');
 
 //3. Importar las rutas modularias
 const authRutes = require('./src/routes/auth.routes');
+const tareasRoutes = require('./src/routes/tareas.routes');
 
 //4. Crear la instancia de la aplicación Express
 const app = express();
@@ -33,6 +34,9 @@ app.get('/', (req, res) => {
 
 // conectamos todas las rutass que comiencen con /api/auth
 app.use('/api/auth', authRutes);
+
+// conectamos las rutas de tareas
+app.use('/api/tareas', tareasRoutes);
 
 // =========================================================================
 // LEVANTAR EL SERVIDOR
