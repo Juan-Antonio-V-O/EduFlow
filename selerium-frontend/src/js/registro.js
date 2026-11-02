@@ -33,6 +33,19 @@ if (p) {
       if (!ok) all = false;
     }
     b.disabled = !all;
+
+    // --- AGREGAR ESTO PARA MOSTRAR U OCULTAR EL CUADRO ---
+        const rulesBox = document.getElementById('rulesBox');
+        if (rulesBox) {
+            if (all || p.value.length === 0) {
+                rulesBox.style.display = 'none'; // Se oculta si cumple todo o está vacío
+            } else {
+                rulesBox.style.display = 'block'; // Se muestra si le falta alguna regla
+            }
+        }
+        // -----------------------------------------------------
+
+
   });
 }
 
