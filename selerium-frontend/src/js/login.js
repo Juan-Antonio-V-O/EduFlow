@@ -104,3 +104,30 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// Lógica para las Ventanas Flotantes (Modales) en el Login
+const openModalLinks = document.querySelectorAll('.open-modal');
+const modals = document.querySelectorAll('.modal-overlay');
+const closeButtons = document.querySelectorAll('.modal-close, .close-btn');
+
+openModalLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = link.getAttribute('data-target');
+    const modal = document.getElementById(targetId);
+    if (modal) modal.style.display = 'flex';
+  });
+});
+
+closeButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    modals.forEach(modal => modal.style.display = 'none');
+  });
+});
+
+modals.forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+});

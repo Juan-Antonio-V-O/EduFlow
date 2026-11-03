@@ -230,3 +230,119 @@ label {
   .left { display: none; }
   .right { width: 100%; }
 }
+/* --- Ajustes definitivos para el ojito y desactivar icono nativo del navegador --- */
+
+/* 1. Oculta el icono nativo de ojo/contraseña que ponen los navegadores */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-clear-button {
+  display: none !important;
+}
+
+/* 2. Ajusta el contenedor de la contraseña */
+.input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input input {
+  width: 100%;
+  padding: 12px 40px 12px 40px; /* Da espacio a la izquierda para el icono de candado y a la derecha para el ojito */
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+  background: transparent;
+}
+
+/* 4. Estilos y posicionamiento exacto del botón del ojito */
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  z-index: 2;
+}
+
+.toggle-password .icon {
+  width: 20px;
+  height: 20px;
+  color: #9ca3af;
+  transition: color 0.2s;
+}
+
+.toggle-password:hover .icon {
+  color: #1e2248;
+}
+
+/* --- Estilos definitivos para los Modales --- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 600px;
+  max-height: 85vh;          /* Altura máxima respecto a la pantalla */
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow-y: auto;          /* Activa el scroll en toda la tarjeta si el texto es largo */
+  box-sizing: border-box;
+  animation: modalFadeIn 0.3s ease;
+}
+
+.modal-body {
+  margin-top: 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.modal-close:hover {
+  color: #1e2248;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

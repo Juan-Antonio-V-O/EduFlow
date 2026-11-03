@@ -11,30 +11,54 @@
 <link rel="stylesheet" href="../src/assets/styles/registro.css">
 </head>
 <body>
-<div class="left">
 
+<!-- 1. Definiciones SVG globales (Ocultas) para los iconos del ojo -->
+<svg class="svg-definitions" aria-hidden="true" style="display: none;">
+  <defs>
+    <!-- Icono Ojo Abierto -->
+    <symbol id="eye" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3" fill="currentColor"/>
+    </symbol>
+
+    <!-- Icono Ojo Cerrado / Párpado limpio -->
+    <symbol id="eye-off" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3 5 10 5 10-5 10-5M15 15l2 3M9 15l-2 3M12 16v3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="left">
     <div class="selerium"><span style="font-size:56px;"></span> SELERIUM</div>
     <p>Portal Estudiantil • Acceso Seguro</p>
-  </div>
 </div>
 
 <div class="right">
   <div class="form-box">
-    <h2> Crear Cuenta</h2>
+    <h2>🎓 Crear Cuenta</h2>
     <div class="subtitle">Regístrate con tus credenciales institucionales.</div>
     
     <form id="f">
       <label>Correo institucional</label>
-      <div class="input"><span></span><input type="email" placeholder="usuario@escuela.edu" required></div>
+      <div class="input"><span>✉️</span><input type="email" placeholder="usuario@escuela.edu" required></div>
       
       <label>Contraseña</label>
-      <div class="input"><span></span><input type="password" id="pass" placeholder="Crea tu contraseña" required></div>
+      <div class="input">
+        <span>🔒</span>
+        <input type="password" id="pass" placeholder="Crea tu contraseña" required>
+        
+        <!-- Botón interactivo del ojito integrado -->
+        <button
+          class="toggle-password"
+          type="button"
+          id="toggle-password"
+          aria-label="Mostrar contraseña"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#eye-off"/></svg>
+        </button>
+      </div>
       
-
-
-
-
-      <div class="rules"id="rulesBox">
+      <div class="rules" id="rulesBox">
         <b>La contraseña debe tener:</b>
         <div class="rule" id="r1"><i>✕</i> 8 a 16 dígitos</div>
         <div class="rule" id="r2"><i>✕</i> 1 Mayúscula (A-Z)</div>
@@ -43,10 +67,71 @@
         <div class="rule" id="r5"><i>✕</i> 1 signo (@ # $ % & *)</div>
       </div>
 
-      <div class="check"><input type="checkbox" required> <span>Acepto el <a href="../privacidad.html">Aviso de Privacidad</a> y <a href="../terminos.html">Términos y Condiciones</a></span></div>
+      <!-- Checkbox de Aceptación con enlaces que abren las ventanas flotantes -->
+      <div class="check">
+        <input type="checkbox" required> 
+        <span>Acepto el <a href="#" class="open-modal" data-target="modal-privacidad">Aviso de Privacidad</a> y los <a href="#" class="open-modal" data-target="modal-terminos">Términos y Condiciones</a></span>
+      </div>
+
+      <!-- Un solo Botón de Registro -->
       <button class="btn" id="btn" disabled>Registrarme →</button>
-      <div class="bottom">¿Ya tienes cuenta? <a href="../index.html">Inicia Sesión</a></div>
+
+      <!-- Enlaces inferiores (Inicio de sesión y Soporte en modal) -->
+      <div class="bottom" style="display: flex; justify-content: space-between; margin-top: 16px;">
+        <span>¿Ya tienes cuenta? <a href="../index.html">Inicia Sesión</a></span>
+        <a href="#" class="open-modal" data-target="modal-soporte" style="color: #6b7280; text-decoration: underline;">Soporte Técnico</a>
+      </div>
     </form>
+  </div>
+</div>
+
+<!-- VENTANAS FLOTANTES (MODALES) -->
+<div id="modal-privacidad" class="modal-overlay">
+  <div class="modal-content" style="max-height: 80vh; overflow-y: auto !important;">
+    <button class="modal-close">&times;</button>
+    <h2>Aviso de Privacidad</h2>
+    <div class="modal-body">
+      <p>En <strong>Selerium</strong>, protegemos tus datos personales de acuerdo con las normativas vigentes de seguridad. Este aviso describe cómo recopilamos, usamos y resguardamos tu información institucional.</p>
+      <h3>1. Información que recopilamos</h3>
+      <p>Recopilamos datos de identificación y credenciales académicas estrictamente necesarios para el acceso al portal estudiantil.</p>
+      <h3>2. Uso de la información</h3>
+      <p>La información recopilada se utiliza exclusivamente para validar el acceso al sistema, autenticar tu cuenta institucional y garantizar la seguridad de la plataforma.</p>
+      <h3>3. Protección de datos</h3>
+      <p>Implementamos medidas de seguridad técnicas y administrativas para proteger tus datos contra acceso no autorizado, pérdida o alteración.</p>
+    </div>
+    <button class="btn close-btn" style="padding: 10px; background: #1e2248; color: white; border: none; border-radius: 8px; cursor: pointer;">Entendido</button>
+  </div>
+</div>
+
+<div id="modal-terminos" class="modal-overlay">
+  <div class="modal-content" style="max-height: 80vh; overflow-y: auto !important;">
+    <button class="modal-close">&times;</button>
+    <h2>Términos y Condiciones</h2>
+    <div class="modal-body">
+      <p>Bienvenido a <strong>Selerium</strong>. Al registrarte y utilizar nuestra plataforma estudiantil, aceptas cumplir con los términos de uso académico y de seguridad de la red institucional.</p>
+      <h3>1. Uso de la Cuenta</h3>
+      <p>Eres responsable de mantener la confidencialidad de tus credenciales y del uso adecuado del portal.</p>
+      <h3>2. Restricciones del Sistema</h3>
+      <p>Queda estrictamente prohibido intentar vulnerar la seguridad del sitio, realizar pruebas de penetración no autorizadas o comprometer la integridad de la base de datos.</p>
+      <h3>3. Modificaciones</h3>
+      <p>Nos reservamos el derecho de actualizar estos términos en cualquier momento para reflejar mejoras en la plataforma o cambios normativos.</p>
+    </div>
+    <button class="btn close-btn" style="padding: 10px; background: #1e2248; color: white; border: none; border-radius: 8px; cursor: pointer;">Entendido</button>
+  </div>
+</div>
+
+<div id="modal-soporte" class="modal-overlay">
+  <div class="modal-content" style="max-height: 80vh; overflow-y: auto !important;">
+    <button class="modal-close">&times;</button>
+    <h2>🛠️ Soporte Técnico</h2>
+    <div class="modal-body" style="text-align: center;">
+      <p>¿Tienes problemas para activar tu cuenta o con tus credenciales?</p>
+      <div style="background: #f6f5fb; padding: 12px; border-radius: 8px; color: #2f3d8a; font-weight: 600; margin: 15px 0;">
+        soporte@selerium.edu
+      </div>
+      <p style="font-size: 12px; color: #9ca3af;">Horario de atención: Lunes a Viernes de 8:00 AM a 6:00 PM.</p>
+    </div>
+    <button class="btn close-btn" style="padding: 10px; background: #1e2248; color: white; border: none; border-radius: 8px; cursor: pointer;">Cerrar</button>
   </div>
 </div>
 

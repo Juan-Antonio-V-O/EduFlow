@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Acceso al campus · Selerium</title>
 
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap)" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./src/assets/styles/login.css">
+  <!-- Opcional: Si tus estilos de modales están en otro archivo, asegúrate de importarlos o incluirlos en tu CSS de login -->
 </head>
 
 <body>
@@ -36,13 +37,13 @@
         <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
       </symbol>
 
-<!-- Icono Ojo Abierto -->
+      <!-- Icono Ojo Abierto -->
       <symbol id="eye" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
         <circle cx="12" cy="12" r="3" fill="currentColor"/>
       </symbol>
 
-<!-- Icono Ojo Cerrado / Párpado limpio definitivo -->
+      <!-- Icono Ojo Cerrado / Párpado limpio definitivo -->
       <symbol id="eye-off" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3 5 10 5 10-5 10-5M15 15l2 3M9 15l-2 3M12 16v3"/>
       </symbol>
@@ -64,7 +65,7 @@
 
   <main class="login">
     <section class="welcome" aria-labelledby="welcome-title">
-    <div class="brand">
+      <div class="brand">
         <div class="brand-icon-box">
           <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
         </div>
@@ -73,10 +74,7 @@
       </div>
 
       <div class="welcome-content">
-        <span class="badge">
-
-          
-        </span>
+        <span class="badge"></span>
 
         <h2 id="welcome-title">
           Cada día, un paso más cerca de tu futuro.
@@ -96,7 +94,8 @@
     <section class="access" aria-labelledby="login-title">
       <header class="help">
         <span>¿Dudas o problemas?</span>
-        <a href="#soporte">Soporte técnico ↗</a>
+        <!-- Enlace superior de soporte adaptado al modal -->
+        <a href="#" class="open-modal" data-target="modal-soporte">Soporte técnico ↗</a>
       </header>
 
       <div class="form-container">
@@ -184,14 +183,38 @@
       <footer class="legal">
         <span>© 2026 Selerium · Sistema Escolar</span>
         <div class="legal-links">
-          <a href="#privacidad">Privacidad</a>
-          <span aria-hidden="true">·</span>
-          <a href="#terminos">Términos</a>
+          <!-- Enlace de Privacidad adaptado al modal (sin Términos) -->
+          <a href="#" class="open-modal" data-target="modal-privacidad">Privacidad</a>
         </div>
       </footer>
     </section>
   </main>
 
-  <script src="./src/js/login.js"></script>
+<!-- VENTANA FLOTANTE DE AVISO DE PRIVACIDAD (ACTUALIZADA Y MÁS COMPLETA) -->
+<div id="modal-privacidad" class="modal-overlay">
+  <div class="modal-content" style="max-height: 80vh; overflow-y: auto !important;">
+    <button class="modal-close">&times;</button>
+    <h2>Aviso de Privacidad</h2>
+    <div class="modal-body">
+      <p>En <strong>Selerium</strong>, protegemos tus datos personales de acuerdo con las normativas vigentes de seguridad institucional. Este aviso describe cómo recopilamos, usamos y resguardamos tu información.</p>
+      
+      <h3>1. Información que recopilamos</h3>
+      <p>Recopilamos datos de identificación, correo electrónico institucional y credenciales académicas estrictamente necesarios para el acceso y control dentro de la plataforma escolar.</p>
+      
+      <h3>2. Uso de la información</h3>
+      <p>La información recopilada se utiliza exclusivamente para validar tu identidad, autenticar el acceso al campus virtual, gestionar tus servicios escolares y garantizar la seguridad del sistema.</p>
+      
+      <h3>3. Protección y resguardo de datos</h3>
+      <p>Implementamos medidas de seguridad técnicas, físicas y administrativas para proteger tus datos personales contra accesos no autorizados, pérdida, alteración o divulgación indebida.</p>
+      
+      <h3>4. Actualizaciones al aviso</h3>
+      <p>Nos reservamos el derecho de actualizar este aviso de privacidad para reflejar mejoras tecnológicas o cambios en las políticas institucionales de la plataforma.</p>
+    </div>
+    <button class="btn close-btn" style="padding: 10px; background: #1e2248; color: white; border: none; border-radius: 8px; cursor: pointer; width: 100%;">Entendido</button>
+  </div>
+</div>
+
+<!-- JavaScript vinculado -->
+ <script src="./src/js/login.js"></script>
 </body>
 </html>
