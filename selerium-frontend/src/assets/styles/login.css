@@ -94,7 +94,7 @@
         radial-gradient(circle at 10% 20%, rgba(128, 86, 217, 0.3) 0%, transparent 40%),
         radial-gradient(circle at 90% 80%, rgba(49, 89, 215, 0.4) 0%, transparent 50%),
         linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.95) 100%),
-        url("[https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop](https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop)") center / cover no-repeat;
+        url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop") center / cover no-repeat;
       transition: transform 10s ease;
     }
 

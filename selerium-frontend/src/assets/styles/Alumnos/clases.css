@@ -68,11 +68,12 @@
     .classes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .card { overflow: hidden; border: 1px solid var(--borde); border-radius: 11px; background: var(--blanco); }
     .cover { position: relative; height: 110px; background-color: var(--azul-claro); background-position: center; background-size: cover; }
-    .math { background-image: url("img/matematicas.jpg"); }
-    .biology { background-color: var(--morado-claro); background-image: url("img/biologia.jpg"); }
-    .history { background-color: var(--dorado-portada); background-image: url("img/historia.jpg"); }
-    .literature { background-color: var(--morado-claro); background-image: url("img/literatura.jpg"); }
-    .english { background-image: url("img/ingles.jpg"); }
+    /* Portadas provisionales: el repositorio no incluye las imágenes img/*.jpg */
+    .math { background-image: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%); }
+    .biology { background-color: var(--morado-claro); background-image: linear-gradient(135deg, #ede9fe 0%, #c4b5fd 100%); }
+    .history { background-color: var(--dorado-portada); background-image: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%); }
+    .literature { background-color: var(--morado-claro); background-image: linear-gradient(135deg, #fae8ff 0%, #d8b4fe 100%); }
+    .english { background-image: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%); }
     .bookmark { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--borde); border-radius: 7px; color: var(--texto); background: var(--blanco); font-size: 19px; }
     .bookmark[aria-pressed="true"] { color: var(--azul); background: var(--azul-claro); border-color: var(--azul); }
     .card-body { padding: 20px; }

@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
             sessionStorage.setItem("activationEmail", result.data.email || "");
           }
           setTimeout(() => {
-            window.location.href = "./pages/registro.html";
+            window.location.href = "./Templates/registro.html";
           }, 1000);
           return;
         }
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Redirigir a la vista principal
         setTimeout(() => {
-          window.location.href = "./pages/inicio.html";
+          window.location.href = "./Templates/Alumnos/inicio.html";
         }, 800);
 
       } catch (err) {

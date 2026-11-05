@@ -14,7 +14,7 @@ const userData = sessionStorage.getItem("user");
 if (userData) {
   try {
     const user = JSON.parse(userData);
-    const welcomeTitle = document.getElementById("welcome-title");
+    const welcomeTitle = document.getElementById("page-title");
     if (welcomeTitle && user.name) {
       welcomeTitle.textContent = `Bienvenido(a), ${user.name} 👋`;
     }
