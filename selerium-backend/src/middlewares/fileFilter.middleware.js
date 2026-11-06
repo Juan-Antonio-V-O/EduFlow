@@ -32,7 +32,14 @@ const fileFilter = (req, file, cb) => {
   if (allowedMimes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error('Tipo de archivo no permitido. Solo se aceptan imágenes, documentos, audios, videos y archivos comprimidos compatibles.'), false);
+    // Se marca el error con un código propio para que el manejador global
+    // de index.js pueda responder JSON (400) en lugar de HTML con stack trace.
+    const error = new Error(
+      'Tipo de archivo no permitido. Solo se aceptan imágenes, documentos, audios, videos y archivos comprimidos compatibles.'
+    );
+    error.code = 'INVALID_FILE_TYPE';
+    error.status = 400;
+    cb(error, false);
   }
 };
 

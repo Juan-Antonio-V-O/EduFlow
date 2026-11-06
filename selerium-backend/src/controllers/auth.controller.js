@@ -1,6 +1,8 @@
 // src/controllers/auth.controller.js
 
 const { loginService, activateAccountService, registerService } = require('../services/auth.service');
+const { generarToken } = require('../services/token.service');
+const authConfig = require('../config/auth.config');
 
 /**
  * register - Controlador para dar de alta nuevos usuarios.
@@ -48,8 +50,15 @@ const login = async (req, res) => {
       });
     }
 
+    // El login exitoso emite un JWT que el frontend debe enviar
+    // en el header "Authorization: Bearer <token>" en rutas protegidas.
+    const token = generarToken(result.user);
+
     return res.status(200).json({
       requiresActivation: false,
+      token,
+      tokenType: 'Bearer',
+      expiresIn: authConfig.jwtExpiresIn,
       data: result
     });
 
