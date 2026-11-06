@@ -809,6 +809,7 @@ module.exports = {
   verificarProfesorDuenoTarea,
   verificarAccesoAlumnoTarea,
   verificarProfesorDuenoCurso,
+  obtenerCourseIdsDelAlumno,
   listarTareas,
   crearTarea,
   obtenerTarea,

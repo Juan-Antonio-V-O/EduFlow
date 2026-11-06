@@ -15,6 +15,10 @@ const storage = multer.memoryStorage();
 const upload = multer({
   storage: storage,
   fileFilter: fileFilter,
+  // Los navegadores envían los nombres de archivo en UTF-8. Sin esta opción
+  // Busboy (el parser de Multer) los interpreta como latin1 y los nombres
+  // con tildes o ñ se guardan como "GuÃ­a". Con "utf8" se conservan bien.
+  defParamCharset: 'utf8',
   limits: {
     // Convertimos MB de configuración a bytes para Multer.
     fileSize: storageConfig.maxFileSizeMB * 1024 * 1024,

@@ -114,3 +114,5 @@ se refleja hasta que el token expire o el usuario vuelva a iniciar sesión.
 
 Una vez guardado el token, el contrato de tareas, entregas y calificaciones
 está en `docs/API_TAREAS.md`.
+
+El contrato de la biblioteca de recursos está en `docs/API_BIBLIOTECA.md`.

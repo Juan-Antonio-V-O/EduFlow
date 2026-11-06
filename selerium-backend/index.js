@@ -13,6 +13,7 @@ const authRutes = require('./src/routes/auth.routes');
 const tareasRoutes = require('./src/routes/tareas.routes');
 const entregasRoutes = require('./src/routes/entregas.routes');
 const calificacionesRoutes = require('./src/routes/calificaciones.routes');
+const bibliotecaRoutes = require('./src/routes/biblioteca.routes');
 
 // Error de aplicación (permite responder JSON uniforme también en el
 // manejador global de errores).
@@ -103,6 +104,9 @@ app.use('/api/tareas', tareasRoutes);
 // conectamos las rutas de entregas y calificaciones
 app.use('/api/entregas', entregasRoutes);
 app.use('/api/calificaciones', calificacionesRoutes);
+
+// conectamos las rutas de la biblioteca de recursos
+app.use('/api/biblioteca', bibliotecaRoutes);
 
 // =========================================================================
 // MANEJO DE ERRORES DE SUBIDA

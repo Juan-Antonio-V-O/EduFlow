@@ -1,0 +1,15 @@
+{
+  "_nota": "Archivo de EJEMPLO. Copiar a scripts/migracion-p2.json, completar el mapeo real y ejecutar primero sin --apply. Este ejemplo solo propone Matemáticas 101 para profesor1 porque ya existe una tarea suya en ese curso; los demás cursos y todas las inscripciones quedan pendientes de decisión.",
+  "courses": {
+    "curso_matematicas_101": "profesor1@escuela.edu"
+  },
+  "enrollments": [],
+  "libraryCourseFixes": [
+    {
+      "resourceId": "1mr3M7uzNMSH5xT3OHC5",
+      "courseId": "SF1I4eve4f19TBjH8d05"
+    }
+  ],
+  "syncLibraryUploaders": true,
+  "removeLegacyEnrollments": true
+}

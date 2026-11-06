@@ -1,0 +1,15 @@
+{
+  "_nota": "Mapeo parcial aprobado: Matemáticas 101 -> profesor1 (ya tenía una tarea suya), corrección del courseId del recurso de Biología, sincronización de uploadedBy de los recursos de Matemáticas y borrado lógico de las 2 inscripciones legacy. Los otros 3 cursos y las inscripciones de alumnos quedan pendientes de decisión.",
+  "courses": {
+    "curso_matematicas_101": "profesor1@escuela.edu"
+  },
+  "enrollments": [],
+  "libraryCourseFixes": [
+    {
+      "resourceId": "1mr3M7uzNMSH5xT3OHC5",
+      "courseId": "SF1I4eve4f19TBjH8d05"
+    }
+  ],
+  "syncLibraryUploaders": true,
+  "removeLegacyEnrollments": true
+}
