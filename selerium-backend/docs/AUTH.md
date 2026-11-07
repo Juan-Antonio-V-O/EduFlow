@@ -118,3 +118,5 @@ está en `docs/API_TAREAS.md`.
 El contrato de la biblioteca de recursos está en `docs/API_BIBLIOTECA.md`.
 
 El contrato de cursos está en `docs/API_CURSOS.md`.
+
+El contrato del perfil y cambio de contraseña está en `docs/API_PERFIL.md`.

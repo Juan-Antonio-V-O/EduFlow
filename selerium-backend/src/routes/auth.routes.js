@@ -4,6 +4,8 @@ const router = express.Router();
 const { rateLimit } = require('express-rate-limit');
 
 const authController = require('../controllers/auth.controller');
+const perfilController = require('../controllers/perfil.controller');
+const { verifyTokenAndRole } = require('../middlewares/auth.middlewares');
 const authConfig = require('../config/auth.config');
 
 // Limita los intentos de login para dificultar ataques de fuerza bruta.
@@ -28,5 +30,29 @@ router.post('/login', loginLimiter, authController.login);
 
 // POST /api/auth/activate -> Activar cuenta y establecer nueva contraseña
 router.post('/activate', authController.activate);
+
+// ---------------------------------------------------------------------------
+// Perfil del usuario autenticado
+// ---------------------------------------------------------------------------
+// GET /api/auth/me -> Perfil público del usuario del token.
+router.get(
+  '/me',
+  verifyTokenAndRole(['student', 'teacher']),
+  perfilController.obtenerPerfil
+);
+
+// PATCH /api/auth/me -> Actualizar el nombre visible.
+router.patch(
+  '/me',
+  verifyTokenAndRole(['student', 'teacher']),
+  perfilController.actualizarPerfil
+);
+
+// POST /api/auth/change-password -> Cambiar contraseña con la actual.
+router.post(
+  '/change-password',
+  verifyTokenAndRole(['student', 'teacher']),
+  perfilController.cambiarPassword
+);
 
 module.exports = router;
