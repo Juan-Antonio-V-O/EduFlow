@@ -58,6 +58,9 @@ const verifyTokenAndRole = (allowedRoles = [], options = {}) => {
       return res.status(401).json({
         success: false,
         message: 'Token no proporcionado. Inicia sesión nuevamente.',
+        // Código estable para que el frontend distinga este caso sin
+        // depender del texto del mensaje.
+        code: 'UNAUTHORIZED',
       });
     }
 
@@ -77,6 +80,8 @@ const verifyTokenAndRole = (allowedRoles = [], options = {}) => {
         return res.status(403).json({
           success: false,
           message: 'No tienes permiso para realizar esta acción.',
+          // Mismo código que usan los servicios para los permisos de negocio.
+          code: 'FORBIDDEN',
         });
       }
 
@@ -87,6 +92,7 @@ const verifyTokenAndRole = (allowedRoles = [], options = {}) => {
       return res.status(401).json({
         success: false,
         message: expirado ? 'Tu sesión expiró. Inicia sesión nuevamente.' : 'Token inválido.',
+        code: 'UNAUTHORIZED',
       });
     }
   };
@@ -108,6 +114,9 @@ const requireRole = (...roles) => {
       return res.status(401).json({
         success: false,
         message: 'Token no proporcionado. Inicia sesión nuevamente.',
+        // Código estable para que el frontend distinga este caso sin
+        // depender del texto del mensaje.
+        code: 'UNAUTHORIZED',
       });
     }
 
@@ -115,6 +124,7 @@ const requireRole = (...roles) => {
       return res.status(403).json({
         success: false,
         message: 'No tienes permiso para realizar esta acción.',
+        code: 'FORBIDDEN',
       });
     }
 
