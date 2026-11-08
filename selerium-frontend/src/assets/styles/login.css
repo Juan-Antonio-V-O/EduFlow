@@ -77,12 +77,14 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+
+      justify-content: center;
+      align-items: center;
       padding: 56px;
       overflow: hidden;
       color: var(--blanco);
       background: var(--azul-oscuro);
-      isolation: isolate;
+      
     }
 
     .welcome::before {
@@ -104,8 +106,11 @@
 
     .brand {
       display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
       gap: 12px;
+      margin-top: 90px;
     }
 
     .brand-icon-box {
@@ -133,9 +138,9 @@
     }
 
     .welcome-content {
-      margin-top: auto;
+      margin-20px 0 0 0;
       margin-bottom: auto;
-      padding: 40px 0;
+      padding: 0;
     }
 
     .badge {
@@ -157,7 +162,7 @@
       max-width: 580px;
       margin: 20px 0;
       font-family: "Lora", serif;
-      font-size: clamp(34px, 3.2vw, 48px);
+      font-size: 20px;
       font-weight: 400;
       line-height: 1.2;
     }
@@ -603,4 +608,9 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
 @keyframes modalFadeIn {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+.logo{
+    width:200px;
+    height:auto;
+  
 }
