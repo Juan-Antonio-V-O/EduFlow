@@ -15,13 +15,13 @@ Este documento contiene la lista actualizada de los usuarios de prueba creados e
 
 ## 🎓 Alumnos / Estudiantes (`student`)
 
-| Nombre | Correo Institucional | Matrícula | Contraseña | Estado | UID |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Luis Martínez** | `alumno1@escuela.edu` | `A2026001` | `Password123!` | 🟢 **Activo** | `Tpvrszn2gXb9qmKrZgWMr1OFI2R2` |
-| **María Fernanda** | `alumno2@escuela.edu` | `A2026002` | `Password123!` | 🟢 **Activo** | `CNHT4B7FgecPjWSSCgTzzvXB5fM2` |
-| **Jorge Pérez** | `alumno3@escuela.edu` | `A2026003` | `Password123!` | ⏳ Pendiente activación | `6srHNRY7NZVYanZtFIksVeaDgHr1` |
-| **Juan Pérez** | `alumno4@escuela.edu` | `A2026004` | `1234567!` | ⏳ Pendiente activación | `fyzk8GI6S0NMY8lRk1eoM2ZEGZP2` |
-| **Juan Pérez (Seed inicial)** | `juan@escuela.edu` | `A2024001` | *(Contraseña provisional previa)* | ⏳ Pendiente activación | `uid_prueba_001` |
+| Nombre                        | Correo Institucional  | Matrícula  | Contraseña                        | Estado                 | UID                            |
+| :---------------------------- | :-------------------- | :--------- | :-------------------------------- | :--------------------- | :----------------------------- |
+| **Luis Martínez**             | `alumno1@escuela.edu` | `A2026001` | `Password123!`                    | 🟢 **Activo**          | `Tpvrszn2gXb9qmKrZgWMr1OFI2R2` |
+| **María Fernanda**            | `alumno2@escuela.edu` | `A2026002` | `Password123!`                    | 🟢 **Activo**          | `CNHT4B7FgecPjWSSCgTzzvXB5fM2` |
+| **Jorge Pérez**               | `alumno3@escuela.edu` | `A2026003` | `Password123!`                    | ⏳ Pendiente activación | `6srHNRY7NZVYanZtFIksVeaDgHr1` |
+| **Juan Pérez**                | `alumno4@escuela.edu` | `A2026004` | `1234567!`                        | ⏳ Pendiente activación | `fyzk8GI6S0NMY8lRk1eoM2ZEGZP2` |
+| **Juan Pérez (Seed inicial)** | `juan@escuela.edu`    | `A2024001` | *(Contraseña provisional previa)* | ⏳ Pendiente activación | `uid_prueba_001`               |
 
 ---
 

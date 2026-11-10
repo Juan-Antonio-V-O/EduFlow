@@ -38,8 +38,8 @@ kanban-plugin: board
 
 ## ✅ Completado
 
-- [ ] Configuración inicial del proyecto EduFlow en Obsidian [[@BK2_Antonio]] #gestion
 - [ ] Definición de roles y responsabilidades del equipo [[@UXUI_Belen]] #gestion
+- [ ] Configuración inicial del proyecto EduFlow en Obsidian [[@BK2_Antonio]] #gestion
 
 
 ## Metadata
@@ -50,6 +50,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board"}
+{"kanban-plugin":"board","list-collapse":[null]}
 ```
 %%

@@ -15,6 +15,7 @@ Bitácora cronológica del proyecto **Selerium (EduFlow)**. Cada nota resume qu�
 | 2026-11-07 | Backend | Perfil y cambio de contraseña | ✅ Completado (`fb85e2c`) | [[2026-11-07 Backend implementado]] |
 | 2026-11-07 | Backend | Estado del backend: hecho y pendiente | 🟡 Documentado; migración pendiente | [[2026-11-07 Backend implementado]] · [[2026-11-07 Backend pendiente]] |
 | 2026-11-09 | Frontend | Integración de auth, clases y tareas del alumno | ✅ Completado (`8edbebc`) | [[2026-11-09 Integración del frontend de alumno]] |
+| 2026-11-10 | Backend / Infra | Verificación FTP y migración de una entrega real | ✅ Completado | [[2026-11-10 Almacenamiento FTP verificado]] |
 
 ## 🗃️ Notas anteriores
 
@@ -28,7 +29,8 @@ Bitácora cronológica del proyecto **Selerium (EduFlow)**. Cada nota resume qu�
 ## 📌 Estado actual
 
 - **Frontend:** login, clases y tareas del alumno ya consumen la API real. Inicio, calificaciones y biblioteca siguen siendo vistas estáticas. El portal docente tiene una landing mínima.
-- **Backend:** autenticación JWT, tareas, entregas, calificaciones, biblioteca, cursos y perfil. Almacenamiento local/FTP; S3 queda para el despliegue.
+- **Backend:** autenticación JWT, tareas, entregas, calificaciones, biblioteca, cursos y perfil. Almacenamiento local/FTP; el driver FTP quedó verificado con una entrega real el 10-nov. S3 queda para el despliegue.
+- **Infra local:** vsftpd se controla con `ftp-server.sh`; al terminar la jornada queda detenido y deshabilitado.
 - **Migración pendiente:** 3 cursos siguen con `uid_profesor_001`. Luis ya está inscrito en Matemáticas 101 para las pruebas; faltan las inscripciones del resto de alumnos. Ver [[2026-11-07 Backend pendiente]].
 - **Integración:** el frontend guarda el JWT y lo envía en `Authorization: Bearer <token>`. Falta retirar `ALLOW_LEGACY_UPLOAD=true` del `.env` local.
 - **Roles:** el backend solo acepta `student` y `teacher`; coordinadores aún no están implementados.
