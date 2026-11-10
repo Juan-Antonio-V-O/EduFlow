@@ -14,6 +14,7 @@ Bitácora cronológica del proyecto **Selerium (EduFlow)**. Cada nota resume qu�
 | 2026-11-07 | Backend | API de cursos | ✅ Completado (`b592396`) | [[2026-11-07 Backend implementado]] |
 | 2026-11-07 | Backend | Perfil y cambio de contraseña | ✅ Completado (`fb85e2c`) | [[2026-11-07 Backend implementado]] |
 | 2026-11-07 | Backend | Estado del backend: hecho y pendiente | 🟡 Documentado; migración pendiente | [[2026-11-07 Backend implementado]] · [[2026-11-07 Backend pendiente]] |
+| 2026-11-09 | Frontend | Integración de auth, clases y tareas del alumno | ✅ Completado (`8edbebc`) | [[2026-11-09 Integración del frontend de alumno]] |
 
 ## 🗃️ Notas anteriores
 
@@ -26,10 +27,10 @@ Bitácora cronológica del proyecto **Selerium (EduFlow)**. Cada nota resume qu�
 
 ## 📌 Estado actual
 
-- **Frontend:** estructura por roles creada; solo Alumnos tiene páginas. Login y registro ya llaman al backend, pero el resto de vistas siguen siendo estáticas.
+- **Frontend:** login, clases y tareas del alumno ya consumen la API real. Inicio, calificaciones y biblioteca siguen siendo vistas estáticas. El portal docente tiene una landing mínima.
 - **Backend:** autenticación JWT, tareas, entregas, calificaciones, biblioteca, cursos y perfil. Almacenamiento local/FTP; S3 queda para el despliegue.
-- **Migración pendiente:** 3 cursos siguen con `uid_profesor_001` y no hay inscripciones activas de alumnos. Ver [[2026-11-07 Backend pendiente]].
-- **Integración pendiente:** el login recibe un JWT, pero el frontend aún no lo guarda ni lo envía en `Authorization`; por eso `ALLOW_LEGACY_UPLOAD=true` sigue activo en el `.env` local.
+- **Migración pendiente:** 3 cursos siguen con `uid_profesor_001`. Luis ya está inscrito en Matemáticas 101 para las pruebas; faltan las inscripciones del resto de alumnos. Ver [[2026-11-07 Backend pendiente]].
+- **Integración:** el frontend guarda el JWT y lo envía en `Authorization: Bearer <token>`. Falta retirar `ALLOW_LEGACY_UPLOAD=true` del `.env` local.
 - **Roles:** el backend solo acepta `student` y `teacher`; coordinadores aún no están implementados.
 
 ## 📚 Contratos y referencias
