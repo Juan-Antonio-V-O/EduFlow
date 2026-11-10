@@ -28,23 +28,32 @@
   </defs>
 </svg>
 
-<div class="left">
-    <div class="selerium"><span style="font-size:56px;"></span> SELERIUM</div>
-    <p>Portal Estudiantil • Acceso Seguro</p>
+<div class="brand">
+    <img
+        src="../public/assets/Logo.png"
+        alt="Logo Selerium"
+        class="logo"
+    >
+
+    <h2>Cada día, un paso más cerca de tu futuro.</h2>
 </div>
 
 <div class="right">
   <div class="form-box">
-    <h2>🎓 Crear Cuenta</h2>
+    <h2>Activar Cuenta</h2>
     <div class="subtitle">Regístrate con tus credenciales institucionales.</div>
     
     <form id="f">
       <label>Correo institucional</label>
-      <div class="input"><span>✉️</span><input type="email" placeholder="usuario@escuela.edu" required></div>
+      <div class="input"><span class="icon"></span></span><input type="email" placeholder="usuario@escuela.edu" required></div>
       
       <label>Contraseña</label>
       <div class="input">
-        <span>🔒</span>
+        <span class="icon">
+        <i class="fas fa-lock"></i>
+        </span>
+
+
         <input type="password" id="pass" placeholder="Crea tu contraseña" required>
         
         <!-- Botón interactivo del ojito integrado -->
