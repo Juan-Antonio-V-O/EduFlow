@@ -206,10 +206,10 @@
             </a>
 
             <div class="profile">
-              <span class="avatar purple" aria-hidden="true">SM</span>
+              <span class="avatar purple" aria-hidden="true" data-session-avatar>LM</span>
               <div>
-                <strong>Juan Antonio Vargas Olvera</strong>
-                <small>Estudiante · 4 </small>
+                <strong data-session-name>Estudiante</strong>
+                <small><span data-session-role>Estudiante</span> · <span data-session-matricula></span></small>
               </div>
             </div>
           </div>
@@ -218,7 +218,7 @@
         <div class="content">
           <section class="page-heading" aria-labelledby="page-title">
             <div>
-              <h1 id="page-title">¡Buenos días, Juan Antonio Vargas !</h1>
+              <h1 id="page-title">¡Buenos días, <span data-session-name>Estudiante</span>!</h1>
               <p>
                 Martes, 13 de octubre de 2026 · Una nueva oportunidad para
                 aprender.
@@ -422,6 +422,12 @@
         </div>
       </main>
     </div>
+
+    <!-- Capa común de sesión, API y protección de la página -->
+    <script src="../../src/services/session.js"></script>
+    <script src="../../src/services/api.js"></script>
+    <script src="../../src/js/shared/ui.js"></script>
+    <script src="../../src/js/auth-guard.js"></script>
 
     <script src="../../src/js/Alumnos/inicio.js"></script>
   </body>

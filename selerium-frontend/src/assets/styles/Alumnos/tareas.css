@@ -124,4 +124,7 @@
       .task-data { flex-basis: calc(100% - 50px); }
       .task > .badge { margin-left: 50px; }
     }
+
+    /* El atributo hidden debe ganar a los display de las tarjetas. */
+    .detail [hidden] { display: none !important; }
  

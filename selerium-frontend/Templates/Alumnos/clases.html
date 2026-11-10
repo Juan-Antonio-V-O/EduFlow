@@ -48,100 +48,29 @@
 
         <div class="filters">
           <div class="tabs">
-            <button type="button" class="active" data-view="all" aria-pressed="true">Todas las clases (5)</button>
+            <button type="button" class="active" data-view="all" aria-pressed="true">Todas las clases (<span id="classes-count">0</span>)</button>
             <button type="button" data-view="favorites" aria-pressed="false">Favoritas</button>
           </div>
-          <span>Ordenadas por asignatura</span>
+          <span>Cursos en los que estás inscrito</span>
         </div>
 
-        <section class="classes" aria-label="Mis asignaturas">
-          <article class="card" data-course>
-            <div class="cover math">
-              <button class="bookmark" type="button" aria-label="Guardar Matemáticas II como favorita" aria-pressed="false">☆</button>
-            </div>
-            <div class="card-body">
-              <h2>Matemáticas II</h2>
-              <p class="unit">Unidad 3 · Límites y derivadas</p>
-              <div class="teacher"><span class="avatar">CR</span>Carlos Ruiz</div>
-              <div class="progress-label"><span>Avance del curso</span><strong>42%</strong></div>
-              <progress value="42" max="100" aria-label="Avance de Matemáticas II: 42%"></progress>
-              <div class="card-footer"><p>Hoy · 09:00 · Aula 204<small>18 recursos · 1 tarea pendiente</small></p><a class="open" href="biblioteca.html#matematicas" aria-label="Ver recursos de Matemáticas II">↗️</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-course style="--accent: var(--morado); --tint: var(--morado-claro)">
-            <div class="cover biology">
-              <button class="bookmark" type="button" aria-label="Guardar Biología como favorita" aria-pressed="false">☆</button>
-            </div>
-            <div class="card-body">
-              <h2>Biología</h2>
-              <p class="unit">Unidad 2 · La célula</p>
-              <div class="teacher"><span class="avatar">EG</span>Elena García</div>
-              <div class="progress-label"><span>Avance del curso</span><strong>35%</strong></div>
-              <progress value="35" max="100" aria-label="Avance de Biología: 35%"></progress>
-              <div class="card-footer"><p>Hoy · 10:15 · Laboratorio 2<small>14 recursos · 1 tarea pendiente</small></p><a class="open" href="biblioteca.html#biologia" aria-label="Ver recursos de Biología">↗️</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-course style="--accent: var(--dorado-oscuro); --tint: var(--dorado-claro)">
-            <div class="cover history">
-              <button class="bookmark" type="button" aria-label="Guardar Historia como favorita" aria-pressed="false">☆</button>
-            </div>
-            <div class="card-body">
-              <h2>Historia de España</h2>
-              <p class="unit">Unidad 4 · El siglo XIX</p>
-              <div class="teacher"><span class="avatar">LT</span>Lucía Torres</div>
-              <div class="progress-label"><span>Avance del curso</span><strong>48%</strong></div>
-              <progress value="48" max="100" aria-label="Avance de Historia: 48%"></progress>
-              <div class="card-footer"><p>Hoy · 11:45 · Aula 108<small>12 recursos · 1 tarea pendiente</small></p><a class="open" href="biblioteca.html#historia" aria-label="Ver recursos de Historia">↗️</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-course style="--accent: var(--morado); --tint: var(--morado-claro)">
-            <div class="cover literature">
-              <button class="bookmark" type="button" aria-label="Guardar Literatura como favorita" aria-pressed="false">☆</button>
-            </div>
-            <div class="card-body">
-              <h2>Lengua y Literatura</h2>
-              <p class="unit">Unidad 3 · La Generación del 27</p>
-              <div class="teacher"><span class="avatar">AL</span>Ana López</div>
-              <div class="progress-label"><span>Avance del curso</span><strong>38%</strong></div>
-              <progress value="38" max="100" aria-label="Avance de Literatura: 38%"></progress>
-              <div class="card-footer"><p>Mié. 14 · 09:00 · Aula 202<small>16 recursos · 1 tarea pendiente</small></p><a class="open" href="biblioteca.html#literatura" aria-label="Ver recursos de Literatura">↗️</a></div>
-            </div>
-          </article>
-
-          <article class="card" data-course>
-            <div class="cover english">
-              <button class="bookmark" type="button" aria-label="Guardar Inglés II como favorita" aria-pressed="false">☆</button>
-            </div>
-            <div class="card-body">
-              <h2>Inglés II</h2>
-              <p class="unit">Unit 2 · A sustainable future</p>
-              <div class="teacher"><span class="avatar">DW</span>David Wilson</div>
-              <div class="progress-label"><span>Avance del curso</span><strong>40%</strong></div>
-              <progress value="40" max="100" aria-label="Avance de Inglés II: 40%"></progress>
-              <div class="card-footer"><p>Mié. 14 · 10:15 · Aula 105<small>20 recursos · 1 tarea pendiente</small></p><a class="open" href="biblioteca.html" aria-label="Ver recursos de Inglés II">↗️</a></div>
-            </div>
-          </article>
-
-          <article class="tutoring">
-            <span class="tutoring-icon" aria-hidden="true">☏</span>
-            <h2>Aprender también es preguntar.</h2>
-            <p>Tus profesores te acompañan. Comparte tus dudas sobre los contenidos o solicita una tutoría individual.</p>
-            <small>PRÓXIMA TUTORÍA</small>
-            <strong>Carlos Ruiz · Viernes 16, 14:15</strong>
-            <a class="button" href="comunicacion.html">Hablar con un profesor →</a>
-          </article>
+        <section class="classes" id="classes-list" aria-label="Mis asignaturas">
+          <p class="note" id="classes-status" role="status">Cargando tus clases...</p>
         </section>
 
-        <p class="note" id="favorites-status" role="status">Las favoritas de esta demostración se conservan solo mientras esta página permanece abierta.</p>
+        <p class="note">Las favoritas se conservan solo mientras esta página permanece abierta.</p>
         <p class="note">Los contenidos se actualizan a lo largo del curso. Revisa las novedades de tus profesores en Inicio.</p>
       </div>
     </main>
   </div>
 
-  <!-- Script JS enlazado al final -->
+  <!-- Capa común de sesión, API y protección de la página -->
+  <script src="../../src/services/session.js"></script>
+  <script src="../../src/services/api.js"></script>
+  <script src="../../src/js/shared/ui.js"></script>
+  <script src="../../src/js/auth-guard.js"></script>
+
+  <!-- Script JS de la vista -->
   <script src="../../src/js/Alumnos/clases.js"></script>
 </body>
 </html>

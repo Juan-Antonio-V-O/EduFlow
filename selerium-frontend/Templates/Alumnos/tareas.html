@@ -51,108 +51,63 @@
         </div>
 
         <section class="stats" aria-label="Resumen de tareas">
-          <div class="stat"><strong>05</strong><div><b>Pendientes</b><small>Tu siguiente paso</small></div></div>
-          <div class="stat"><strong>02</strong><div><b>Esta semana</b><small>Miércoles y jueves</small></div></div>
-          <div class="stat"><strong>12</strong><div><b>Entregadas</b><small>¡Buen trabajo hasta ahora!</small></div></div>
+          <div class="stat"><strong id="stat-pending">—</strong><div><b>Pendientes</b><small>Tu siguiente paso</small></div></div>
+          <div class="stat"><strong id="stat-graded">—</strong><div><b>Calificadas</b><small>Con retroalimentación</small></div></div>
+          <div class="stat"><strong id="stat-submitted">—</strong><div><b>Entregadas</b><small>¡Buen trabajo hasta ahora!</small></div></div>
         </section>
 
         <div class="layout">
           <section aria-label="Mis tareas">
             <div class="filters">
-              <span><strong>Pendientes (5)</strong> · Entregadas (12)</span>
-              <span>Todas las asignaturas</span>
+              <span><strong id="pending-count">Pendientes (—)</strong> · <span id="submitted-count">Entregadas (—)</span></span>
+              <span id="course-filter-label">Todas las asignaturas</span>
             </div>
 
             <div class="task-list">
               <div class="list-head"><span>TAREA / ASIGNATURA</span><span>Por fecha de entrega ↑</span></div>
-
-              <article class="task selected">
-                <span class="file-icon" aria-hidden="true">▤</span>
-                <div class="task-data">
-                  <h2>Ejercicios de derivadas</h2>
-                  <p>Matemáticas II</p>
-                  <p class="due">Mañana · 14 oct · 23:59</p>
-                </div>
-                <span class="badge blue">En curso</span>
-              </article>
-
-              <article class="task">
-                <span class="file-icon purple" aria-hidden="true">▤</span>
-                <div class="task-data">
-                  <h2>Informe de práctica: la célula</h2>
-                  <p>Biología</p>
-                  <p class="due">15 oct · 23:59</p>
-                </div>
-                <span class="badge gold">Sin empezar</span>
-              </article>
-
-              <article class="task">
-                <span class="file-icon gold" aria-hidden="true">▤</span>
-                <div class="task-data">
-                  <h2>Comentario de texto histórico</h2>
-                  <p>Historia de España</p>
-                  <p>19 oct · 23:59</p>
-                </div>
-                <span class="badge gold">Sin empezar</span>
-              </article>
-
-              <article class="task">
-                <span class="file-icon purple" aria-hidden="true">▤</span>
-                <div class="task-data">
-                  <h2>Ensayo: la Generación del 27</h2>
-                  <p>Lengua y Literatura</p>
-                  <p>21 oct · 23:59</p>
-                </div>
-                <span class="badge blue">En curso</span>
-              </article>
-
-              <article class="task">
-                <span class="file-icon" aria-hidden="true">▤</span>
-                <div class="task-data">
-                  <h2>My sustainable city</h2>
-                  <p>Inglés II</p>
-                  <p>30 oct · 23:59</p>
-                </div>
-                <span class="badge gold">Sin empezar</span>
-              </article>
+              <div id="task-items">
+                <p class="note" id="tasks-status" style="padding: 20px;" role="status">Cargando tareas...</p>
+              </div>
             </div>
 
-            <p class="tip">Empieza por lo más próximo. Puedes enviar una consulta al profesor si necesitas orientación.</p>
+            <p class="tip" id="tasks-tip">Empieza por lo más próximo. Puedes enviar una consulta al profesor si necesitas orientación.</p>
           </section>
 
-          <section class="detail" aria-labelledby="detail-title">
-            <span class="badge blue">Matemáticas II</span>
-            <h2 id="detail-title">Ejercicios de derivadas</h2>
-            <p class="byline">Asignada por Carlos Ruiz · 9 oct</p>
+          <section class="detail" aria-labelledby="detail-title" id="task-detail">
+            <span class="badge blue" id="detail-course">Curso</span>
+            <h2 id="detail-title">Selecciona una tarea</h2>
+            <p class="byline" id="detail-byline"></p>
 
             <div class="deadline">
               <small>FECHA DE ENTREGA</small>
-              <strong>Mañana, 14 de octubre · 23:59</strong>
+              <strong id="detail-deadline">—</strong>
             </div>
 
             <h3>¿Qué tienes que hacer?</h3>
             <div class="instructions">
-              <p>Resuelve los 8 ejercicios de la unidad 3. Incluye el desarrollo de cada derivada y una breve explicación del método utilizado.</p>
-              <ul>
-                <li>Trabajo individual</li>
-                <li>Un único archivo PDF</li>
-                <li>Revisa los pasos y la notación</li>
-              </ul>
+              <p id="detail-description">Selecciona una tarea de la lista para ver sus instrucciones.</p>
             </div>
 
-            <div class="attachment">
+            <div class="attachment" id="task-attachment" hidden>
               <span class="file-icon" aria-hidden="true">▤</span>
-              <div>Ejercicios_unidad_3.pdf<small>PDF · 248 KB · Documento de ejemplo</small></div>
+              <div><a id="attachment-link" href="#" target="_blank" rel="noopener">Material adjunto</a><small>Documento de la tarea</small></div>
             </div>
 
-            <label class="upload" for="delivery-file">
+            <div class="attachment" id="submission-info" hidden>
+              <span class="file-icon purple" aria-hidden="true">▤</span>
+              <div><a id="submission-link" href="#" target="_blank" rel="noopener">Mi entrega</a><small id="submission-meta"></small></div>
+            </div>
+
+            <p class="status" id="feedback" hidden></p>
+
+            <label class="upload" for="delivery-file" id="upload-box" hidden>
               Seleccionar archivo
-              <input id="delivery-file" type="file" accept=".pdf,application/pdf">
-              <small>PDF · Máximo 20 MB</small>
+              <input id="delivery-file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.rar,image/*,audio/*,video/*">
+              <small>Máximo 10 MB</small>
             </label>
 
-            <div class="actions">
-              <button class="button primary" id="deliver" type="button">Entregar tarea</button>
+            <div class="actions" id="task-actions" hidden>
+              <button class="button primary" id="deliver" type="button" disabled>Entregar tarea</button>
               <a class="button" href="comunicacion.html">Consultar</a>
             </div>
             <p id="status" class="status" role="status"></p>
@@ -162,7 +117,13 @@
     </main>
   </div>
 
-  <!-- JavaScript enlazado -->
+  <!-- Capa común de sesión, API y protección de la página -->
+  <script src="../../src/services/session.js"></script>
+  <script src="../../src/services/api.js"></script>
+  <script src="../../src/js/shared/ui.js"></script>
+  <script src="../../src/js/auth-guard.js"></script>
+
+  <!-- JavaScript de la vista -->
   <script src="../../src/js/Alumnos/tareas.js"></script>
 </body>
 </html>

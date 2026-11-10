@@ -43,19 +43,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (submitBtn) submitBtn.disabled = true;
 
       try {
-        const response = await fetch("http://localhost:3000/api/auth/login", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ identifier, password })
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.message || "Credenciales incorrectas.");
-        }
+        const result = await SeleriumAPI.post(
+          "/api/auth/login",
+          { identifier, password },
+          { auth: false }
+        );
 
         // Caso A: Primer inicio de sesión (Requiere cambio de contraseña)
         if (result.requiresActivation) {
@@ -71,15 +63,32 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Caso B: Inicio de sesión exitoso
-        showStatus("✅ ¡Acceso correcto! Entrando al campus...", false);
-
-        if (result.data?.user) {
-          sessionStorage.setItem("user", JSON.stringify(result.data.user));
+        if (!result.token) {
+          throw new Error("El servidor no devolvió un token de sesión.");
         }
 
-        // Redirigir a la vista principal
+        // Guarda token + usuario en un único lugar para todas las páginas.
+        SeleriumSession.saveSession(result);
+
+        const role = result.data?.user?.role;
+        let destino = null;
+
+        if (role === "student") {
+          destino = "./Templates/Alumnos/inicio.html";
+        } else if (role === "teacher") {
+          destino = "./Templates/Profesores/inicio.html";
+        }
+
+        if (!destino) {
+          SeleriumSession.clearSession();
+          throw new Error("El usuario no tiene un rol válido para entrar al campus.");
+        }
+
+        showStatus("✅ ¡Acceso correcto! Entrando al campus...", false);
+
+        // Redirigir a la vista principal según el rol.
         setTimeout(() => {
-          window.location.href = "./Templates/Alumnos/inicio.html";
+          window.location.href = destino;
         }, 800);
 
       } catch (err) {

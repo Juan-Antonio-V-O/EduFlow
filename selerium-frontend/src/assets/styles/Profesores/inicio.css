@@ -1,0 +1,253 @@
+/* selerium-frontend/src/assets/styles/Profesores/inicio.css */
+
+:root {
+  --panel-lateral: #243254;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 20px;
+  background: var(--azul-oscuro);
+  color: var(--texto-lateral);
+}
+
+.brand {
+  padding: 0 10px;
+  color: var(--blanco);
+  font-size: 25px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand span {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+  border-radius: 10px;
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.school {
+  margin: 24px 10px 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+}
+
+.school strong,
+.school small {
+  display: block;
+}
+
+.school strong {
+  color: var(--blanco);
+}
+
+.school small {
+  margin-top: 4px;
+  color: var(--texto-lateral);
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav a {
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--texto-lateral);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a.active,
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--blanco);
+  text-decoration: none;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+}
+
+.sidebar-bottom a {
+  color: var(--texto-lateral);
+  text-decoration: none;
+}
+
+.sidebar-bottom a:hover {
+  color: var(--blanco);
+}
+
+.main {
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 40px;
+  border-bottom: 1px solid var(--borde);
+  background: var(--blanco);
+}
+
+.topbar .eyebrow {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile .avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--azul-claro);
+  color: var(--azul);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profile strong,
+.profile small {
+  display: block;
+}
+
+.profile small {
+  color: var(--texto-secundario);
+  font-size: 12px;
+}
+
+.content {
+  padding: 40px;
+}
+
+.hero {
+  max-width: 760px;
+  padding: 40px;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: var(--blanco);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+}
+
+.hero .badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--dorado-claro);
+  color: var(--dorado-oscuro);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin: 0 0 24px;
+  color: var(--texto-secundario);
+  line-height: 1.6;
+}
+
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--azul);
+  color: var(--azul);
+  text-decoration: none;
+}
+
+.button.primary {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.button.primary:hover {
+  background: var(--azul-hover);
+  color: var(--blanco);
+}
+
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 20px;
+  }
+
+  .school {
+    margin: 16px 10px;
+  }
+
+  .sidebar-bottom {
+    padding-top: 16px;
+  }
+
+  .topbar,
+  .content {
+    padding: 24px 20px;
+  }
+
+  .hero {
+    padding: 28px 20px;
+  }
+}

@@ -117,4 +117,7 @@
       .classes { grid-template-columns: 1fr; }
       .cover { height: 160px; }
     }
+
+    /* El atributo hidden debe ganar a los display de las tarjetas. */
+    .classes [hidden] { display: none !important; }
     

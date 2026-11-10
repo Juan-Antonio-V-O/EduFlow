@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio docente · Selerium</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../src/assets/styles/global.css">
+  <link rel="stylesheet" href="../../src/assets/styles/Profesores/inicio.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="inicio.html"><span aria-hidden="true">▣</span>Selerium</a>
+      <div class="school">
+        <strong>Colegio Horizonte</strong>
+        <small>Bachillerato · Curso 2026–27</small>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="active" href="inicio.html" aria-current="page">Inicio</a>
+        <a href="#" aria-disabled="true">Mis cursos</a>
+        <a href="#" aria-disabled="true">Tareas y entregas</a>
+        <a href="#" aria-disabled="true">Biblioteca</a>
+        <a href="#" aria-disabled="true">Mensajes</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="logout" href="../../index.html">Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <p class="eyebrow">Portal docente</p>
+        <div class="profile">
+          <span class="avatar" aria-hidden="true" data-session-avatar>PR</span>
+          <div>
+            <strong data-session-name>Profesor</strong>
+            <small data-session-role>Profesor</small>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="hero" aria-labelledby="page-title">
+          <span class="badge">Módulo en construcción</span>
+          <h1 id="page-title">Bienvenido al portal docente, <span data-session-name>Profesor</span>.</h1>
+          <p>
+            Tu sesión ya está conectada al backend de Selerium. La gestión de cursos,
+            la creación de tareas, la revisión de entregas y la biblioteca docente se
+            habilitarán en la siguiente fase del proyecto.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="../../index.html" data-logout>Cerrar sesión</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Capa común de sesión, API y protección de la página -->
+  <script src="../../src/services/session.js"></script>
+  <script src="../../src/services/api.js"></script>
+  <script src="../../src/js/shared/ui.js"></script>
+  <script src="../../src/js/auth-guard.js"></script>
+</body>
+</html>
