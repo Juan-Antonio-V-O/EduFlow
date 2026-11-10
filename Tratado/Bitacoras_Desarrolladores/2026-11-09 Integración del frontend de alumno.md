@@ -70,6 +70,7 @@ Se sirvió el frontend por HTTP y se usó Firefox headless con Selenium.
 | Entrega PDF multipart | ✅ |
 | Reentrega | ✅ |
 | Rechazo de archivo mayor a 10 MB en el navegador | ✅ |
+| Subida FTP y descarga por `/files` | ✅ |
 | Logout limpia la sesión | ✅ |
 | Guarda expulsa sin token | ✅ |
 | Profesor y alumno son devueltos a su portal | ✅ |
@@ -81,6 +82,7 @@ Resultado: **18/18 pruebas del flujo de alumno** y verificación adicional de re
 - Se creó la inscripción de Luis Martínez (`alumno1@escuela.edu`) en Matemáticas 101: `VIArQjhfq7elvjE1KDlh`.
 - El hash de contraseña guardado no coincidía con la contraseña documentada. Se restableció `Password123!` para esa cuenta de prueba.
 - Las entregas de prueba se eliminaron de Firestore y del almacenamiento local al terminar; solo queda la inscripción.
+- El archivo de prueba subido desde la interfaz se migró a `/srv/ftp/selerium/tareas/...` y su descarga por `/files` responde `200`.
 - El profesor de prueba se usó temporalmente para validar el portal docente y sus datos originales se restauraron.
 
 ## 🚧 Pendientes
@@ -88,7 +90,6 @@ Resultado: **18/18 pruebas del flujo de alumno** y verificación adicional de re
 - Conectar `inicio`, `calificaciones` y `biblioteca` del alumno.
 - Implementar las vistas del profesor.
 - Retirar `ALLOW_LEGACY_UPLOAD=true` del `.env` local, ahora que el frontend envía el JWT.
-- Probar la subida con el servidor FTP encendido o cambiar a `STORAGE_DRIVER=local` en desarrollo.
 - `horario`, `calendario` y `comunicacion` siguen siendo vistas estáticas.
 
 ## 📁 Archivos clave
