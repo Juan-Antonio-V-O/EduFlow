@@ -8,7 +8,12 @@ const usuarios = [
     { email: 'alumno1@escuela.edu', password: 'Password123!', name: 'Luis Martínez', matricula: 'A2026001', role: 'student' },
     { email: 'alumno2@escuela.edu', password: 'Password123!', name: 'María Fernanda', matricula: 'A2026002', role: 'student' },
     { email: 'alumno3@escuela.edu', password: 'Password123!', name: 'Jorge Pérez', matricula: 'A2026003', role: 'student' },
-    { email: 'alumno4@escuela.edu', password: '1234567!', name: 'Juan Pérez', matricula: 'A2026004', role: 'student' }
+    { email: 'alumno4@escuela.edu', password: '12345678', name: 'Juan Pérez', matricula: 'A2026004', role: 'student' },
+    { email: 'alumno5@escuela.edu', password: '12345678', name: 'Toño Vargas Olvera', matricula: 'A2026005', role: 'student' },
+    { email: 'alumno6@escuela.edu', password: '12345678', name: 'Angel Montesinos Ortíz', matricula: 'A2026006', role: 'student' },
+    { email: 'alumno7@escuela.edu', password: '12345678', name: 'Belen Lopez Sanches', matricula: 'A2026007', role: 'student' },
+    { email: 'alumno8@escuela.edu', password: '12345678', name: 'Carmen Aguilar Ventura', matricula: 'A2026008', role: 'student' },
+    { email: 'profesor3@escuela.edu', password: '12345678', name: 'Miguel Angel Osnaya Gómez', matricula: 'P1003', role: 'teacher' }
 ];
 
 async function crearUsuarios() {

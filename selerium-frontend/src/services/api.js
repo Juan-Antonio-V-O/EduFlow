@@ -12,7 +12,12 @@
  * `window.SELERIUM_API_URL` antes de cargar este archivo.
  */
 (function () {
-  const API_BASE_URL = (window.SELERIUM_API_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  // Si no se define SELERIUM_API_URL, usa el mismo host desde el que se abrió
+  // la página (localhost o la IP de la red local) y el puerto del backend.
+  const hostActual = window.location.hostname || 'localhost';
+  const API_BASE_URL = (
+    window.SELERIUM_API_URL || `http://${hostActual}:3000`
+  ).replace(/\/+$/, '');
 
   function estaEnLogin() {
     return Boolean(document.getElementById('login-form'));

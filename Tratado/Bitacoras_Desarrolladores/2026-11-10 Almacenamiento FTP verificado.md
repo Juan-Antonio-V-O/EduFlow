@@ -40,14 +40,16 @@ Alumno ◀──HTTP /files── Express ◀──lectura── /srv/ftp/seleri
 - Servicio **vsftpd** con el usuario **`ftpselerium`**, enjaulado en `/srv/ftp/selerium`.
 - Se habilitan escritura y rango pasivo **30000–30100**; el firewall abre el servicio FTP y ese rango.
 - Mientras el servicio está activo se activa el booleano de SELinux **`ftpd_full_access`**; al detenerlo se revierte.
-- `ftp-server.sh` automatiza los tres cambios (servicio, firewall y SELinux):
+- `ftp-server.sh` automatiza el encendido y apagado de todo el entorno (FTP y backend):
 
 | Comando | Efecto |
 |---|---|
-| `./ftp-server.sh start` | Inicia vsftpd, abre firewall y activa SELinux. Pide sudo. |
-| `./ftp-server.sh stop` | Detiene vsftpd, cierra firewall y revierte SELinux. Pide sudo. |
+| `./ftp-server.sh start` | Inicia vsftpd, abre firewall, activa SELinux y levanta el backend en el puerto 3000. Pide sudo. |
+| `./ftp-server.sh stop` | Apaga el backend (incluido nodemon si lo supervisa), detiene vsftpd, cierra firewall y revierte SELinux. Pide sudo. |
 | `./ftp-server.sh restart` | Ejecuta `stop` y luego `start`. |
-| `./ftp-server.sh status` | Muestra servicio, puerto 21, firewall, SELinux, backend y driver. No pide sudo. |
+| `./ftp-server.sh status` | Muestra servicio, puerto 21, firewall, SELinux, backend, supervisor y driver. No pide sudo. |
+
+- El backend se lanza en segundo plano con `node index.js`; su salida queda en `/tmp/selerium-backend-<uid>.log`.
 
 - El FTP es **plano y solo para desarrollo local**. El adaptador ya soporta FTPS con `FTP_SECURE=true` y `FTP_TLS_STRICT=true` para el despliegue.
 
@@ -116,12 +118,14 @@ El archivo migrado sigue en `/srv/ftp/selerium/...` aunque el servicio esté apa
 ## ▶️ Para reanudar
 
 ```bash
-# 1. Levantar FTP (pide sudo)
+# Levanta FTP y backend juntos (pide sudo)
 ./ftp-server.sh start
 
-# 2. Levantar backend
-cd selerium-backend
-npm start
+# Estado de ambos sin cambiar nada
+./ftp-server.sh status
+
+# Apaga backend y FTP
+./ftp-server.sh stop
 ```
 
 El frontend se sirve como en las pruebas, por ejemplo:
@@ -146,7 +150,7 @@ python3 -m http.server 8080
 
 | Archivo | Función |
 |---|---|
-| `ftp-server.sh` | Inicio, parada y estado del FTP local. |
+| `ftp-server.sh` | Inicio, parada y estado del entorno local (FTP + backend). |
 | `selerium-backend/src/config/storage.config.js` | Configuración única de almacenamiento y límites. |
 | `selerium-backend/src/services/storage/ftp.storage.js` | Driver FTP/FTPS (`save`, `remove`, `getUrl`). |
 | `selerium-backend/src/services/storage/storage.utils.js` | Saneamiento de nombres y construcción de rutas/URL. |
@@ -156,4 +160,4 @@ python3 -m http.server 8080
 
 ## ✅ Conclusión
 
-El circuito **FTP → Firestore → HTTP** quedó probado con una entrega real: el backend guarda el archivo fuera del repositorio, Firestore conserva la referencia y el navegador lo descarga por `/files`. El entorno queda apagado y puede reproducirse con `./ftp-server.sh start` y `npm start`.
+El circuito **FTP → Firestore → HTTP** quedó probado con una entrega real: el backend guarda el archivo fuera del repositorio, Firestore conserva la referencia y el navegador lo descarga por `/files`. El entorno queda apagado y puede reproducirse con un solo `./ftp-server.sh start`.

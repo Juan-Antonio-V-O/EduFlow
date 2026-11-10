@@ -89,7 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
       b.textContent = 'Activando cuenta...';
 
       try {
-        const response = await fetch('http://localhost:3000/api/auth/activate', {
+        // Mismo criterio que src/services/api.js: funciona en localhost y en LAN.
+        const hostActual = window.location.hostname || 'localhost';
+        const apiBaseUrl = (window.SELERIUM_API_URL || `http://${hostActual}:3000`).replace(/\/+$/, '');
+        const response = await fetch(`${apiBaseUrl}/api/auth/activate`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
