@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_EduFlow_Index/03_BackEnd/Usuarios_de_Prueba.md",
+                "file": "Bitacoras_Desarrolladores/2026-11-07 Backend pendiente.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Usuarios_de_Prueba"
+              "title": "2026-11-07 Backend pendiente"
             }
           }
         ],
@@ -208,6 +208,7 @@
   },
   "active": "a37a89c03a5e8cb4",
   "lastOpenFiles": [
+    "00_EduFlow_Index/03_BackEnd/Usuarios_de_Prueba.md",
     "Bitacoras_Desarrolladores/2026-11-05 Reorganización del frontend por roles.md",
     "Bitacoras_Desarrolladores/2026-11-05 APIs P1 del backend.md",
     "Bitacoras_Desarrolladores/Creación de Activación de Cuenta.md",
@@ -222,7 +223,6 @@
     "Bitacoras_Desarrolladores/Ideas futuras.md",
     "00_EduFlow_Index/02_FrontEnd/public.md",
     "Usuarios_de_Prueba.md",
-    "00_EduFlow_Index/03_BackEnd/Usuarios_de_Prueba.md",
     "Sin título.md",
     "@UXUI_Belen.md",
     "00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md",
