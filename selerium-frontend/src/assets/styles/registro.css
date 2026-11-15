@@ -13,7 +13,7 @@ body {
 }
 
 .left {
-  width: 50%;
+  width: 46%;
   background: #0f172a;
   display: flex;
   flex-direction: column;
@@ -69,7 +69,7 @@ body {
 }
 
 .right {
-  width: 50%;
+  width: 54%;
   background: white;
   display: flex;
   align-items: center;

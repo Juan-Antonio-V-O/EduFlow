@@ -80,10 +80,12 @@
 
       justify-content: center;
       align-items: center;
+      text-align: center;
       padding: 56px;
       overflow: hidden;
       color: var(--blanco);
       background: var(--azul-oscuro);
+
       
     }
 
@@ -110,7 +112,7 @@
       align-items: center;
       text-align: center;
       gap: 12px;
-      margin-top: 90px;
+      margin-top: 0px;
     }
 
     .brand-icon-box {
@@ -139,7 +141,6 @@
 
     .welcome-content {
       margin-20px 0 0 0;
-      margin-bottom: auto;
       padding: 0;
     }
 
@@ -194,7 +195,7 @@
     .access {
       display: flex;
       flex-direction: column;
-      padding: 40px clamp(32px, 5vw, 80px) 32px;
+      padding: 20px clamp(32px, 5vw, 80px) 20px;
       background: #fafbfc;
     }
 
@@ -215,7 +216,7 @@
       width: 100%;
       max-width: 460px;
       margin: auto;
-      padding: 40px 0;
+      padding: 0;
     }
 
     .emblem-header {
