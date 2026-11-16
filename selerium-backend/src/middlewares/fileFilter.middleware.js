@@ -1,5 +1,8 @@
 /**
  * Utilidades y middlewares de validación para el BackEnd
+ *
+ * Nota: este filtro solo comprueba el MIME declarado por el cliente. La
+ * firma real del contenido se valida en fileContent.middleware.js.
  */
 
 const allowedMimes = [

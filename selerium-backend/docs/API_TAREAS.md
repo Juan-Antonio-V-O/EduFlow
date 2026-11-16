@@ -1,8 +1,7 @@
 # API de tareas, entregas y calificaciones — Selerium Backend
 
 Documento para el equipo de Frontend. Todos los endpoints requieren el JWT
-obtenido en `POST /api/auth/login` (ver `docs/AUTH.md`), excepto cuando se
-indica el modo de transición `ALLOW_LEGACY_UPLOAD`.
+obtenido en `POST /api/auth/login` (ver `docs/AUTH.md`).
 
 Header obligatorio en rutas protegidas:
 
@@ -54,6 +53,9 @@ En errores:
 - `maxScore` es opcional al crear y vale `10` por defecto. Debe ser mayor que 0.
 - `grade` se valida contra el `maxScore` de la tarea.
 - `attachmentUrl` es opcional y debe ser `http` o `https`.
+- El `fileUrl` de las entregas es una **URL firmada temporal** (1 hora por
+  defecto). Si expira, vuelve a consultar la tarea para obtener una nueva.
+  Ver `docs/ARCHIVOS.md`.
 
 ---
 
@@ -175,7 +177,7 @@ El alumno recibe además `miEntrega` (objeto de entrega o `null`):
     "miEntrega": {
       "id": "jud8zBT78mVunLWcbpCC",
       "fileName": "ensayo.pdf",
-      "fileUrl": "http://localhost:3000/files/tareas/.../ensayo.pdf",
+      "fileUrl": "http://localhost:3000/files/tareas/.../ensayo.pdf?exp=1735689600&sig=ejemplo_de_firma",
       "submittedAt": "2026-11-06T01:33:00.000Z",
       "grade": null,
       "feedback": "",
@@ -237,7 +239,6 @@ Petición `multipart/form-data`:
 |---|---|---|
 | `archivo` | Sí | Archivo de la entrega. |
 | `tareaId` | Sí | ID de la tarea. |
-| `alumnoId` | Solo modo legacy | Se ignora si hay token. |
 
 ```js
 const formData = new FormData();
@@ -264,7 +265,7 @@ Respuesta `201` en la primera entrega y `200` en una reentrega:
     "id": "jud8zBT78mVunLWcbpCC",
     "assignmentId": "hlyz3P4V8Ky7ajBZmiQb",
     "studentId": "uid_del_alumno",
-    "fileUrl": "http://localhost:3000/files/tareas/.../ensayo.pdf",
+    "fileUrl": "http://localhost:3000/files/tareas/.../ensayo.pdf?exp=1735689600&sig=ejemplo_de_firma",
     "storagePath": "tareas/.../ensayo.pdf",
     "fileName": "ensayo.pdf",
     "mimeType": "application/pdf",
@@ -294,23 +295,28 @@ Notas:
   registra correctamente.
 - Tipos permitidos: imágenes, PDF, Word, Excel, PowerPoint, texto, audio,
   video, zip y rar. El límite de tamaño se configura con `MAX_FILE_SIZE_MB`.
+- Antes de guardar se comprueba la **firma real** del archivo y que la
+  extensión corresponda al MIME declarado. Si no coincide, responde
+  `400 INVALID_FILE_CONTENT` y no se almacena nada. Ver `docs/ARCHIVOS.md`.
 
 Errores frecuentes:
 
 | Código | Cuándo |
 |---|---|
 | `400` | Falta el archivo o `tareaId`. |
+| `400 INVALID_FILE_TYPE` | El MIME declarado no está permitido. |
+| `400 INVALID_FILE_CONTENT` | La firma real o la extensión no corresponden al MIME. |
+| `401` | Falta el token, es inválido o expiró. |
 | `403` | El alumno no está inscrito en el curso de la tarea. |
 | `404` | La tarea no existe o fue eliminada. |
 | `413` | El archivo supera el tamaño máximo. |
 | `502` | Falló el almacenamiento (FTP caído, permisos, etc.). |
 
-### Modo de transición
+### Autenticación de la entrega
 
-Si `ALLOW_LEGACY_UPLOAD=true`, esta ruta acepta peticiones sin token y toma
-`alumnoId` del formulario. Aun así se valida que la tarea exista y que el
-alumno esté inscrito. Cuando el frontend envíe el token, cambiar a
-`ALLOW_LEGACY_UPLOAD=false` y reiniciar el backend.
+Esta ruta siempre exige un JWT con rol `student`. El alumno se toma de
+`req.user.uid`; el campo `alumnoId` del formulario se ignora. Sin token la
+respuesta es `401`; con un rol distinto, `403`.
 
 ## 7. Listar entregas de una tarea
 
@@ -325,7 +331,7 @@ alumno esté inscrito. Cuando el frontend envíe el token, cambiar a
       "assignmentId": "hlyz3P4V8Ky7ajBZmiQb",
       "studentId": "uid_del_alumno",
       "fileName": "ensayo.pdf",
-      "fileUrl": "http://localhost:3000/files/tareas/.../ensayo.pdf",
+      "fileUrl": "http://localhost:3000/files/tareas/.../ensayo.pdf?exp=1735689600&sig=ejemplo_de_firma",
       "submittedAt": "2026-11-06T01:33:00.000Z",
       "grade": null,
       "feedback": "",
@@ -467,7 +473,7 @@ ordenadas por fecha de calificación descendente.
 | `GET` | `/api/tareas/:id` | `student`, `teacher` |
 | `PATCH` | `/api/tareas/:id` | `teacher` dueño |
 | `DELETE` | `/api/tareas/:id` | `teacher` dueño |
-| `POST` | `/api/tareas/entregar` | `student` (o legacy sin token) |
+| `POST` | `/api/tareas/entregar` | `student` |
 | `GET` | `/api/tareas/:id/entregas` | `teacher` dueño |
 | `GET` | `/api/tareas/:id/mi-entrega` | `student` inscrito |
 | `PATCH` | `/api/entregas/:id/calificar` | `teacher` dueño |
@@ -477,7 +483,7 @@ ordenadas por fecha de calificación descendente.
 
 | Código | Significado |
 |---|---|
-| `400` | Datos inválidos o faltantes. |
+| `400` | Datos inválidos, MIME no permitido o contenido que no coincide. |
 | `401` | Token ausente, inválido o expirado. |
 | `403` | Rol incorrecto o sin permiso sobre el curso/tarea. |
 | `404` | Tarea, entrega o curso inexistente (o tarea eliminada). |
@@ -502,7 +508,9 @@ Ejemplo:
 node scripts/asignarProfesorCurso.js curso_matematicas_101 profesor1@escuela.edu
 ```
 
-Para inscribir a un alumno real en un curso:
+Para inscribir a un alumno real en un curso, la vía recomendada es la API de
+inscripciones (`docs/API_INSCRIPCIONES.md`). El script se conserva para
+operaciones de migración:
 
 ```bash
 node scripts/inscribirAlumnoCurso.js <courseId> <emailAlumno>

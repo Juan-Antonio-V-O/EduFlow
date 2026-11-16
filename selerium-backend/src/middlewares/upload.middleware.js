@@ -7,8 +7,11 @@ const storageConfig = require('../config/storage.config');
  *
  * - memoryStorage: el archivo queda en req.file.buffer (sin archivo temporal).
  *   Esto permite enviarlo directamente al driver de almacenamiento (local o FTP).
- * - fileFilter: aplica la lista de tipos MIME permitidos.
+ * - fileFilter: aplica la lista de tipos MIME permitidos (declarados).
  * - limits.fileSize: rechaza archivos que superen MAX_FILE_SIZE_MB.
+ *
+ * La firma real del contenido se valida después, en
+ * fileContent.middleware.js, cuando el buffer ya está disponible.
  */
 const storage = multer.memoryStorage();
 

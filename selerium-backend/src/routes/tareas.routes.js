@@ -2,7 +2,7 @@
 /**
  * Rutas del módulo de tareas.
  *
- * Todas las rutas (excepto el modo legacy de subida) exigen un JWT válido.
+ * Todas las rutas exigen un JWT válido.
  * El rol se valida antes de llegar al controlador.
  */
 
@@ -12,21 +12,22 @@ const router = express.Router();
 const tareasController = require('../controllers/tareas.controller');
 const entregasController = require('../controllers/entregas.controller');
 const upload = require('../middlewares/upload.middleware');
+const { validarContenidoSubido } = require('../middlewares/fileContent.middleware');
 const { verifyTokenAndRole } = require('../middlewares/auth.middlewares');
-const authConfig = require('../config/auth.config');
+const tareasValidators = require('../validators/tareas.validators');
+const { validarBody } = require('../validators/validate.middleware');
 
 // ---------------------------------------------------------------------------
 // Entrega de archivos (alumno)
 // ---------------------------------------------------------------------------
 // Se declara antes de las rutas con :id para que "entregar" no se confunda
 // con un ID de tarea.
-//
-// ALLOW_LEGACY_UPLOAD permite temporalmente peticiones sin token mientras el
-// frontend termina de integrar el header Authorization.
 router.post(
   '/entregar',
-  verifyTokenAndRole(['student'], { allowLegacy: authConfig.allowLegacyUpload }),
+  verifyTokenAndRole(['student']),
   upload.single('archivo'),
+  validarContenidoSubido,
+  validarBody(tareasValidators.entregarTareaSchema),
   tareasController.entregarTarea
 );
 
@@ -54,6 +55,7 @@ router.get(
 router.post(
   '/',
   verifyTokenAndRole(['teacher']),
+  validarBody(tareasValidators.crearTareaSchema),
   tareasController.crearTarea
 );
 
@@ -75,6 +77,7 @@ router.get(
 router.patch(
   '/:id',
   verifyTokenAndRole(['teacher']),
+  validarBody(tareasValidators.actualizarTareaSchema),
   tareasController.actualizarTarea
 );
 

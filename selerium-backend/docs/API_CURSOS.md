@@ -29,10 +29,11 @@ Reglas:
 - El borrado es lógico (`isDeleted: true`) y **solo se permite si el curso no
   tiene tareas, recursos de biblioteca ni alumnos activos**. Así se evita que
   P1/P2 sigan mostrando contenido de un curso eliminado.
-- La inscripción de alumnos no forma parte de este módulo. Por ahora se hace
-  con los scripts de migración (`scripts/inscribirAlumnoCurso.js` o
-  `scripts/migrarDatosP2.js`). Un curso recién creado no aparecerá para los
-  alumnos hasta que se les inscriba.
+- La inscripción de alumnos se gestiona desde el módulo de inscripciones
+  (`docs/API_INSCRIPCIONES.md`): `GET/POST /api/cursos/:id/alumnos` y
+  `DELETE /api/cursos/:id/alumnos/:studentId`, siempre con el profesor dueño.
+  Un curso recién creado no aparecerá para los alumnos hasta que se les
+  inscriba.
 
 ## Formato de respuesta
 
@@ -301,7 +302,8 @@ Ejemplo de respuesta `409`:
   en tareas y biblioteca.
 - Después de crear un curso, el profesor ya lo ve en `GET /api/cursos`, pero
   los alumnos no lo verán hasta que se les inscriba.
-- Si `GET /api/cursos` devuelve `[]` para un alumno, revisar sus inscripciones;
-  los datos de prueba actuales no tienen alumnos inscritos en cursos reales.
+- Si `GET /api/cursos` devuelve `[]` para un alumno, revisar sus inscripciones
+  con `GET /api/cursos/:id/alumnos` desde el profesor dueño e inscribirlo con
+  `POST /api/cursos/:id/alumnos` (ver `docs/API_INSCRIPCIONES.md`).
 - El borrado de un curso no elimina tareas, recursos ni inscripciones: por
   seguridad, primero hay que vaciarlo con los endpoints de cada módulo.

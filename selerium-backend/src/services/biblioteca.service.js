@@ -17,6 +17,7 @@
 const { db } = require('../config/firebase');
 const { ApiError } = require('../utils/api-error');
 const { aISO, aMillis } = require('../utils/serializar');
+const { urlDeArchivo } = require('./storage/url-firmada');
 const { allowedMimes } = require('../middlewares/fileFilter.middleware');
 const {
   COLECCIONES,
@@ -383,7 +384,9 @@ function serializarRecurso(recurso) {
     type: recurso.type || TIPO_POR_DEFECTO,
     courseId: recurso.courseId || null,
     uploadedBy: recurso.uploadedBy || recurso.teacherId || null,
-    fileUrl: recurso.fileUrl || null,
+    // URL temporal firmada para archivos propios; los enlaces externos se
+    // conservan tal cual.
+    fileUrl: urlDeArchivo(recurso),
     coverUrl: recurso.coverUrl || null,
     storagePath: recurso.storagePath || null,
     fileName: recurso.fileName || null,
@@ -781,8 +784,8 @@ async function prepararCreacion(usuario, datos = {}, archivo = null) {
   let fileName = null;
 
   if (archivo) {
-    // Multer ya validó el MIME con fileFilter.middleware; se comprueba de
-    // nuevo por defensa ante un cambio futuro en el middleware.
+    // Multer validó el MIME declarado y fileContent.middleware.js comprobó
+    // la firma real; se vuelve a comprobar por defensa ante cambios futuros.
     mimeType = String(archivo.mimetype || '').split(';')[0].trim().toLowerCase() || null;
 
     if (mimeType && !allowedMimes.includes(mimeType)) {

@@ -82,14 +82,14 @@ Resultado: **18/18 pruebas del flujo de alumno** y verificación adicional de re
 - Se creó la inscripción de Luis Martínez (`alumno1@escuela.edu`) en Matemáticas 101: `VIArQjhfq7elvjE1KDlh`.
 - El hash de contraseña guardado no coincidía con la contraseña documentada. Se restableció `Password123!` para esa cuenta de prueba.
 - Las entregas de prueba se eliminaron de Firestore y del almacenamiento local al terminar; solo queda la inscripción.
-- El archivo de prueba subido desde la interfaz se migró a `/srv/ftp/selerium/tareas/...` y su descarga por `/files` responde `200`.
+- El archivo de prueba subido desde la interfaz se migró a `/srv/ftp/selerium/tareas/...` y su descarga por `/files` respondió `200` (desde el 14-nov `/files` exige URL firmada).
 - El profesor de prueba se usó temporalmente para validar el portal docente y sus datos originales se restauraron.
 
 ## 🚧 Pendientes
 
 - Conectar `inicio`, `calificaciones` y `biblioteca` del alumno.
 - Implementar las vistas del profesor.
-- Retirar `ALLOW_LEGACY_UPLOAD=true` del `.env` local, ahora que el frontend envía el JWT.
+- ✅ Retirado `ALLOW_LEGACY_UPLOAD` del `.env` local el 14-nov; el frontend envía el JWT.
 - `horario`, `calendario` y `comunicacion` siguen siendo vistas estáticas.
 
 ## 📁 Archivos clave

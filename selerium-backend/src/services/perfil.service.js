@@ -19,24 +19,16 @@ const bcrypt = require('bcryptjs');
 const { db, auth } = require('../config/firebase');
 const { ApiError } = require('../utils/api-error');
 const { aISO } = require('../utils/serializar');
+const logger = require('../utils/logger');
+const {
+  MAX_NOMBRE,
+  MIN_PASSWORD,
+  MAX_PASSWORD,
+  CAMPOS_INMUTABLES,
+  serializarUsuarioPublico,
+} = require('../models/user.model');
 
 const COLECCION_USUARIOS = 'users';
-
-// Límites de validación.
-const MAX_NOMBRE = 150;
-const MIN_PASSWORD = 8;
-const MAX_PASSWORD = 128;
-
-// Campos que el usuario NO puede modificar desde /api/auth/me.
-const CAMPOS_INMUTABLES = [
-  'uid',
-  'id',
-  'email',
-  'matricula',
-  'role',
-  'passwordHash',
-  'isActivated',
-];
 
 /**
  * Falla rápido si el servidor corre en MOCK_MODE (sin Firestore).
@@ -116,16 +108,7 @@ function textoRequerido(valor, campo, maxLongitud) {
  * @returns {Object}
  */
 function serializarPerfil(usuario) {
-  return {
-    uid: usuario.id,
-    name: typeof usuario.name === 'string' ? usuario.name : '',
-    email: typeof usuario.email === 'string' ? usuario.email : '',
-    matricula: typeof usuario.matricula === 'string' ? usuario.matricula : '',
-    role: typeof usuario.role === 'string' ? usuario.role : '',
-    isActivated: usuario.isActivated === true,
-    createdAt: aISO(usuario.createdAt),
-    updatedAt: aISO(usuario.updatedAt),
-  };
+  return serializarUsuarioPublico(usuario);
 }
 
 /**
@@ -208,7 +191,7 @@ async function actualizarPerfil(uid, cambios = {}) {
   try {
     await auth.updateUser(uid, { displayName: name });
   } catch (errorAuth) {
-    console.warn(
+    logger.warn(
       `Aviso Auth: no se pudo actualizar displayName (${errorAuth.message}).`
     );
   }
@@ -325,7 +308,7 @@ async function cambiarPassword(uid, currentPassword, newPassword) {
   try {
     await auth.updateUser(uid, { password: newPassword });
   } catch (errorAuth) {
-    console.warn(
+    logger.warn(
       `Aviso Auth: no se pudo actualizar la contraseña en Firebase Auth ` +
         `(${errorAuth.message}). Firestore ya quedó actualizado.`
     );

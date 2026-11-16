@@ -8,6 +8,7 @@
  */
 
 const { ApiError } = require('./api-error');
+const logger = require('./logger');
 
 /**
  * @param {import('express').Response} res
@@ -24,7 +25,7 @@ function responderError(res, error, contexto) {
     });
   }
 
-  console.error(contexto, error);
+  logger.error(contexto, error);
 
   return res.status(500).json({
     success: false,

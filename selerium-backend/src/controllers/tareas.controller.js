@@ -15,10 +15,10 @@
 
 const { db } = require('../config/firebase');
 const { storage, StorageError } = require('../services/storage');
-const authConfig = require('../config/auth.config');
 const tareasService = require('../services/tareas.service');
 const entregasService = require('../services/entregas.service');
 const { responderError } = require('../utils/responder-error');
+const logger = require('../utils/logger');
 
 // ============================================================
 // CRUD DE TAREAS
@@ -180,8 +180,7 @@ const eliminarTarea = async (req, res) => {
  * Sube (o reemplaza) la entrega de un alumno para una tarea.
  *
  * Seguridad:
- *  - Con token, el alumno SIEMPRE se toma de req.user.uid.
- *  - Sin token, solo se acepta alumnoId del body si ALLOW_LEGACY_UPLOAD=true.
+ *  - El alumno SIEMPRE se toma de req.user.uid; el body no puede elegirlo.
  *  - Se valida que la tarea exista y que el alumno esté inscrito en su curso.
  */
 const entregarTarea = async (req, res) => {
@@ -189,7 +188,8 @@ const entregarTarea = async (req, res) => {
     const { tareaId } = req.body;
     const archivo = req.file;
 
-    // 1. Multer ya validó el tipo MIME con fileFilter.middleware.
+    // 1. Multer validó el MIME declarado y fileContent.middleware.js la
+    //    firma real del archivo antes de llegar aquí.
     if (!archivo) {
       return res.status(400).json({
         success: false,
@@ -197,12 +197,8 @@ const entregarTarea = async (req, res) => {
       });
     }
 
-    // 2. Identidad del alumno.
-    let alumnoId = req.user ? req.user.uid : null;
-
-    if (!alumnoId && authConfig.allowLegacyUpload) {
-      alumnoId = req.body.alumnoId;
-    }
+    // 2. Identidad del alumno, tomada siempre del JWT.
+    const alumnoId = req.user ? req.user.uid : null;
 
     if (!tareaId || !alumnoId) {
       return res.status(400).json({
@@ -250,7 +246,7 @@ const entregarTarea = async (req, res) => {
       });
     } catch (errorFirestore) {
       await storage.remove(archivoGuardado.storagePath).catch((errorLimpieza) => {
-        console.error('No se pudo eliminar el archivo huérfano:', errorLimpieza.message);
+        logger.error('No se pudo eliminar el archivo huérfano:', errorLimpieza);
       });
       throw errorFirestore;
     }
@@ -263,9 +259,9 @@ const entregarTarea = async (req, res) => {
       resultado.anterior.storagePath !== archivoGuardado.storagePath
     ) {
       await storage.remove(resultado.anterior.storagePath).catch((errorLimpieza) => {
-        console.error(
+        logger.error(
           'No se pudo eliminar el archivo de la entrega anterior:',
-          errorLimpieza.message
+          errorLimpieza
         );
       });
     }

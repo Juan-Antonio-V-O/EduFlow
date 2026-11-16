@@ -1,9 +1,28 @@
 {
-  "_nota": "Mapeo parcial aprobado: Matemáticas 101 -> profesor1 (ya tenía una tarea suya), corrección del courseId del recurso de Biología, sincronización de uploadedBy de los recursos de Matemáticas y borrado lógico de las 2 inscripciones legacy. Los otros 3 cursos y las inscripciones de alumnos quedan pendientes de decisión.",
+  "_nota": "Mapeo aprobado el 2026-11-14: Historia -> Ana (profesor2), Lengua -> Miguel (profesor3), Biologia -> Carlos (profesor1). Inscripciones: los 8 alumnos en Matematicas 101; Historia: Luis, Maria y Belen; Lengua: Jorge, Juan y Carmen; Biologia: Tono y Angel. La migracion no modifica ni elimina documentos de users.",
   "courses": {
-    "curso_matematicas_101": "profesor1@escuela.edu"
+    "8Q901f1OVENlsyXseb4E": "profesor2@escuela.edu",
+    "FrrzYEQoHbZvIvgsVAoQ": "profesor3@escuela.edu",
+    "SF1I4eve4f19TBjH8d05": "profesor1@escuela.edu"
   },
-  "enrollments": [],
+  "enrollments": [
+    { "courseId": "curso_matematicas_101", "email": "alumno1@escuela.edu" },
+    { "courseId": "curso_matematicas_101", "email": "alumno2@escuela.edu" },
+    { "courseId": "curso_matematicas_101", "email": "alumno3@escuela.edu" },
+    { "courseId": "curso_matematicas_101", "email": "alumno4@escuela.edu" },
+    { "courseId": "curso_matematicas_101", "email": "alumno5@escuela.edu" },
+    { "courseId": "curso_matematicas_101", "email": "alumno6@escuela.edu" },
+    { "courseId": "curso_matematicas_101", "email": "alumno7@escuela.edu" },
+    { "courseId": "curso_matematicas_101", "email": "alumno8@escuela.edu" },
+    { "courseId": "8Q901f1OVENlsyXseb4E", "email": "alumno1@escuela.edu" },
+    { "courseId": "8Q901f1OVENlsyXseb4E", "email": "alumno2@escuela.edu" },
+    { "courseId": "8Q901f1OVENlsyXseb4E", "email": "alumno7@escuela.edu" },
+    { "courseId": "FrrzYEQoHbZvIvgsVAoQ", "email": "alumno3@escuela.edu" },
+    { "courseId": "FrrzYEQoHbZvIvgsVAoQ", "email": "alumno4@escuela.edu" },
+    { "courseId": "FrrzYEQoHbZvIvgsVAoQ", "email": "alumno8@escuela.edu" },
+    { "courseId": "SF1I4eve4f19TBjH8d05", "email": "alumno5@escuela.edu" },
+    { "courseId": "SF1I4eve4f19TBjH8d05", "email": "alumno6@escuela.edu" }
+  ],
   "libraryCourseFixes": [
     {
       "resourceId": "1mr3M7uzNMSH5xT3OHC5",

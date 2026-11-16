@@ -89,7 +89,8 @@ async function remove(storagePath) {
 }
 
 /**
- * Construye la URL HTTP pública de un archivo almacenado.
+ * Construye la URL HTTP canónica de un archivo almacenado.
+ * La API la firma al serializar la respuesta (ver url-firmada.js).
  *
  * @param {string} storagePath Ruta relativa devuelta por save().
  * @returns {string}

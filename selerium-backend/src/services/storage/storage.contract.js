@@ -13,7 +13,9 @@
  * @typedef {Object} StoredFile
  * @property {string} storagePath Ruta relativa dentro del almacenamiento,
  *                                por ejemplo: "tareas/<alumnoId>/123_tarea.pdf".
- * @property {string} url         URL HTTP con la que el navegador descarga el archivo.
+ * @property {string} url         URL HTTP canónica (sin firma). Los endpoints
+ *                                generan una URL firmada al serializar; ver
+ *                                src/services/storage/url-firmada.js.
  * @property {string} fileName    Nombre del archivo tal como quedó almacenado.
  * @property {number} size        Tamaño en bytes.
  * @property {string} mimeType    Tipo MIME reportado por el navegador.

@@ -16,7 +16,10 @@ const router = express.Router();
 
 const bibliotecaController = require('../controllers/biblioteca.controller');
 const upload = require('../middlewares/upload.middleware');
+const { validarContenidoSubido } = require('../middlewares/fileContent.middleware');
 const { verifyTokenAndRole } = require('../middlewares/auth.middlewares');
+const bibliotecaValidators = require('../validators/biblioteca.validators');
+const { validarBody } = require('../validators/validate.middleware');
 
 // POST /api/biblioteca -> profesor sube un recurso.
 // upload.single('archivo') también deja pasar peticiones JSON sin archivo,
@@ -25,6 +28,8 @@ router.post(
   '/',
   verifyTokenAndRole(['teacher']),
   upload.single('archivo'),
+  validarContenidoSubido,
+  validarBody(bibliotecaValidators.crearRecursoSchema),
   bibliotecaController.crearRecurso
 );
 

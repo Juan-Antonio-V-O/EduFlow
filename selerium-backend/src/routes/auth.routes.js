@@ -7,6 +7,8 @@ const authController = require('../controllers/auth.controller');
 const perfilController = require('../controllers/perfil.controller');
 const { verifyTokenAndRole } = require('../middlewares/auth.middlewares');
 const authConfig = require('../config/auth.config');
+const authValidators = require('../validators/auth.validators');
+const { validarBody } = require('../validators/validate.middleware');
 
 // Limita los intentos de login para dificultar ataques de fuerza bruta.
 // Los inicios de sesión exitosos no cuentan para el límite.
@@ -23,13 +25,26 @@ const loginLimiter = rateLimit({
 });
 
 // POST /api/auth/register -> Registrar nuevo alumno o profesor
-router.post('/register', authController.register);
+router.post(
+  '/register',
+  validarBody(authValidators.registerSchema),
+  authController.register
+);
 
 // POST /api/auth/login -> Iniciar sesión con correo o matrícula
-router.post('/login', loginLimiter, authController.login);
+router.post(
+  '/login',
+  loginLimiter,
+  validarBody(authValidators.loginSchema),
+  authController.login
+);
 
 // POST /api/auth/activate -> Activar cuenta y establecer nueva contraseña
-router.post('/activate', authController.activate);
+router.post(
+  '/activate',
+  validarBody(authValidators.activateSchema),
+  authController.activate
+);
 
 // ---------------------------------------------------------------------------
 // Perfil del usuario autenticado
@@ -45,6 +60,7 @@ router.get(
 router.patch(
   '/me',
   verifyTokenAndRole(['student', 'teacher']),
+  validarBody(authValidators.actualizarPerfilSchema),
   perfilController.actualizarPerfil
 );
 
@@ -52,6 +68,7 @@ router.patch(
 router.post(
   '/change-password',
   verifyTokenAndRole(['student', 'teacher']),
+  validarBody(authValidators.cambiarPasswordSchema),
   perfilController.cambiarPassword
 );
 

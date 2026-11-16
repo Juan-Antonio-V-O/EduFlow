@@ -11,6 +11,7 @@
 const { db } = require('../config/firebase');
 const { ApiError } = require('../utils/api-error');
 const { aISO, aMillis } = require('../utils/serializar');
+const { urlDeArchivo } = require('./storage/url-firmada');
 const {
   COLECCIONES,
   asegurarFirestore,
@@ -48,7 +49,8 @@ function serializarEntrega(entrega) {
     id: entrega.id,
     assignmentId: entrega.assignmentId || null,
     studentId: entrega.studentId || null,
-    fileUrl: entrega.fileUrl || null,
+    // URL temporal firmada; el fileUrl guardado en Firestore no se expone.
+    fileUrl: urlDeArchivo(entrega),
     storagePath: entrega.storagePath || null,
     fileName: entrega.fileName || null,
     mimeType: entrega.mimeType || null,

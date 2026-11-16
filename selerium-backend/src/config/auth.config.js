@@ -1,6 +1,6 @@
 // src/config/auth.config.js
 /**
- * Configuración de autenticación (JWT) y de la transición de frontend.
+ * Configuración de autenticación (JWT).
  *
  * Se carga una sola vez al arrancar. Si falta el secreto o es demasiado
  * corto, el servidor falla de inmediato en lugar de emitir tokens inseguros.
@@ -33,10 +33,6 @@ module.exports = {
 
   // Emisor incluido en el token; se valida al verificar para evitar tokens ajenos.
   jwtIssuer: 'selerium-backend',
-
-  // MODO TRANSITORIO: permite subir entregas sin token usando el alumnoId del body.
-  // Debe ser false en cuanto el frontend envíe Authorization: Bearer <token>.
-  allowLegacyUpload: String(process.env.ALLOW_LEGACY_UPLOAD || 'false').toLowerCase() === 'true',
 
   // Límite de intentos de login (protección contra fuerza bruta).
   loginRateMax: aEntero(process.env.LOGIN_RATE_MAX, 20),

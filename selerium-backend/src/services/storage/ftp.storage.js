@@ -136,9 +136,10 @@ async function remove(storagePath) {
 }
 
 /**
- * Construye la URL HTTP pública de un archivo almacenado en el FTP.
+ * Construye la URL HTTP canónica de un archivo almacenado en el FTP.
  * El servidor FTP no sirve esta URL por sí solo: la carpeta debe estar
- * expuesta por Express (FILES_STATIC_PATH) o por nginx.
+ * expuesta por Express (FILES_STATIC_PATH) o por nginx, siempre validando
+ * la firma. La API firma la URL al serializar (ver url-firmada.js).
  *
  * @param {string} storagePath Ruta relativa devuelta por save().
  * @returns {string}

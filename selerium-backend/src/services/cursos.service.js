@@ -765,4 +765,7 @@ module.exports = {
   crearCurso,
   actualizarCurso,
   eliminarCurso,
+  // Se exporta para que el módulo de inscripciones reutilice exactamente la
+  // misma comprobación de propiedad del curso.
+  verificarProfesorDuenoCurso,
 };

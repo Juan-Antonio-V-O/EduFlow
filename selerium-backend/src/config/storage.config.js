@@ -59,6 +59,13 @@ const storageConfig = {
   // FTP solo se usa entre el backend y el servidor de archivos, nunca en el front.
   filesBaseUrl: (process.env.FILES_BASE_URL || 'http://localhost:3000/files').replace(/\/+$/, ''),
 
+  // Secreto con el que se firman las URLs de descarga. Si no se define uno
+  // dedicado, se reutiliza JWT_SECRET (mínimo 32 caracteres).
+  filesSigningSecret: process.env.FILES_SIGNING_SECRET || process.env.JWT_SECRET || '',
+
+  // Vigencia de una URL firmada, en segundos (por defecto 1 hora).
+  filesUrlTtlSeconds: aEntero(process.env.FILES_URL_TTL_SECONDS, 3600),
+
   // Carpeta física que Express publica en la ruta /files durante el desarrollo.
   // Con el driver local es la misma carpeta donde se guardan los archivos.
   // Con FTP, se puede apuntar a la carpeta del usuario FTP (ej. /srv/ftp/selerium)

@@ -1,7 +1,19 @@
 // src/controllers/auth.controller.js
+/**
+ * Controlador de autenticación.
+ *
+ * Los datos de entrada ya llegan validados por src/validators/auth.validators.
+ * La lógica de negocio vive en src/services/auth.service. Este archivo solo
+ * llama al servicio y devuelve JSON uniforme.
+ */
 
-const { loginService, activateAccountService, registerService } = require('../services/auth.service');
+const {
+  loginService,
+  activateAccountService,
+  registerService,
+} = require('../services/auth.service');
 const { generarToken } = require('../services/token.service');
+const { responderError } = require('../utils/responder-error');
 const authConfig = require('../config/auth.config');
 
 /**
@@ -11,18 +23,11 @@ const authConfig = require('../config/auth.config');
 const register = async (req, res) => {
   try {
     const { name, email, matricula, role, password } = req.body;
-
-    if (!name || !email || !matricula || !role || !password) {
-      return res.status(400).json({
-        message: 'Todos los campos son requeridos: name, email, matricula, role y password.'
-      });
-    }
-
     const result = await registerService({ name, email, matricula, role, password });
-    return res.status(201).json(result);
 
+    return res.status(201).json(result);
   } catch (error) {
-    return res.status(400).json({ message: error.message });
+    return responderError(res, error, 'Error al registrar usuario:');
   }
 };
 
@@ -35,18 +40,12 @@ const login = async (req, res) => {
     const identifier = req.body.identifier || req.body.email;
     const { password } = req.body;
 
-    if (!identifier || !password) {
-      return res.status(400).json({
-        message: 'Correo/Matrícula y contraseña son requeridos'
-      });
-    }
-
     const result = await loginService(identifier, password);
 
     if (result.status === 'REQUIERES_ACTIVACION') {
       return res.status(200).json({
         requiresActivation: true,
-        data: result
+        data: result,
       });
     }
 
@@ -59,11 +58,10 @@ const login = async (req, res) => {
       token,
       tokenType: 'Bearer',
       expiresIn: authConfig.jwtExpiresIn,
-      data: result
+      data: result,
     });
-
   } catch (error) {
-    return res.status(400).json({ message: error.message });
+    return responderError(res, error, 'Error al iniciar sesión:');
   }
 };
 
@@ -74,18 +72,11 @@ const login = async (req, res) => {
 const activate = async (req, res) => {
   try {
     const { userId, newPassword } = req.body;
-
-    if (!userId || !newPassword) {
-      return res.status(400).json({
-        message: 'El identificador de usuario y la nueva contraseña son requeridos.'
-      });
-    }
-
     const result = await activateAccountService(userId, newPassword);
-    return res.status(200).json(result);
 
+    return res.status(200).json(result);
   } catch (error) {
-    return res.status(400).json({ message: error.message });
+    return responderError(res, error, 'Error al activar cuenta:');
   }
 };
 

@@ -5,9 +5,12 @@
 
 const bcrypt = require('bcryptjs');
 const { db, auth } = require('../config/firebase');
-
-// Lista blanca de roles que tienen permiso de acceder a la plataforma.
-const ROLES_PERMITIDOS = ['student', 'teacher'];
+const { ApiError } = require('../utils/api-error');
+const logger = require('../utils/logger');
+const {
+  esRolPermitido,
+  normalizarUsuarioRegistro,
+} = require('../models/user.model');
 
 // ============================================================
 // DATOS SIMULADOS (Solo se usan cuando MOCK_MODE=true)
@@ -54,23 +57,19 @@ const findMockUser = (cleanIdentifier) => {
  * registerService - Crea un nuevo usuario en Firebase Auth y Firestore.
  */
 const registerService = async ({ name, email, matricula, role, password }) => {
-  const cleanEmail = email.trim().toLowerCase();
-  const cleanMatricula = matricula.trim().toUpperCase();
+  // 1. Normalizar y validar los datos con el modelo centralizado.
+  //    Lanza ApiError 400 con un mensaje claro si algo no cumple.
+  const usuario = normalizarUsuarioRegistro({
+    name,
+    email,
+    matricula,
+    role,
+    password,
+  });
 
-  // 1. Validar prefijo de matrícula
-  if (!cleanMatricula.startsWith('A') && !cleanMatricula.startsWith('P')) {
-    throw new Error('Matrícula inválida. Debe iniciar con A (Alumno) o P (Profesor).');
-  }
-
-  // 2. Validar rol
-  if (!ROLES_PERMITIDOS.includes(role)) {
-    throw new Error(`El rol '${role}' no está permitido.`);
-  }
-
-  // 3. Validar longitud de contraseña
-  if (!password || password.length < 8) {
-    throw new Error('La contraseña debe tener al menos 8 caracteres.');
-  }
+  const cleanName = usuario.name;
+  const cleanEmail = usuario.email;
+  const cleanMatricula = usuario.matricula;
 
   // ==================================================================
   // MODO SIMULACIÓN
@@ -78,15 +77,19 @@ const registerService = async ({ name, email, matricula, role, password }) => {
   if (process.env.MOCK_MODE === 'true') {
     const exists = MOCK_USERS.some(u => u.email === cleanEmail || u.matricula === cleanMatricula);
     if (exists) {
-      throw new Error('El correo o la matrícula ya se encuentran registrados.');
+      throw new ApiError(
+        409,
+        'El correo o la matrícula ya se encuentran registrados.',
+        'USER_ALREADY_REGISTERED'
+      );
     }
 
     const newUser = {
       id: `mock-uid-${Date.now()}`,
-      name: name.trim(),
+      name: cleanName,
       email: cleanEmail,
       matricula: cleanMatricula,
-      role: role,
+      role: usuario.role,
       isActivated: true,
       mockPassword: password
     };
@@ -112,13 +115,21 @@ const registerService = async ({ name, email, matricula, role, password }) => {
   // Verificar que el correo no esté ya en Firestore
   const emailCheck = await db.collection('users').where('email', '==', cleanEmail).get();
   if (!emailCheck.empty) {
-    throw new Error('El correo electrónico ya está registrado.');
+    throw new ApiError(
+      409,
+      'El correo electrónico ya está registrado.',
+      'EMAIL_ALREADY_REGISTERED'
+    );
   }
 
   // Verificar que la matrícula no esté ya en Firestore
   const matriculaCheck = await db.collection('users').where('matricula', '==', cleanMatricula).get();
   if (!matriculaCheck.empty) {
-    throw new Error('La matrícula ya está registrada.');
+    throw new ApiError(
+      409,
+      'La matrícula ya está registrada.',
+      'MATRICULA_ALREADY_REGISTERED'
+    );
   }
 
   // Encriptar contraseña con bcrypt para guardarla segura en Firestore
@@ -131,20 +142,20 @@ const registerService = async ({ name, email, matricula, role, password }) => {
     authUser = await auth.createUser({
       email: cleanEmail,
       password: password,
-      displayName: name.trim()
+      displayName: cleanName
     });
   } catch (authErr) {
-    console.warn(`Aviso Auth: ${authErr.message}. Procediendo con UID generado.`);
+    logger.warn(`Aviso Auth: ${authErr.message}. Procediendo con UID generado.`);
   }
 
   const userId = authUser ? authUser.uid : db.collection('users').doc().id;
 
   // Guardar documento en la colección 'users' de Firestore
   await db.collection('users').doc(userId).set({
-    name: name.trim(),
+    name: cleanName,
     email: cleanEmail,
     matricula: cleanMatricula,
-    role: role,
+    role: usuario.role,
     passwordHash: hashedPassword,
     isActivated: true,
     createdAt: new Date(),
@@ -156,10 +167,10 @@ const registerService = async ({ name, email, matricula, role, password }) => {
     message: 'Usuario registrado exitosamente en Selerium.',
     user: {
       uid: userId,
-      name: name.trim(),
+      name: cleanName,
       email: cleanEmail,
       matricula: cleanMatricula,
-      role: role
+      role: usuario.role
     }
   };
 };
@@ -177,11 +188,15 @@ const loginService = async (identifier, password) => {
     const userData = findMockUser(cleanIdentifier);
 
     if (!userData) {
-      throw new Error('Usuario no encontrado.');
+      throw new ApiError(401, 'Usuario no encontrado.', 'INVALID_CREDENTIALS');
     }
 
-    if (!ROLES_PERMITIDOS.includes(userData.role)) {
-      throw new Error(`Acceso denegado: El rol '${userData.role}' no está permitido.`);
+    if (!esRolPermitido(userData.role)) {
+      throw new ApiError(
+        403,
+        `Acceso denegado: El rol '${userData.role}' no está permitido.`,
+        'FORBIDDEN'
+      );
     }
 
     if (!userData.isActivated) {
@@ -196,7 +211,7 @@ const loginService = async (identifier, password) => {
     }
 
     if (password !== userData.mockPassword) {
-      throw new Error('Contraseña incorrecta.');
+      throw new ApiError(401, 'Contraseña incorrecta.', 'INVALID_CREDENTIALS');
     }
 
     return {
@@ -230,7 +245,7 @@ const loginService = async (identifier, password) => {
   }
 
   if (userSnapshot.empty) {
-    throw new Error('Usuario no encontrado.');
+    throw new ApiError(401, 'Usuario no encontrado.', 'INVALID_CREDENTIALS');
   }
 
   let userData = null;
@@ -241,8 +256,12 @@ const loginService = async (identifier, password) => {
     userData = doc.data();
   });
 
-  if (!ROLES_PERMITIDOS.includes(userData.role)) {
-    throw new Error(`Acceso denegado: El rol '${userData.role}' no tiene permiso de acceso.`);
+  if (!esRolPermitido(userData.role)) {
+    throw new ApiError(
+      403,
+      `Acceso denegado: El rol '${userData.role}' no tiene permiso de acceso.`,
+      'FORBIDDEN'
+    );
   }
 
   // 1. Evaluamos si es primer inicio (requiere activación)
@@ -261,10 +280,14 @@ const loginService = async (identifier, password) => {
   if (userData.passwordHash) {
     const isValid = await bcrypt.compare(password, userData.passwordHash);
     if (!isValid) {
-      throw new Error('Contraseña incorrecta.');
+      throw new ApiError(401, 'Contraseña incorrecta.', 'INVALID_CREDENTIALS');
     }
   } else {
-    throw new Error('Contraseña incorrecta o cuenta sin inicializar.');
+    throw new ApiError(
+      401,
+      'Contraseña incorrecta o cuenta sin inicializar.',
+      'INVALID_CREDENTIALS'
+    );
   }
 
   return {
@@ -285,7 +308,11 @@ const loginService = async (identifier, password) => {
  */
 const activateAccountService = async (userId, newPassword) => {
   if (newPassword.length < 8) {
-    throw new Error('La nueva contraseña debe tener al menos 8 caracteres.');
+    throw new ApiError(
+      400,
+      'La nueva contraseña debe tener al menos 8 caracteres.',
+      'VALIDATION_ERROR'
+    );
   }
 
   // ==================================================================
@@ -295,11 +322,15 @@ const activateAccountService = async (userId, newPassword) => {
     const userIndex = MOCK_USERS.findIndex(u => u.id === userId);
 
     if (userIndex === -1) {
-      throw new Error('Usuario no encontrado.');
+      throw new ApiError(404, 'Usuario no encontrado.', 'USER_NOT_FOUND');
     }
 
     if (MOCK_USERS[userIndex].isActivated) {
-      throw new Error('Esta cuenta ya ha sido activada anteriormente.');
+      throw new ApiError(
+        409,
+        'Esta cuenta ya ha sido activada anteriormente.',
+        'ALREADY_ACTIVATED'
+      );
     }
 
     MOCK_USERS[userIndex].isActivated = true;
@@ -318,11 +349,15 @@ const activateAccountService = async (userId, newPassword) => {
   const userDoc = await userRef.get();
 
   if (!userDoc.exists) {
-    throw new Error('Usuario no encontrado.');
+    throw new ApiError(404, 'Usuario no encontrado.', 'USER_NOT_FOUND');
   }
 
   if (userDoc.data().isActivated) {
-    throw new Error('Esta cuenta ya ha sido activada anteriormente. Por favor, inicia sesión normalmente.');
+    throw new ApiError(
+      409,
+      'Esta cuenta ya ha sido activada anteriormente. Por favor, inicia sesión normalmente.',
+      'ALREADY_ACTIVATED'
+    );
   }
 
   // Encriptar la nueva contraseña con bcrypt
@@ -333,7 +368,7 @@ const activateAccountService = async (userId, newPassword) => {
   try {
     await auth.updateUser(userId, { password: newPassword });
   } catch (authError) {
-    console.warn(`Aviso Auth: ${authError.message}. Se procede a activar en Firestore.`);
+    logger.warn(`Aviso Auth: ${authError.message}. Se procede a activar en Firestore.`);
   }
 
   // Actualiza el documento en Firestore marcando la cuenta activa y guardando el hash

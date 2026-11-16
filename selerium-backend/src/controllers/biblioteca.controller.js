@@ -15,6 +15,7 @@
 const { storage, StorageError } = require('../services/storage');
 const bibliotecaService = require('../services/biblioteca.service');
 const { responderError } = require('../utils/responder-error');
+const logger = require('../utils/logger');
 
 /**
  * POST /api/biblioteca
@@ -55,9 +56,9 @@ const crearRecurso = async (req, res) => {
     } catch (errorFirestore) {
       if (archivoGuardado) {
         await storage.remove(archivoGuardado.storagePath).catch((errorLimpieza) => {
-          console.error(
+          logger.error(
             'No se pudo eliminar el archivo huérfano de biblioteca:',
-            errorLimpieza.message
+            errorLimpieza
           );
         });
       }
@@ -146,9 +147,9 @@ const eliminarRecurso = async (req, res) => {
       resultado.storagePath.startsWith('biblioteca/')
     ) {
       await storage.remove(resultado.storagePath).catch((errorLimpieza) => {
-        console.error(
+        logger.error(
           'No se pudo eliminar el archivo del recurso de biblioteca:',
-          errorLimpieza.message
+          errorLimpieza
         );
       });
     }

@@ -3,8 +3,7 @@
 Documento para el equipo de Frontend. Todos los endpoints de biblioteca
 requieren el JWT obtenido en `POST /api/auth/login` (ver `docs/AUTH.md`).
 
-> `ALLOW_LEGACY_UPLOAD` **no** aplica a biblioteca: todas las rutas exigen
-> token, incluso durante la transición del frontend.
+> Todas las rutas de biblioteca exigen token.
 
 Header obligatorio:
 
@@ -67,7 +66,7 @@ Error:
 | `courseSubject` | string|null | Solo lectura | Asignatura si el curso la tiene (`asignatura` o `subject`). |
 | `uploadedBy` | string | Solo lectura | UID del profesor que subió el recurso. |
 | `teacherName` | string|null | Solo lectura | Nombre del profesor que subió el recurso. |
-| `fileUrl` | string | Sí* | URL HTTP de descarga. En subidas propias la genera el backend. |
+| `fileUrl` | string | Sí* | URL HTTP de descarga. En archivos propios es una **URL firmada temporal**; en enlaces externos se conserva la original. |
 | `storagePath` | string|null | Solo lectura | Ruta relativa dentro del almacenamiento (solo archivos subidos). |
 | `fileName` | string|null | No | Nombre original para mostrar. En externos se puede enviar o se deduce de la URL. |
 | `mimeType` | string|null | No | MIME del archivo. En subidas lo detecta Multer; en externos es opcional pero debe pertenecer a la lista permitida. |
@@ -91,9 +90,15 @@ externa, pero nunca ambos. El backend devuelve `FILE_OR_URL_REQUIRED` o
   comprimidos (zip, rar).
 - El tamaño máximo por archivo se controla con `MAX_FILE_SIZE_MB` (10 MB por
   defecto). Si se supera, la respuesta es `413`.
+- Antes de guardar se comprueba la **firma real** del archivo y que la
+  extensión corresponda al MIME declarado. Si no coincide, responde
+  `400 INVALID_FILE_CONTENT` y no se almacena nada. Ver `docs/ARCHIVOS.md`.
 - Los archivos se guardan en `biblioteca/<courseId>/` usando el directorio
   local o el servidor FTP/FTPS configurado. El navegador **nunca** usa FTP:
   descarga por HTTP desde `FILES_BASE_URL` (por defecto `/files`).
+- Los archivos propios se devuelven con una **URL firmada temporal** (1 hora
+  por defecto). Si expira, vuelve a consultar el recurso. Ver
+  `docs/ARCHIVOS.md`.
 
 ---
 
@@ -138,7 +143,7 @@ Respuesta `201`:
     "courseSubject": null,
     "uploadedBy": "uid_profesor",
     "teacherName": "Carlos Ramírez",
-    "fileUrl": "http://localhost:3000/files/biblioteca/curso_matematicas_101/1730000000000_guia.pdf",
+    "fileUrl": "http://localhost:3000/files/biblioteca/curso_matematicas_101/1730000000000_guia.pdf?exp=1735689600&sig=ejemplo_de_firma",
     "coverUrl": null,
     "storagePath": "biblioteca/curso_matematicas_101/1730000000000_guia.pdf",
     "fileName": "guia.pdf",
@@ -207,7 +212,7 @@ Respuesta `200`:
       "courseId": "curso_matematicas_101",
       "courseName": "Matemáticas II",
       "teacherName": "Carlos Ramírez",
-      "fileUrl": "http://localhost:3000/files/biblioteca/curso_matematicas_101/1730000000000_guia.pdf",
+      "fileUrl": "http://localhost:3000/files/biblioteca/curso_matematicas_101/1730000000000_guia.pdf?exp=1735689600&sig=ejemplo_de_firma",
       "format": "pdf",
       "size": 24576,
       "createdAt": "2026-11-06T15:00:00.000Z",
@@ -276,6 +281,7 @@ Respuesta `200`:
 | `FILE_OR_URL_REQUIRED` | 400 | No se envió ni archivo ni `fileUrl`. |
 | `FILE_AND_URL_EXCLUSIVE` | 400 | Se enviaron archivo y `fileUrl` a la vez. |
 | `INVALID_FILE_TYPE` | 400 | MIME fuera de la lista permitida. |
+| `INVALID_FILE_CONTENT` | 400 | La firma real o la extensión no corresponden al MIME. |
 | `NOT_ENROLLED` | 403 | El alumno no está inscrito en el curso. |
 | `NOT_COURSE_OWNER` | 403 | El profesor no imparte el curso. |
 | `RESOURCE_NOT_FOUND` | 404 | El recurso no existe o fue eliminado. |

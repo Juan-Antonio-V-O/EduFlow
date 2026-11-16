@@ -5,7 +5,7 @@
  * Uso recomendado en rutas protegidas:
  *
  *   router.post('/entregar',
- *     verifyTokenAndRole(['student'], { allowLegacy: authConfig.allowLegacyUpload }),
+ *     verifyTokenAndRole(['student']),
  *     upload.single('archivo'),
  *     controller
  *   );
@@ -35,26 +35,14 @@ function extraerToken(req) {
  * Verifica el token y, opcionalmente, el rol del usuario.
  *
  * @param {string[]} allowedRoles Roles permitidos. Vacío = cualquier rol autenticado.
- * @param {{allowLegacy?: boolean}} options
- *   allowLegacy: si es true y no hay token, deja pasar con req.user = null.
- *   Se usa SOLO durante la transición mientras el frontend adopta el token.
  * @returns {import('express').RequestHandler}
  */
-const verifyTokenAndRole = (allowedRoles = [], options = {}) => {
+const verifyTokenAndRole = (allowedRoles = []) => {
   return (req, res, next) => {
     const token = extraerToken(req);
 
-    // Sin token: rechazar o permitir el modo legado temporal.
+    // Sin token: rechazar siempre.
     if (!token) {
-      if (options.allowLegacy) {
-        req.user = null;
-        req.authLegacy = true;
-        console.warn(
-          `[AUTH] Petición sin token aceptada por ALLOW_LEGACY_UPLOAD=true (${req.method} ${req.originalUrl})`
-        );
-        return next();
-      }
-
       return res.status(401).json({
         success: false,
         message: 'Token no proporcionado. Inicia sesión nuevamente.',

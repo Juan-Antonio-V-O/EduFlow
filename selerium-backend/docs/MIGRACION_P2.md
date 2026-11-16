@@ -3,7 +3,10 @@
 Este documento explica cómo pasar los datos de prueba originales a las cuentas
 reales sin romper P1/P2.
 
-## Estado detectado (auditoría de solo lectura)
+> **Estado:** migración aplicada el **14-nov-2026**. Este documento se conserva
+> como referencia del proceso y de las decisiones tomadas.
+
+## Estado inicial detectado (antes de la aplicación parcial)
 
 | Colección | Situación |
 |---|---|
@@ -24,14 +27,27 @@ Se aplicó el mapeo seguro de `scripts/migracion-p2.json`:
 - Las 2 inscripciones legacy de `uid_prueba_001` quedaron con
   `isDeleted: true`.
 
-Pendiente de decisión:
+## Estado tras la migración completa (2026-11-14)
 
-- Historia de España, Lengua y Literatura y Biología Celular siguen con
-  `profesorId: "uid_profesor_001"`.
-- No hay inscripciones activas de alumnos reales.
-- El recurso de Biología conserva `uploadedBy: "uid_profesor_001"` hasta que
-  Biología tenga un profesor real. Al reejecutar la migración con
-  `syncLibraryUploaders: true`, el uploader se sincronizará.
+Se completó el mapeo y se aplicó con `--apply`:
+
+| Curso | Profesor |
+|---|---|
+| Historia de España | Ana Gómez (`profesor2@escuela.edu`) |
+| Lengua y Literatura | Miguel Ángel Osnaya (`profesor3@escuela.edu`) |
+| Biología Celular | Carlos Ramírez (`profesor1@escuela.edu`) |
+| Matemáticas 101 | Carlos Ramírez (`profesor1@escuela.edu`) |
+
+Resultado:
+
+- **15 inscripciones nuevas**; **16 activas** en total (Matemáticas 101: 8,
+  Historia: 3, Lengua: 3, Biología: 2).
+- Las **2 inscripciones legacy** de `uid_prueba_001` siguen con
+  `isDeleted: true`.
+- El recurso `Apuntes de Biología Celular` quedó con `uploadedBy` de Carlos.
+- **0 referencias** a `uid_profesor_001` en cursos y recursos.
+- `uid_prueba_001` **permanece en Firestore** con rol `"Alumno"`; la
+  migración no modifica la colección `users`.
 
 El dry-run posterior confirma **0 operaciones de escritura pendientes** con el
 mapeo actual.
@@ -90,16 +106,14 @@ hace un dry-run. Para escribir hay que pasar `--apply`.
 
 ## Decisiones pendientes
 
-El script no adivina relaciones que no existen en los datos. Antes de aplicar
-hay que decidir:
+La migración de cursos, inscripciones y biblioteca ya está aplicada. Para el
+uso diario, las altas y bajas de alumnos se hacen con la API de inscripciones
+(`docs/API_INSCRIPCIONES.md`); los scripts quedan como herramienta de
+migración. Queda una sola decisión:
 
-- Qué profesor imparte **Historia de España**, **Lengua y Literatura** y
-  **Biología Celular**. Matemáticas 101 se puede asignar a Carlos Ramírez
-  porque ya tiene una tarea en ese curso.
-- Qué alumnos reales se inscriben en cada curso.
-- Si se quiere conservar o borrar lógicamente al usuario legacy
-  `uid_prueba_001`.
+- Si se normaliza el rol de `uid_prueba_001` de `"Alumno"` a `"student"` o se
+  deja como histórico. Cualquier cambio debe ser un `update` explícito; el
+  script no elimina usuarios ni modifica la colección `users`.
 
-El archivo `scripts/migracion-p2.example.json` solo propone la asignación de
-Matemáticas 101 y la corrección del recurso de Biología; **no debe ejecutarse
-con `--apply` sin completar y revisar el mapeo**.
+El archivo `scripts/migracion-p2.example.json` sigue siendo una plantilla
+mínima; el mapeo real aplicado está en `scripts/migracion-p2.json`.

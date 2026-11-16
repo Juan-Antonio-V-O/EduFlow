@@ -14,12 +14,16 @@ const express = require('express');
 const router = express.Router();
 
 const cursosController = require('../controllers/cursos.controller');
+const inscripcionesController = require('../controllers/inscripciones.controller');
 const { verifyTokenAndRole } = require('../middlewares/auth.middlewares');
+const cursosValidators = require('../validators/cursos.validators');
+const { validarBody } = require('../validators/validate.middleware');
 
 // POST /api/cursos -> profesor crea un curso propio.
 router.post(
   '/',
   verifyTokenAndRole(['teacher']),
+  validarBody(cursosValidators.crearCursoSchema),
   cursosController.crearCurso
 );
 
@@ -28,6 +32,30 @@ router.get(
   '/',
   verifyTokenAndRole(['student', 'teacher']),
   cursosController.listarCursos
+);
+
+// ---------------------------------------------------------------------------
+// Inscripciones (solo el profesor dueño del curso)
+// ---------------------------------------------------------------------------
+// Se declaran antes de "/:id" por claridad, aunque Express 5 distingue las
+// rutas por número de segmentos.
+router.get(
+  '/:id/alumnos',
+  verifyTokenAndRole(['teacher']),
+  inscripcionesController.listarAlumnos
+);
+
+router.post(
+  '/:id/alumnos',
+  verifyTokenAndRole(['teacher']),
+  validarBody(cursosValidators.inscribirAlumnoSchema),
+  inscripcionesController.inscribirAlumno
+);
+
+router.delete(
+  '/:id/alumnos/:studentId',
+  verifyTokenAndRole(['teacher']),
+  inscripcionesController.desinscribirAlumno
 );
 
 // GET /api/cursos/:id -> detalle con control de acceso.
@@ -41,6 +69,7 @@ router.get(
 router.patch(
   '/:id',
   verifyTokenAndRole(['teacher']),
+  validarBody(cursosValidators.actualizarCursoSchema),
   cursosController.actualizarCurso
 );
 
