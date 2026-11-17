@@ -103,3 +103,7 @@ Resultado: **18/18 pruebas del flujo de alumno** y verificación adicional de re
 | `selerium-frontend/src/js/Alumnos/clases.js` | Listado de cursos. |
 | `selerium-frontend/src/js/Alumnos/tareas.js` | Listado, detalle y entrega. |
 | `selerium-frontend/Templates/Profesores/inicio.html` | Landing mínima docente. |
+
+## 🔗 Trabajo posterior relacionado
+
+- [[2026-11-16 Adaptación móvil del frontend]] — navegación móvil, drawer y adaptación responsive de las vistas.

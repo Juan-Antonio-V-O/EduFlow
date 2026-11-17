@@ -142,6 +142,17 @@ de cargar `api.js`:
 CORS acepta `localhost` y `127.0.0.1` en cualquier puerto. Para otros orígenes,
 configura `CORS_ORIGINS`.
 
+### Menú compartido y navegación móvil
+
+Todas las vistas cargan `src/js/shared/sidebar.js` y
+`src/assets/styles/navigation.css`, que generan el mismo menú lateral y marcan
+la sección activa. En pantallas de hasta `900px` de ancho o `520px` de alto, el
+menú se convierte en un drawer con hamburguesa, overlay, cierre con `Escape`,
+foco atrapado y el logout fijo al pie. Las tablas de horario, calendario y
+calificaciones se desplazan horizontalmente con la primera columna fija cuando
+corresponde. El detalle de la adaptación está en
+[la bitácora móvil](<Tratado/Bitacoras_Desarrolladores/2026-11-16 Adaptación móvil del frontend.md>).
+
 ## Archivos
 
 - Las subidas se reciben con `multipart/form-data` y se validan por MIME,

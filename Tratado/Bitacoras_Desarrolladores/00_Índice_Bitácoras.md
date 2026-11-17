@@ -21,6 +21,7 @@ Bitácora cronológica del proyecto **Selerium (EduFlow)**. Cada nota resume qu�
 | 2026-11-15 | Backend | API de inscripciones por curso (listar, inscribir y desinscribir) | ✅ Implementado | [[2026-11-07 Backend implementado]] · `docs/API_INSCRIPCIONES.md` |
 | 2026-11-15 | Backend / Infra | FTPS local activo: certificado, TLS en vsftpd y prueba API 32/32 | ✅ Verificado | [[2026-11-10 Almacenamiento FTP verificado]] · `docs/FTPS.md` |
 | 2026-11-15 | Backend | P5 calidad cerrado: suite 49/49, OpenAPI, zod, logger, modelo de usuario y README | ✅ Completado | `docs/P5_CALIDAD.md` · `docs/openapi.yaml` · `README.md` |
+| 2026-11-16 | Frontend | Adaptación móvil: drawer, topbar compacto, tablas desplazables y 8 vistas del alumno + portal docente | ✅ Completado (`47c80a0`) | [[2026-11-16 Adaptación móvil del frontend]] |
 
 ## 🗃️ Notas anteriores
 
@@ -34,6 +35,7 @@ Bitácora cronológica del proyecto **Selerium (EduFlow)**. Cada nota resume qu�
 ## 📌 Estado actual
 
 - **Frontend:** login, clases y tareas del alumno ya consumen la API real. Inicio, calificaciones y biblioteca siguen siendo vistas estáticas. El portal docente tiene una landing mínima.
+- **Frontend móvil (16-nov):** el menú lateral compartido se convierte en drawer en `<=900px` o con altura `<=520px`; logout fijo, foco atrapado y tablas con scroll horizontal. Ver [[2026-11-16 Adaptación móvil del frontend]].
 - **Backend:** autenticación JWT, tareas, entregas, calificaciones, biblioteca, cursos, inscripciones y perfil. Almacenamiento local/FTP/FTPS; el driver FTP quedó verificado con una entrega real el 10-nov y FTPS quedó activo y probado el 15-nov. Datos migrados a Firestore el 14-nov y subidas con validación de contenido real desde el 15-nov. P5 (calidad) cerrado el 15-nov con 49/49 tests y contrato OpenAPI. S3 queda para el despliegue.
 - **Infra local:** `ftp-server.sh` enciende y apaga FTP/FTPS y backend juntos; vsftpd exige AUTH TLS y `configurar-ftps.sh` genera el certificado. Al terminar la jornada ambos quedan detenidos.
 - **Migración completada (14-nov):** los 4 cursos tienen profesor real y hay 16 inscripciones activas. `uid_profesor_001` ya no se usa en cursos ni recursos; solo queda el rol `"Alumno"` del seed `uid_prueba_001`. Ver [[2026-11-07 Backend pendiente]].
