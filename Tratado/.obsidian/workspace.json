@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Bitacoras_Desarrolladores/2026-11-07 Backend pendiente.md",
+                "file": "00_EduFlow_Index/03_BackEnd/Usuarios_de_Prueba.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-11-07 Backend pendiente"
+              "title": "Usuarios_de_Prueba"
             }
           }
         ],
@@ -208,13 +208,13 @@
   },
   "active": "a37a89c03a5e8cb4",
   "lastOpenFiles": [
+    "Bitacoras_Desarrolladores/2026-11-07 Backend pendiente.md",
     "00_EduFlow_Index/03_BackEnd/Usuarios_de_Prueba.md",
     "Bitacoras_Desarrolladores/2026-11-05 Reorganización del frontend por roles.md",
     "Bitacoras_Desarrolladores/2026-11-05 APIs P1 del backend.md",
     "Bitacoras_Desarrolladores/Creación de Activación de Cuenta.md",
     "Bitacoras_Desarrolladores/Creación del Login BackEnd.md",
     "Bitacoras_Desarrolladores/2026-11-06 API de biblioteca.md",
-    "Bitacoras_Desarrolladores/2026-11-07 Backend pendiente.md",
     "Bitacoras_Desarrolladores/2026-11-09 Integración del frontend de alumno.md",
     "Bitacoras_Desarrolladores/2026-11-07 Backend implementado.md",
     "Bitacoras_Desarrolladores/Bitácora de Desarrollo (Ejemplo).md",
