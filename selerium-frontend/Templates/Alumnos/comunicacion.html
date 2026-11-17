@@ -11,26 +11,12 @@
   <!-- Enlaces CSS -->
   <link rel="stylesheet" href="../../src/assets/styles/global.css">
   <link rel="stylesheet" href="../../src/assets/styles/Alumnos/comunicacion.css">
+  <link rel="stylesheet" href="../../src/assets/styles/navigation.css" />
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar">
-      <a class="brand" href="inicio.html"><span aria-hidden="true">▣</span>Selerium</a>
-      <div class="school"><strong>Colegio Horizonte</strong><small>Bachillerato · Curso 2026–27</small></div>
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="inicio.html">Inicio</a>
-        <a href="horario.html">Horario</a>
-        <a href="calendario.html">Calendario</a>
-        <a href="tareas.html">Tareas pendientes</a>
-        <a href="clases.html">Clases</a>
-        <a href="biblioteca.html">Biblioteca</a>
-        <a class="active" href="comunicacion.html" aria-current="page">Comunicación <span class="count">2</span></a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="help"><strong>Estamos para ayudarte</strong><p>Resuelve tus dudas con el equipo de orientación.</p><a href="#conversation">Centro de ayuda ↗️</a></div>
-        <a class="logout" href="../../index.html">Cerrar sesión</a>
-      </div>
-    </aside>
+    <!-- Menú común generado por src/js/shared/sidebar.js -->
+    <aside class="sidebar" data-sidebar aria-label="Navegación principal"></aside>
 
     <main>
       <header class="topbar">
@@ -183,6 +169,7 @@
   <script src="../../src/services/session.js"></script>
   <script src="../../src/services/api.js"></script>
   <script src="../../src/js/shared/ui.js"></script>
+  <script src="../../src/js/shared/sidebar.js"></script>
   <script src="../../src/js/auth-guard.js"></script>
 
   <!-- Script JS -->

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Bitacoras_Desarrolladores/2026-11-05 Reorganización del frontend por roles.md",
+                "file": "00_EduFlow_Index/03_BackEnd/Usuarios_de_Prueba.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-11-05 Reorganización del frontend por roles"
+              "title": "Usuarios_de_Prueba"
             }
           }
         ]
@@ -178,6 +178,7 @@
   },
   "active": "d1f8bc066cf7995b",
   "lastOpenFiles": [
+    "Bitacoras_Desarrolladores/2026-11-05 Reorganización del frontend por roles.md",
     "00_EduFlow_Index/Guía de Sincronización Diaria con Git y GitHub (Paso a Paso).md",
     "Untitled Kanban.md",
     "Sin título.md",

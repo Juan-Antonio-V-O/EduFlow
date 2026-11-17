@@ -12,6 +12,7 @@
   <!-- Hojas de estilos -->
   <link rel="stylesheet" href="../../src/assets/styles/global.css">
   <link rel="stylesheet" href="../../src/assets/styles/Alumnos/calificaciones.css">
+  <link rel="stylesheet" href="../../src/assets/styles/navigation.css" />
 </head>
 
 <body>
@@ -41,48 +42,8 @@
   </svg>
 
   <div class="app">
-    <aside class="sidebar" aria-label="Navegación principal">
-      <a class="brand" href="inicio.html">
-        <span class="brand-mark">
-          <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
-        </span>
-        Selerium
-      </a>
-
-      <div class="school">
-        <strong>Colegio Horizonte</strong>
-        <small>Bachillerato · Curso 2026–27</small>
-      </div>
-
-      <nav class="navigation">
-        <a class="nav-link" href="inicio.html"><svg class="icon" aria-hidden="true"><use href="#home"/></svg> Inicio</a>
-        <a class="nav-link" href="horario.html"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> Horario</a>
-        <a class="nav-link" href="calendario.html"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg> Calendario</a>
-        <a class="nav-link" href="tareas.html"><svg class="icon" aria-hidden="true"><use href="#tasks"/></svg> Tareas pendientes</a>
-        <a class="nav-link" href="clases.html"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg> Clases</a>
-        <a class="nav-link active" href="calificaciones.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#chart"/></svg> Calificaciones</a>
-        <a class="nav-link" href="biblioteca.html"><svg class="icon" aria-hidden="true"><use href="#book"/></svg> Biblioteca</a>
-        <a class="nav-link" href="comunicacion.html">
-          <svg class="icon" aria-hidden="true"><use href="#messages"/></svg>
-          Comunicación
-          <span class="message-count" aria-label="2 mensajes nuevos">2</span>
-        </a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <section class="help-card">
-          <svg class="icon" aria-hidden="true"><use href="#help"/></svg>
-          <h2>Estamos para ayudarte</h2>
-          <p>Resuelve tus dudas con el equipo de orientación.</p>
-          <a href="comunicacion.html">Centro de ayuda ↗️</a>
-        </section>
-
-        <a class="nav-link logout" href="../../index.html">
-          <svg class="icon" aria-hidden="true"><use href="#logout"/></svg>
-          Cerrar sesión
-        </a>
-      </div>
-    </aside>
+    <!-- Menú común generado por src/js/shared/sidebar.js -->
+    <aside class="sidebar" data-sidebar aria-label="Navegación principal"></aside>
 
     <main>
       <header class="topbar">
@@ -321,6 +282,7 @@
   <script src="../../src/services/session.js"></script>
   <script src="../../src/services/api.js"></script>
   <script src="../../src/js/shared/ui.js"></script>
+  <script src="../../src/js/shared/sidebar.js"></script>
   <script src="../../src/js/auth-guard.js"></script>
 
   <!-- JavaScript vinculado -->

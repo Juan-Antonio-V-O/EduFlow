@@ -8,26 +8,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../src/assets/styles/global.css">
   <link rel="stylesheet" href="../../src/assets/styles/Profesores/inicio.css">
+  <link rel="stylesheet" href="../../src/assets/styles/navigation.css" />
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar">
-      <a class="brand" href="inicio.html"><span aria-hidden="true">▣</span>Selerium</a>
-      <div class="school">
-        <strong>Colegio Horizonte</strong>
-        <small>Bachillerato · Curso 2026–27</small>
-      </div>
-      <nav class="nav" aria-label="Navegación principal">
-        <a class="active" href="inicio.html" aria-current="page">Inicio</a>
-        <a href="#" aria-disabled="true">Mis cursos</a>
-        <a href="#" aria-disabled="true">Tareas y entregas</a>
-        <a href="#" aria-disabled="true">Biblioteca</a>
-        <a href="#" aria-disabled="true">Mensajes</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <a class="logout" href="../../index.html">Cerrar sesión</a>
-      </div>
-    </aside>
+    <!-- Menú común generado por src/js/shared/sidebar.js -->
+    <aside class="sidebar" data-sidebar aria-label="Navegación principal"></aside>
 
     <main class="main">
       <header class="topbar">
@@ -62,6 +48,7 @@
   <script src="../../src/services/session.js"></script>
   <script src="../../src/services/api.js"></script>
   <script src="../../src/js/shared/ui.js"></script>
+  <script src="../../src/js/shared/sidebar.js"></script>
   <script src="../../src/js/auth-guard.js"></script>
 </body>
 </html>
