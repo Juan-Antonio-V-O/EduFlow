@@ -228,6 +228,59 @@
   margin-top: 0;
 }
 
+/* Cabecera del menú: marca + botón de cierre (solo visible en móvil). */
+.sidebar.sidebar--canonica .sidebar-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sidebar.sidebar--canonica .sidebar-head .brand {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sidebar.sidebar--canonica .sidebar-close {
+  display: none;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sidebar.sidebar--canonica .sidebar-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sidebar.sidebar--canonica .sidebar-close-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+/* El botón hamburguesa y la capa oscura solo existen en móvil. */
+.menu-toggle {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.scroll-hint {
+  display: none;
+}
+
 /* Modo compacto calculado por sidebar.js cuando el menú no cabe entero.
    Primero se reducen los enlaces; si sigue sin caber, se oculta la ayuda. */
 .sidebar.sidebar--canonica.sidebar--tight .navigation {
@@ -276,32 +329,129 @@
   }
 }
 
-/* En móvil el sidebar deja de ser fijo y la navegación pasa a dos columnas. */
-@media (max-width: 760px) {
+/* ============================================================
+   Menú deslizante (drawer) y topbar compacto en móvil
+   ------------------------------------------------------------
+   Se activa en teléfonos y también en landscape de poca altura,
+   donde el sidebar de escritorio dejaría el contenido sin ancho.
+   ============================================================ */
+@media (max-width: 900px), (max-height: 520px) {
   .app.app--nav-canonica {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1.5px solid #e6e9f0;
+    border-radius: 10px;
+    color: #0f172a;
+    background: #fff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .menu-toggle:active {
+    transform: scale(0.97);
+  }
+
+  .menu-toggle-icon {
+    display: grid;
+    gap: 4px;
+    width: 18px;
+  }
+
+  .menu-toggle-icon span {
+    display: block;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(15, 23, 42, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sidebar-overlay.sidebar-overlay--visible {
+    opacity: 1;
+    visibility: visible;
   }
 
   .sidebar.sidebar--canonica {
-    position: static;
-    width: auto;
-    height: auto;
-    max-height: none;
-    padding: 20px;
-    overflow: visible;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1200;
+    width: min(86vw, 340px);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: calc(18px + env(safe-area-inset-top)) 16px
+      calc(16px + env(safe-area-inset-bottom));
+    overflow: hidden;
+    visibility: hidden;
+    transform: translate3d(-102%, 0, 0);
+    box-shadow: 18px 0 48px rgba(15, 23, 42, 0.32);
+    transition:
+      transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+      visibility 0.28s ease;
+    will-change: transform;
+  }
+
+  .sidebar.sidebar--canonica.sidebar--open {
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .sidebar.sidebar--canonica .brand {
+    padding-left: 8px;
+    font-size: 21px;
+  }
+
+  .sidebar.sidebar--canonica .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sidebar.sidebar--canonica .sidebar-close {
+    display: inline-grid;
   }
 
   .sidebar.sidebar--canonica .school {
-    margin: 16px 10px;
+    margin: 18px 8px 14px;
   }
 
   .sidebar.sidebar--canonica .navigation {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: visible;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-right: 2px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar.sidebar--canonica .nav-link {
+    min-height: 48px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    font-size: 14px;
   }
 
   .sidebar.sidebar--canonica .sidebar-bottom {
-    padding-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .sidebar.sidebar--canonica .help-card {
@@ -309,6 +459,135 @@
   }
 
   .sidebar.sidebar--canonica .logout {
-    margin-top: 0;
+    margin-top: 4px;
+  }
+
+  /* Bloquea el scroll del contenido mientras el menú está abierto. */
+  body.sidebar-open,
+  html.sidebar-open {
+    overflow: hidden;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px 10px;
+    min-height: 64px;
+    padding: 10px 14px;
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+
+  .topbar .menu-toggle {
+    order: 0;
+  }
+
+  .topbar .breadcrumb,
+  .topbar .eyebrow {
+    order: 1;
+    flex: 1 1 80px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px;
+  }
+
+  .topbar .breadcrumb {
+    display: block;
+  }
+
+  .topbar .breadcrumb span,
+  .topbar .breadcrumb b,
+  .topbar .breadcrumb strong {
+    white-space: nowrap;
+  }
+
+  .topbar .tools {
+    order: 2;
+    flex: 0 0 auto;
+    gap: 0;
+  }
+
+  .topbar .tools .search {
+    display: none;
+  }
+
+  .topbar .topbar-tools {
+    order: 2;
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  /* La búsqueda de Calificaciones ocupa una fila propia. */
+  .topbar .topbar-tools--search {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .topbar .topbar-tools--search .search {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .topbar .profile {
+    order: 2;
+    flex: 0 0 auto;
+    gap: 8px;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .topbar .avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .topbar .profile strong {
+    font-size: 12px;
+  }
+
+  .topbar .profile small {
+    font-size: 10px;
+  }
+
+  /* 16px evita el zoom automático de iOS al enfocar un campo. */
+  .topbar input,
+  .content input,
+  .content select,
+  .content textarea {
+    font-size: 16px;
+  }
+
+  .scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .scroll-hint::after {
+    content: "→";
+    font-size: 14px;
+  }
+}
+
+/* En teléfonos el avatar basta para identificar la sesión. */
+@media (max-width: 480px) {
+  .topbar .profile > div {
+    display: none;
+  }
+
+  .topbar .breadcrumb,
+  .topbar .eyebrow {
+    font-size: 11px;
   }
 }

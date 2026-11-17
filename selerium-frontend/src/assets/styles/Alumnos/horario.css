@@ -128,15 +128,48 @@
       .reminders { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { padding: 20px; }
-      .school { margin: 16px 10px; }
-      .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sidebar-bottom { padding-top: 16px; }
-      .help { display: none; }
-      .topbar { padding: 16px 20px; flex-wrap: wrap; }
-      .content { padding: 24px 16px; }
-      h1 { font-size: 24px; }
+      .content { padding: 20px 14px 28px; }
+      h1 { font-size: 25px; }
+      .heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+      .heading .button { width: 100%; }
+      .controls { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+      .period { gap: 8px 12px; font-size: 13px; }
+      .period strong { flex-basis: 100%; font-size: 14px; }
+      .group { font-size: 12px; }
+
+      .schedule {
+        position: relative;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+      }
+
+      table { min-width: 760px; }
+      th { height: 48px; font-size: 12px; }
+      th:first-child { width: 76px; font-size: 10px; }
+      td { height: 104px; padding: 8px; }
+      td.time { padding: 14px 8px; font-size: 12px; }
+      td.time small { font-size: 10px; }
+      .lesson { min-height: 88px; padding: 10px; }
+      .lesson strong { font-size: 12px; }
+      .lesson small { font-size: 10px; }
+      .free { min-height: 88px; font-size: 11px; }
+      .break td { height: auto; padding: 10px 12px; text-align: left; font-size: 11px; }
+
+      /* La columna de horas queda visible al deslizar la semana. */
+      th:first-child,
+      td.time {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        box-shadow: 1px 0 var(--borde);
+      }
+
+      th:first-child { z-index: 3; }
+
+      .legend { gap: 12px 18px; padding: 16px; font-size: 11px; }
+      .reminders { gap: 12px; margin-top: 20px; }
+      .reminder { padding: 18px; }
     }
     @media print {
       .sidebar, .topbar, .heading .button, .reminders { display: none !important; }

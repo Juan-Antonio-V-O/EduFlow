@@ -126,22 +126,39 @@
     }
     @media (max-width: 900px) {
       .communication { grid-template-columns: 1fr; }
-      .inbox { border-right: 0; border-bottom: 1px solid var(--borde); }
+      .chat { order: 1; }
+      .inbox { order: 2; border-right: 0; border-bottom: 0; border-top: 1px solid var(--borde); }
+      .teacher-panel { order: 3; }
       .contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .directory { padding: 16px 22px; }
-      .chat-header { border-top: 1px solid var(--borde); }
+      .chat-header { border-top: 0; }
     }
     @media (max-width: 760px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { padding: 20px; }
-      .school { margin: 16px 10px; }
-      .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sidebar-bottom { padding-top: 16px; }
-      .help { display: none; }
-      .topbar { padding: 20px; flex-wrap: wrap; }
-      .content { padding: 24px 16px; }
+      .content { padding: 20px 14px 28px; }
       h1 { font-size: 25px; }
-      .contacts { grid-template-columns: 1fr; }
+      .heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+      .heading .button { width: 100%; text-align: center; }
+
+      .communication { grid-template-columns: 1fr; }
+
+      .chat-header { min-height: 64px; padding: 14px 16px; }
+      .subject { align-items: flex-start; flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
+      .messages { height: clamp(260px, 52vh, 430px); gap: 16px; padding: 18px 16px; }
+      .bubble { padding: 12px; font-size: 13px; }
       .message { max-width: 95%; }
+
+      .composer { padding: 14px 16px; }
+      .composer textarea { min-height: 60px; }
+      .composer-footer { align-items: flex-end; }
+
+      .inbox-header { padding: 16px; }
+      .contacts { grid-template-columns: 1fr; }
+      .contact { padding: 14px 16px; }
+      .directory { padding: 16px; }
+
+      .teacher-panel { padding: 20px 16px; border-left: 0; border-top: 1px solid var(--borde); }
+      .teacher-profile { text-align: center; }
+      .teacher-profile .avatar { margin: 0 auto 14px; }
+      .safety { margin-top: 20px; }
     }
  

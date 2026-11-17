@@ -794,52 +794,8 @@
 
     /* Adaptación a móvil */
     @media (max-width: 760px) {
-      .app {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        padding: 20px;
-      }
-
-      .school {
-        margin: 16px 10px;
-      }
-
-      .navigation {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .sidebar-bottom {
-        padding-top: 16px;
-      }
-
-      .help-card {
-        display: none;
-      }
-
-      .logout {
-        margin-top: 0;
-      }
-
-      .topbar {
-        flex-wrap: wrap;
-        padding: 20px;
-      }
-
-      .topbar-tools {
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .search {
-        width: 100%;
-      }
-
       .content {
-        padding: 24px 16px;
+        padding: 20px 14px 28px;
       }
 
       h1 {
@@ -850,12 +806,101 @@
         font-size: 12px;
       }
 
+      .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .course-select {
+        width: 100%;
+      }
+
+      .stats {
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .stat {
+        padding: 15px;
+      }
+
+      .results-grid {
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .grades-panel .scroll-hint {
+        margin: 0;
+        padding: 12px 14px 0;
+      }
+
+      .table-scroll {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+      }
+
+      .grades-panel table {
+        min-width: 620px;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+
+      .grades-panel th:first-child {
+        width: 190px;
+      }
+
+      .grades-panel th,
+      .grades-panel td {
+        padding: 12px 14px;
+      }
+
+      .grades-panel th:first-child,
+      .grades-panel td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: var(--blanco);
+        box-shadow: 1px 0 var(--borde);
+      }
+
+      .grades-panel th:first-child {
+        z-index: 2;
+        background: var(--superficie);
+      }
+
+      .grades-panel tbody tr:nth-child(odd) td:first-child {
+        background: #fcfcfe;
+      }
+
       .result {
-        padding: 16px;
+        padding: 14px;
       }
 
       .result h3 {
         font-size: 12px;
+      }
+
+      .result-detail {
+        padding: 18px;
+      }
+
+      .detail-actions {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .page-footer {
+        flex-direction: column;
+        gap: 6px;
       }
     }
   

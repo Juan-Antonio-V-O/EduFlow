@@ -115,19 +115,19 @@
       .explorer input { flex-basis: 100%; }
     }
     @media (max-width: 760px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { padding: 20px; }
-      .school { margin: 16px 10px; }
-      .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sidebar-bottom { padding-top: 16px; }
-      .help { display: none; }
-      .topbar { padding: 20px; flex-wrap: wrap; }
-      .content { padding: 24px 16px; }
+      .content { padding: 20px 14px 28px; }
       h1 { font-size: 25px; }
-      .books { grid-template-columns: 1fr; }
-      .cover { min-height: 155px; }
+      .heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+      .heading .button { width: 100%; }
+      .explorer { gap: 10px; margin-bottom: 22px; }
       .explorer select { width: 100%; }
+      .books { grid-template-columns: 1fr; gap: 14px; }
+      .cover { min-height: 136px; }
+      .bottom-grid { gap: 16px; margin-top: 20px; }
+      .recent { padding: 18px; }
+      .reading { padding: 20px; }
       .resource { flex-wrap: wrap; }
       .resource-meta { margin-left: 46px; text-align: left; }
+      .citation { padding: 16px; }
     }
  

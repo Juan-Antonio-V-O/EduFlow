@@ -110,19 +110,25 @@
       .search { display: none; }
     }
     @media (max-width: 760px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { padding: 20px; }
-      .school { margin: 16px 10px; }
-      .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sidebar-bottom { padding-top: 16px; }
-      .help { display: none; }
-      .topbar { padding: 20px; flex-wrap: wrap; }
-      .content { padding: 24px 16px; }
+      .content { padding: 20px 14px 28px; }
       h1 { font-size: 25px; }
-      .stats { grid-template-columns: 1fr; }
-      .task { flex-wrap: wrap; }
+      .heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+      .heading .button { width: 100%; }
+      .stats { grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; }
+      .stat { gap: 14px; padding: 15px 16px; }
+      .stat > strong { font-size: 28px; }
+      .layout { gap: 16px; }
+      .filters { gap: 8px; }
+      .list-head { padding: 13px 14px; font-size: 9px; }
+      .task { flex-wrap: wrap; gap: 10px; padding: 15px; }
       .task-data { flex-basis: calc(100% - 50px); }
-      .task > .badge { margin-left: 50px; }
+      .task > .badge { margin-left: 46px; }
+      .detail { padding: 18px; }
+      .detail h2 { margin-top: 16px; font-size: 20px; }
+      .deadline { margin: 18px 0; }
+      .actions .button { flex: 1 1 140px; }
+      .upload input { width: 100%; }
+      .tip { margin-top: 16px; }
     }
 
     /* El atributo hidden debe ganar a los display de las tarjetas. */

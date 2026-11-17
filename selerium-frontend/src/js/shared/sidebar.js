@@ -128,6 +128,129 @@
     return `<a class="nav-link logout" href="${urlLogin()}">${icono('logout', 'nav-icon')}<span>Cerrar sesión</span></a>`;
   }
 
+  /** Mismo punto de corte que navigation.css para el menú deslizante. */
+  const mediaDrawer = window.matchMedia(
+    '(max-width: 900px), (max-height: 520px)'
+  );
+
+  function esDrawer() {
+    return mediaDrawer.matches;
+  }
+
+  /** Elementos visibles y enfocables dentro del menú. */
+  function enfocables(sidebar) {
+    return Array.from(
+      sidebar.querySelectorAll('a[href], button:not([disabled])')
+    ).filter((el) => el.getClientRects().length > 0);
+  }
+
+  /**
+   * Prepara el botón hamburguesa del topbar, el fondo oscuro y el cierre del
+   * menú. En escritorio todo queda oculto por CSS y el sidebar sigue visible.
+   */
+  function iniciarDrawer(sidebar) {
+    const topbar = document.querySelector('.topbar');
+    const toggle = topbar && topbar.querySelector('[data-menu-toggle]');
+    const overlay = document.querySelector('[data-sidebar-overlay]');
+    const closeButton = sidebar.querySelector('[data-sidebar-close]');
+    let ultimoFoco = null;
+
+    if (!toggle || !overlay || !closeButton) return;
+
+    function abrir() {
+      if (!esDrawer() || sidebar.classList.contains('sidebar--open')) return;
+
+      ultimoFoco = document.activeElement;
+      sidebar.classList.add('sidebar--open');
+      sidebar.setAttribute('role', 'dialog');
+      sidebar.setAttribute('aria-modal', 'true');
+      overlay.classList.add('sidebar-overlay--visible');
+      overlay.setAttribute('aria-hidden', 'false');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Cerrar menú');
+      document.body.classList.add('sidebar-open');
+      document.documentElement.classList.add('sidebar-open');
+      closeButton.focus({ preventScroll: true });
+    }
+
+    function cerrar({ devolverFoco = true } = {}) {
+      if (!sidebar.classList.contains('sidebar--open')) return;
+
+      sidebar.classList.remove('sidebar--open');
+      sidebar.removeAttribute('role');
+      sidebar.removeAttribute('aria-modal');
+      overlay.classList.remove('sidebar-overlay--visible');
+      overlay.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+      document.body.classList.remove('sidebar-open');
+      document.documentElement.classList.remove('sidebar-open');
+
+      if (devolverFoco && ultimoFoco && document.contains(ultimoFoco)) {
+        ultimoFoco.focus({ preventScroll: true });
+      }
+      ultimoFoco = null;
+    }
+
+    toggle.addEventListener('click', () => {
+      if (sidebar.classList.contains('sidebar--open')) {
+        cerrar();
+      } else {
+        abrir();
+      }
+    });
+
+    overlay.addEventListener('click', () => cerrar());
+    closeButton.addEventListener('click', () => cerrar());
+
+    // Al elegir una sección el menú se guarda antes de navegar.
+    sidebar.addEventListener('click', (event) => {
+      const enlace = event.target.closest('a[href]');
+      if (enlace && !enlace.classList.contains('is-disabled')) {
+        cerrar({ devolverFoco: false });
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!sidebar.classList.contains('sidebar--open')) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        cerrar();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const lista = enfocables(sidebar);
+      if (!lista.length) return;
+
+      const primero = lista[0];
+      const ultimo = lista[lista.length - 1];
+
+      if (event.shiftKey && document.activeElement === primero) {
+        event.preventDefault();
+        ultimo.focus();
+      } else if (!event.shiftKey && document.activeElement === ultimo) {
+        event.preventDefault();
+        primero.focus();
+      }
+    });
+
+    // Si se pasa de móvil a escritorio con el menú abierto, se restaura todo.
+    const alCambiarModo = (event) => {
+      if (!event.matches) {
+        cerrar({ devolverFoco: false });
+      }
+    };
+
+    if (typeof mediaDrawer.addEventListener === 'function') {
+      mediaDrawer.addEventListener('change', alCambiarModo);
+    } else if (typeof mediaDrawer.addListener === 'function') {
+      mediaDrawer.addListener(alCambiarModo);
+    }
+  }
+
   /**
    * Ajusta el menú al alto real de la ventana.
    *
@@ -172,16 +295,48 @@
     const actual = paginaActual();
     const menu = profesor ? MENU_PROFESOR : MENU_ALUMNO;
     const app = sidebar.closest('.app');
+    const topbar = document.querySelector('.topbar');
 
     sidebar.classList.add('sidebar--canonica');
+    sidebar.id = 'sidebar-navigation';
     sidebar.setAttribute('aria-label', 'Navegación principal');
     if (app) app.classList.add('app--nav-canonica');
 
+    // Botón que abre el menú en móvil. En escritorio lo oculta navigation.css.
+    if (topbar && !topbar.querySelector('[data-menu-toggle]')) {
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'menu-toggle';
+      toggle.setAttribute('data-menu-toggle', '');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-controls', 'sidebar-navigation');
+      toggle.innerHTML =
+        '<span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>';
+      topbar.prepend(toggle);
+    }
+
+    // Capa que oscurece el contenido y cierra el menú al tocarla.
+    if (!document.querySelector('[data-sidebar-overlay]')) {
+      const overlay = document.createElement('div');
+      overlay.className = 'sidebar-overlay';
+      overlay.setAttribute('data-sidebar-overlay', '');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(overlay);
+    }
+
     sidebar.innerHTML = `
-      <a class="brand" href="inicio.html" aria-label="Selerium, inicio">
-        <span class="brand-mark">${icono('book', 'nav-icon')}</span>
-        Selerium
-      </a>
+      <div class="sidebar-head">
+        <a class="brand" href="inicio.html" aria-label="Selerium, inicio">
+          <span class="brand-mark">${icono('book', 'nav-icon')}</span>
+          Selerium
+        </a>
+        <button class="sidebar-close" type="button" data-sidebar-close aria-label="Cerrar menú">
+          <svg class="sidebar-close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
 
       <div class="school">
         <strong>Colegio Horizonte</strong>
@@ -198,6 +353,7 @@
       </div>
     `;
 
+    iniciarDrawer(sidebar);
     ajustarMenu(sidebar);
     window.addEventListener('resize', () => programarAjuste(sidebar));
     window.addEventListener('load', () => ajustarMenu(sidebar), { once: true });

@@ -753,28 +753,77 @@
     }
 
     @media (max-width: 760px) {
-      .app {
-        grid-template-columns: 1fr;
+      .content {
+        padding: 20px 14px 28px;
       }
 
-      .sidebar {
+      .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .featured {
+        min-height: 0;
+        margin-bottom: 20px;
         padding: 20px;
       }
 
-      .navigation {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .featured h2 {
+        font-size: 20px;
       }
 
-      .help-card {
-        display: none;
+      .stats {
+        gap: 12px;
+        margin-bottom: 20px;
       }
 
-      .topbar {
-        padding: 16px 20px;
+      .stat {
+        padding: 16px;
       }
 
-      .content {
-        padding: 24px 16px;
+      .subject-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .dashboard-grid {
+        gap: 16px;
+      }
+
+      .panel {
+        padding: 18px;
+        border-radius: 12px;
+      }
+
+      .panel-heading {
+        margin-bottom: 14px;
+      }
+
+      .class-row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .class-details {
+        flex-basis: calc(100% - 60px);
+      }
+
+      .class-time {
+        margin-left: 54px;
+      }
+
+      .class-arrow {
+        margin-left: auto;
+      }
+
+      .tip {
+        margin-top: 24px;
       }
     }
     

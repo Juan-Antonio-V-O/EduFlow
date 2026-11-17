@@ -489,6 +489,11 @@
       .form-container {
         padding: 20px 0;
       }
+
+      /* 16px evita el zoom automático de iOS al enfocar un campo. */
+      .input-wrapper input {
+        font-size: 16px;
+      }
     }
 
     .status.error {

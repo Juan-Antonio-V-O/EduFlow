@@ -225,29 +225,22 @@ body {
   color: var(--blanco);
 }
 
-@media (max-width: 860px) {
-  .app {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    padding: 20px;
-  }
-
-  .school {
-    margin: 16px 10px;
-  }
-
-  .sidebar-bottom {
-    padding-top: 16px;
-  }
-
-  .topbar,
+@media (max-width: 900px) {
   .content {
-    padding: 24px 20px;
+    padding: 20px 14px 28px;
   }
 
   .hero {
-    padding: 28px 20px;
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .hero .actions .button {
+    width: 100%;
+    justify-content: center;
   }
 }

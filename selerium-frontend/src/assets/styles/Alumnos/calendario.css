@@ -146,14 +146,40 @@
       .search { display: none; }
     }
     @media (max-width: 760px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { padding: 20px; }
-      .school { margin: 16px 10px; }
-      .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sidebar-bottom { padding-top: 16px; }
-      .help { display: none; }
-      .topbar { padding: 16px 20px; flex-wrap: wrap; }
-      .content { padding: 24px 16px; }
-      h1 { font-size: 24px; }
-      .aside { grid-template-columns: 1fr; }
+      .content { padding: 20px 14px 28px; }
+      h1 { font-size: 25px; }
+      .heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+      .heading .button { width: 100%; }
+      .filters { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+
+      .tabs {
+        flex-wrap: wrap;
+        width: 100%;
+        overflow: visible;
+      }
+
+      .tabs button { flex: 0 0 auto; }
+      .views { width: 100%; justify-content: space-between; }
+
+      .layout { gap: 18px; }
+      .month { padding: 16px; }
+      .month h2 { font-size: 18px; }
+      .calendar .scroll-hint { margin: 0; padding: 0 16px 12px; }
+
+      .calendar-scroll {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+      }
+
+      .weekdays, .days { min-width: 620px; }
+      .weekdays span { padding: 10px 6px; font-size: 10px; }
+      .day { min-height: 84px; padding: 8px 6px; font-size: 11px; }
+      .day.today .number { width: 24px; height: 24px; }
+      .event { margin-top: 6px; padding: 5px 6px; font-size: 9px; }
+
+      .aside { grid-template-columns: 1fr; gap: 14px; }
+      .panel { padding: 18px; }
+      .exam { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 20px; padding: 18px; }
+      .legend { gap: 12px 18px; padding: 16px; }
     }
