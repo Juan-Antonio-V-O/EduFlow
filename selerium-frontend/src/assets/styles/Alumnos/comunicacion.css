@@ -37,7 +37,7 @@
     .nav a { padding: 14px 12px; border-radius: 8px; color: var(--texto-lateral); font-size: 13px; }
     .nav a:hover { background: var(--panel-lateral); text-decoration: none; }
     .nav a.active { color: var(--blanco); background: var(--azul); font-weight: 600; }
-    .count { float: right; padding: 2px 6px; border-radius: 4px; color: var(--blanco); background: var(--morado); font-size: 10px; }
+    .count { float: right; padding: 2px 6px; border-radius: 4px; color: var(--blanco); background: var(--morado); font-size: 11px; }
     .sidebar-bottom { margin-top: auto; padding-top: 60px; }
     .help { padding: 16px; border-radius: 8px; background: var(--panel-lateral); font-size: 11px; line-height: 1.6; }
     .help strong { color: var(--blanco); font-size: 12px; }
@@ -49,7 +49,7 @@
     .breadcrumb { color: var(--secundario); font-size: 12px; }
     .breadcrumb b { margin-left: 10px; color: var(--texto); }
     .profile { display: flex; align-items: center; gap: 10px; font-size: 12px; }
-    .profile small { display: block; margin-top: 4px; color: var(--secundario); font-size: 10px; }
+    .profile small { display: block; margin-top: 4px; color: var(--secundario); font-size: 11px; }
     .avatar { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; color: var(--azul); background: var(--azul-claro); font-size: 11px; font-weight: 600; }
     .purple { color: var(--morado); background: var(--morado-claro); }
     .gold { color: var(--dorado-oscuro); background: var(--dorado-claro); }
@@ -66,52 +66,52 @@
     .inbox-header { padding: 20px; }
     .inbox-tabs { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; color: var(--secundario); font-size: 13px; }
     .inbox-tabs strong { color: var(--azul); font-weight: 500; }
-    .unread { padding: 4px 8px; border-radius: 4px; color: var(--morado); background: var(--morado-claro); font-size: 10px; }
+    .unread { padding: 4px 8px; border-radius: 4px; color: var(--morado); background: var(--morado-claro); font-size: 11px; }
     .conversation-search { width: 100%; padding: 12px; border: 0; border-radius: 6px; color: var(--texto); background: var(--fondo); font-size: 11px; }
     .contact { display: flex; align-items: center; gap: 10px; padding: 18px; border-top: 1px solid var(--borde); }
     .contact.selected { background: var(--azul-claro); }
     .contact-data { flex: 1; min-width: 0; }
     .contact-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .contact strong { font-size: 11px; font-weight: 600; }
-    .contact time { color: var(--secundario); font-size: 9px; }
-    .contact small { display: block; margin: 6px 0; color: var(--azul); font-size: 9px; }
-    .contact p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--secundario); font-size: 9px; }
+    .contact time { color: var(--secundario); font-size: 10px; }
+    .contact small { display: block; margin: 6px 0; color: var(--azul); font-size: 10px; font-weight: 700; }
+    .contact p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--secundario); font-size: 10px; }
     .directory { display: block; padding: 22px; border-top: 1px solid var(--borde); font-size: 11px; font-weight: 500; }
 
     .chat { display: flex; flex-direction: column; min-width: 0; }
     .chat-header { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 20px 22px; }
     .chat-header h2 { margin: 0; font-size: 13px; font-weight: 500; }
-    .chat-header p { margin: 6px 0 0; color: var(--secundario); font-size: 10px; }
+    .chat-header p { margin: 6px 0 0; color: var(--secundario); font-size: 11px; }
     .subject { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 14px 22px; border-top: 1px solid var(--borde); background: var(--superficie); font-size: 11px; }
-    .badge { display: inline-block; padding: 5px 8px; border-radius: 4px; font-size: 10px; }
+    .badge { display: inline-block; padding: 5px 8px; border-radius: 4px; font-size: 11px; }
     .messages { display: flex; flex-direction: column; gap: 20px; height: 490px; overflow-y: auto; padding: 26px 22px; }
-    .day-label { margin: 0; text-align: center; color: var(--secundario); font-size: 9px; }
+    .day-label { margin: 0; text-align: center; color: var(--secundario); font-size: 10px; }
     .message { max-width: 88%; align-self: flex-start; }
     .bubble { padding: 16px; border-radius: 10px 10px 10px 2px; background: var(--fondo); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
-    .message time, .message .message-state { display: block; margin-top: 7px; color: var(--secundario); font-size: 9px; line-height: 1.5; }
+    .message time, .message .message-state { display: block; margin-top: 7px; color: var(--secundario); font-size: 10px; line-height: 1.5; }
     .message.mine { align-self: flex-end; }
     .mine .bubble { color: var(--blanco); background: var(--azul); border-radius: 10px 10px 2px 10px; }
     .mine time, .mine .message-state { text-align: right; }
-    .attachment { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid var(--borde); border-radius: 6px; background: var(--blanco); color: var(--texto); font-size: 10px; }
-    .attachment small { display: block; margin-top: 4px; color: var(--secundario); font-size: 9px; }
+    .attachment { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid var(--borde); border-radius: 6px; background: var(--blanco); color: var(--texto); font-size: 11px; }
+    .attachment small { display: block; margin-top: 4px; color: var(--secundario); font-size: 10px; }
     .file-mark { color: var(--azul); font-size: 21px; }
     .composer { margin-top: auto; padding: 18px 22px; border-top: 1px solid var(--borde); }
     .composer textarea { display: block; width: 100%; min-height: 66px; padding: 5px 0; border: 0; resize: vertical; outline-offset: 2px; color: var(--texto); background: transparent; font-size: 12px; line-height: 1.6; }
     .composer-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
-    .demo-label { color: var(--secundario); font-size: 9px; line-height: 1.5; }
-    .status { margin: 12px 0 0; color: var(--morado); font-size: 10px; line-height: 1.6; }
+    .demo-label { color: var(--secundario); font-size: 10px; line-height: 1.5; }
+    .status { margin: 12px 0 0; color: var(--morado); font-size: 11px; line-height: 1.6; }
     .status:empty { display: none; }
 
     .teacher-panel { padding: 24px 20px; border-left: 1px solid var(--borde); background: var(--superficie); }
     .teacher-profile { text-align: center; }
     .teacher-profile .avatar { width: 60px; height: 60px; margin: 0 auto 16px; font-size: 18px; }
     .teacher-panel h2 { margin: 0 0 10px; font-size: 16px; font-weight: 400; }
-    .teacher-panel p { color: var(--secundario); font-size: 10px; line-height: 1.7; }
+    .teacher-panel p { color: var(--secundario); font-size: 11px; line-height: 1.7; }
     .teacher-panel .badge { color: var(--azul); background: var(--azul-claro); }
     .teacher-section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--borde); }
     .teacher-section h3 { margin: 0 0 12px; font-size: 12px; font-weight: 500; }
-    .teacher-section strong { font-size: 10px; font-weight: 400; }
-    .teacher-section a { display: inline-block; margin-top: 12px; font-size: 10px; }
+    .teacher-section strong { font-size: 11px; font-weight: 400; }
+    .teacher-section a { display: inline-block; margin-top: 12px; font-size: 11px; }
     .response-time { margin-top: 24px; padding: 16px; border-radius: 7px; background: var(--dorado-claro); }
     .response-time strong { color: var(--dorado-oscuro); font-size: 11px; font-weight: 500; }
     .response-time p { margin-bottom: 0; }

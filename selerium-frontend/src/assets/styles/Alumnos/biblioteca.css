@@ -41,7 +41,7 @@
     .nav a { padding: 14px 12px; border-radius: 8px; color: var(--texto-lateral); font-size: 13px; }
     .nav a:hover { background: var(--panel-lateral); text-decoration: none; }
     .nav a.active { color: var(--blanco); background: var(--azul); font-weight: 600; }
-    .count { float: right; padding: 2px 6px; border-radius: 4px; color: var(--blanco); background: var(--morado); font-size: 10px; }
+    .count { float: right; padding: 2px 6px; border-radius: 4px; color: var(--blanco); background: var(--morado); font-size: 11px; }
     .sidebar-bottom { margin-top: auto; padding-top: 60px; }
     .help { padding: 16px; border-radius: 8px; background: var(--panel-lateral); font-size: 11px; line-height: 1.6; }
     .help strong { color: var(--blanco); font-size: 12px; }
@@ -54,7 +54,7 @@
     .breadcrumb b { margin-left: 10px; color: var(--texto); }
     .profile { display: flex; align-items: center; gap: 10px; font-size: 12px; }
     .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--morado); background: var(--morado-claro); font-size: 12px; font-weight: 600; }
-    .profile small { display: block; margin-top: 4px; color: var(--secundario); font-size: 10px; }
+    .profile small { display: block; margin-top: 4px; color: var(--secundario); font-size: 11px; }
 
     .content { max-width: 1500px; margin: auto; padding: 32px; }
     .heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
@@ -73,15 +73,15 @@
     .books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .book { overflow: hidden; border: 1px solid var(--borde); border-radius: 10px; background: var(--blanco); }
     .cover { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 125px; padding: 18px; overflow: hidden; background: var(--cover, var(--portada-azul)); }
-    .cover small { position: relative; z-index: 1; color: var(--accent, var(--azul)); font-size: 8px; font-weight: 600; }
+    .cover small { position: relative; z-index: 1; color: var(--accent, var(--azul)); font-size: 9px; font-weight: 600; }
     .cover h3 { position: relative; z-index: 1; max-width: 75%; margin: 12px 0; font-family: Lora, serif; font-size: 26px; line-height: 1.05; font-weight: 400; }
     .cover::after { content: ""; width: 26px; height: 2px; background: var(--accent, var(--azul)); }
     .cover-symbol { position: absolute; right: 15px; top: 38px; color: var(--accent, var(--azul)); font-family: Lora, serif; font-size: 37px; }
     .book-info { padding: 16px; }
-    .subject { margin: 0 0 10px; color: var(--accent, var(--azul)); font-size: 9px; font-weight: 600; }
+    .subject { margin: 0 0 10px; color: var(--accent, var(--azul)); font-size: 10px; font-weight: 700; }
     .book-info h3 { margin: 0 0 12px; font-size: 12px; line-height: 1.5; font-weight: 500; }
-    .author { margin: 0; color: var(--secundario); font-size: 10px; }
-    .book-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; color: var(--secundario); font-size: 9px; }
+    .author { margin: 0; color: var(--secundario); font-size: 11px; }
+    .book-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; color: var(--secundario); font-size: 10px; }
     .save { width: 28px; height: 28px; border: 0; border-radius: 5px; color: var(--azul); background: var(--azul-claro); font-size: 19px; }
     .save[aria-pressed="true"] { color: var(--blanco); background: var(--azul); }
     .empty { color: var(--secundario); font-size: 12px; }
@@ -92,15 +92,15 @@
     .format { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 6px; color: var(--azul); background: var(--azul-claro); font-size: 17px; }
     .resource-data { flex: 1; min-width: 0; }
     .resource h3 { margin: 0; font-size: 11px; font-weight: 500; line-height: 1.5; }
-    .resource p { margin: 5px 0 0; color: var(--secundario); font-size: 10px; }
-    .resource-meta { text-align: right; color: var(--secundario); font-size: 9px; line-height: 1.8; }
+    .resource p { margin: 5px 0 0; color: var(--secundario); font-size: 11px; }
+    .resource-meta { text-align: right; color: var(--secundario); font-size: 10px; line-height: 1.8; }
     .reading { padding: 24px; border-radius: 10px; color: var(--blanco); background: var(--azul-oscuro); }
-    .reading > small { color: var(--dorado-lectura); font-size: 9px; }
+    .reading > small { color: var(--dorado-lectura); font-size: 10px; }
     .reading-book { display: flex; align-items: center; gap: 18px; margin: 20px 0; }
     .mini-cover { width: 70px; flex-shrink: 0; padding: 20px 10px; color: var(--azul-oscuro); background: var(--portada-morada); border-radius: 3px; font-family: Lora, serif; font-size: 16px; }
     .reading h2 { margin: 0 0 8px; font-size: 15px; font-weight: 500; line-height: 1.4; }
-    .reading p { margin: 0; color: var(--texto-lateral); font-size: 10px; }
-    .progress-label { display: flex; justify-content: space-between; margin: 20px 0 9px; color: var(--texto-lateral); font-size: 10px; }
+    .reading p { margin: 0; color: var(--texto-lateral); font-size: 11px; }
+    .progress-label { display: flex; justify-content: space-between; margin: 20px 0 9px; color: var(--texto-lateral); font-size: 11px; }
     .bar { height: 4px; margin-bottom: 22px; border-radius: 4px; background: var(--panel-lectura); }
     .bar span { display: block; width: 28%; height: 100%; border-radius: inherit; background: var(--dorado-lectura); }
     .citation { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 24px; padding: 20px; border-radius: 8px; background: var(--dorado-claro); font-size: 11px; line-height: 1.7; }

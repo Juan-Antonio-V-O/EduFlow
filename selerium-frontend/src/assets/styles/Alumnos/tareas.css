@@ -37,7 +37,7 @@
     .nav a { padding: 14px 12px; border-radius: 8px; color: var(--texto-lateral); font-size: 13px; }
     .nav a:hover { background: var(--panel-lateral); text-decoration: none; }
     .nav a.active { color: var(--blanco); background: var(--azul); font-weight: 600; }
-    .count { float: right; padding: 2px 6px; border-radius: 4px; color: var(--blanco); background: var(--morado); font-size: 10px; }
+    .count { float: right; padding: 2px 6px; border-radius: 4px; color: var(--blanco); background: var(--morado); font-size: 11px; }
     .sidebar-bottom { margin-top: auto; padding-top: 60px; }
     .help { padding: 16px; border-radius: 8px; background: var(--panel-lateral); font-size: 11px; line-height: 1.6; }
     .help strong { color: var(--blanco); font-size: 12px; }
@@ -52,7 +52,7 @@
     .search { width: 250px; padding: 11px 14px; border: 0; border-radius: 7px; background: var(--fondo); font-size: 12px; }
     .profile { display: flex; align-items: center; gap: 10px; font-size: 12px; }
     .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--morado-claro); color: var(--morado); font-size: 12px; font-weight: 600; }
-    .profile small { display: block; margin-top: 4px; color: var(--secundario); font-size: 10px; }
+    .profile small { display: block; margin-top: 4px; color: var(--secundario); font-size: 11px; }
 
     .content { max-width: 1500px; margin: auto; padding: 32px; }
     .heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
@@ -67,40 +67,42 @@
     .stat:nth-child(2) > strong { color: var(--dorado-oscuro); }
     .stat:nth-child(3) > strong { color: var(--morado); }
     .stat b { font-size: 12px; font-weight: 500; }
-    .stat small { display: block; margin-top: 6px; color: var(--secundario); font-size: 10px; }
+    .stat small { display: block; margin-top: 6px; color: var(--secundario); font-size: 11px; }
 
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 24px; align-items: start; }
     .filters { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; font-size: 12px; color: var(--secundario); }
     .filters strong { color: var(--azul); font-weight: 500; }
     .task-list { border: 1px solid var(--borde); border-radius: 10px; background: var(--blanco); overflow: hidden; }
-    .list-head { display: flex; justify-content: space-between; gap: 15px; padding: 16px 20px; color: var(--secundario); background: var(--superficie); font-size: 10px; }
+    .list-head { display: flex; justify-content: space-between; gap: 15px; padding: 16px 20px; color: var(--secundario); background: var(--superficie); font-size: 11px; }
     .task { display: flex; align-items: center; gap: 14px; padding: 20px; border-top: 1px solid var(--borde); }
     .task.selected { background: var(--azul-claro); box-shadow: inset 3px 0 var(--azul); }
     .file-icon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 7px; color: var(--azul); background: var(--azul-claro); }
     .task-data { flex: 1; min-width: 0; }
     .task h2 { margin: 0 0 6px; font-size: 12px; font-weight: 600; line-height: 1.5; }
-    .task p { margin: 4px 0 0; color: var(--secundario); font-size: 10px; line-height: 1.5; }
+    .task p { margin: 4px 0 0; color: var(--secundario); font-size: 11px; line-height: 1.5; }
     .task .due { color: var(--dorado-oscuro); }
-    .badge { display: inline-block; padding: 5px 8px; border-radius: 4px; font-size: 10px; white-space: nowrap; }
+    .task .course-name { font-weight: 700; }
+    .badge { display: inline-block; padding: 5px 8px; border-radius: 4px; font-size: 11px; white-space: nowrap; }
     .blue { color: var(--azul); background: var(--azul-claro); }
     .purple { color: var(--morado); background: var(--morado-claro); }
     .gold { color: var(--dorado-oscuro); background: var(--dorado-claro); }
     .tip { margin-top: 20px; padding: 18px; border-radius: 7px; color: var(--morado); background: var(--morado-claro); font-size: 11px; line-height: 1.7; }
 
     .detail { padding: 24px; border: 1px solid var(--borde); border-radius: 10px; background: var(--blanco); }
+    .detail .badge { font-weight: 700; }
     .detail h2 { margin: 22px 0 10px; font-size: 23px; font-weight: 400; }
     .byline { margin: 0; color: var(--secundario); font-size: 11px; }
     .deadline { margin: 24px 0; padding: 16px; border-radius: 7px; background: var(--dorado-claro); }
-    .deadline small { display: block; margin-bottom: 6px; color: var(--dorado-oscuro); font-size: 9px; }
+    .deadline small { display: block; margin-bottom: 6px; color: var(--dorado-oscuro); font-size: 10px; }
     .deadline strong { font-size: 12px; font-weight: 500; }
     .detail h3 { font-size: 13px; font-weight: 500; }
     .instructions { color: var(--secundario); font-size: 12px; line-height: 1.8; }
     .instructions ul { padding-left: 18px; color: var(--texto); }
     .attachment { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--borde); border-radius: 6px; font-size: 11px; }
-    .attachment small { display: block; margin-top: 5px; color: var(--secundario); font-size: 10px; }
+    .attachment small { display: block; margin-top: 5px; color: var(--secundario); font-size: 11px; }
     .upload { display: block; margin-top: 20px; padding: 25px 16px; text-align: center; border: 1px dashed var(--azul); border-radius: 8px; color: var(--azul); background: var(--superficie); font-size: 12px; }
     .upload input { display: block; max-width: 100%; margin: 16px auto; font-size: 11px; }
-    .upload small { display: block; margin-top: 8px; color: var(--secundario); font-size: 10px; }
+    .upload small { display: block; margin-top: 8px; color: var(--secundario); font-size: 11px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .status { margin-bottom: 0; font-size: 11px; line-height: 1.7; color: var(--morado); }
     .status:empty { display: none; }
@@ -119,7 +121,7 @@
       .stat > strong { font-size: 28px; }
       .layout { gap: 16px; }
       .filters { gap: 8px; }
-      .list-head { padding: 13px 14px; font-size: 9px; }
+      .list-head { padding: 13px 14px; font-size: 10px; }
       .task { flex-wrap: wrap; gap: 10px; padding: 15px; }
       .task-data { flex-basis: calc(100% - 50px); }
       .task > .badge { margin-left: 46px; }

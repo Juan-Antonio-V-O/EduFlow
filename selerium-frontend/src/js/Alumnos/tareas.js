@@ -146,10 +146,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       title.textContent = task.title || 'Tarea sin título';
 
       const course = document.createElement('p');
+      course.className = 'course';
+      const courseName = document.createElement('span');
+      courseName.className = 'course-name';
+      courseName.textContent = task.courseName || 'Curso';
       const nota = task.grade !== null && task.grade !== undefined
         ? ` · Nota ${task.grade}${task.maxScore ? `/${task.maxScore}` : ''}`
         : '';
-      course.textContent = `${task.courseName || 'Curso'}${nota}`;
+      course.append(courseName, nota);
 
       const due = document.createElement('p');
       due.className = 'due';
