@@ -335,7 +335,7 @@
       <div class="sidebar-head">
         <a class="brand" href="inicio.html" aria-label="Selerium, inicio">
           <span class="brand-mark">
-          <img src=${urlAsset('public/assets/css.png')}"alt="Logo Selerium" style=height: 30px; width: object-fit: contain;">
+          <img src="${urlAsset('./public/assets/css.png')}" alt="Logo Selerium" style="height: 100%; width: 100%; padding: 6px; object-fit: contain; box-sizing: border-box;">
           </span>
           Selerium
         </a>
@@ -367,7 +367,7 @@
     window.addEventListener('load', () => ajustarMenu(sidebar), { once: true });
 
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => ajustarMenu(sidebar)).catch(() => {});
+      document.fonts.ready.then(() => ajustarMenu(sidebar)).catch(() => { });
     }
   }
 
