@@ -75,6 +75,12 @@
       ? '../../index.html'
       : './index.html';
   }
+  /** Ruta a los recursos (imágenes) según la profundidad de la vista. */
+  function urlAsset(ruta) {
+    return window.location.pathname.includes('/Templates/')
+      ? '../../' + ruta
+      : './' + ruta;
+  }
 
   function esPortalProfesor(role) {
     return (
@@ -328,7 +334,9 @@
     sidebar.innerHTML = `
       <div class="sidebar-head">
         <a class="brand" href="inicio.html" aria-label="Selerium, inicio">
-          <span class="brand-mark">${icono('book', 'nav-icon')}</span>
+          <span class="brand-mark">
+          <img src=${urlAsset('public/assets/css.png')}"alt="Logo Selerium" style=height: 30px; width: object-fit: contain;">
+          </span>
           Selerium
         </a>
         <button class="sidebar-close" type="button" data-sidebar-close aria-label="Cerrar menú">
