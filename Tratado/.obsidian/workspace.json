@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_EduFlow_Index/02_FrontEnd/Guía para ver las vistas en Windows.md",
+                "file": "00_EduFlow_Index/01_Diseño_UX_UI/Paginas para UX_UI.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Guía para ver las vistas en Windows"
+              "title": "Paginas para UX_UI"
             }
           }
         ]
@@ -193,18 +193,22 @@
   },
   "active": "6b2ee109b9141571",
   "lastOpenFiles": [
+    "00_EduFlow_Index/02_FrontEnd/Guía para ver las vistas en Windows.md",
+    "00_EduFlow_Index/02_FrontEnd/Componentes_y_Vistas.md",
+    "Bitacoras_Desarrolladores/2026-11-16 Adaptación móvil del frontend.md",
+    "Bitacoras_Desarrolladores/2026-11-22 Bypass de desarrollo del frontend.md",
+    "Bitacoras_Desarrolladores/Bitácora de Desarrollo (Ejemplo).md",
+    "Bitacoras_Desarrolladores/Creación de Activación de Cuenta.md",
     "00_EduFlow_Index/Guía Completa de Configuración Inicial (Desde Cero).md",
     "Bitacoras_Desarrolladores/2026-11-05 APIs P1 del backend.md",
     "Untitled Kanban.md",
     "00_EduFlow_Index/03_BackEnd/Usuarios_de_Prueba.md",
     "Bitacoras_Desarrolladores/2026-11-07 Backend pendiente.md",
     "Bitacoras_Desarrolladores/2026-11-05 Reorganización del frontend por roles.md",
-    "Bitacoras_Desarrolladores/Creación de Activación de Cuenta.md",
     "Bitacoras_Desarrolladores/Creación del Login BackEnd.md",
     "Bitacoras_Desarrolladores/2026-11-06 API de biblioteca.md",
     "Bitacoras_Desarrolladores/2026-11-09 Integración del frontend de alumno.md",
     "Bitacoras_Desarrolladores/2026-11-07 Backend implementado.md",
-    "Bitacoras_Desarrolladores/Bitácora de Desarrollo (Ejemplo).md",
     "00_EduFlow_Index/04_Tareas_y_Backlog/Sprint_01.md",
     "00_EduFlow_Index/03_BackEnd/Lógica de Login.md",
     "Bitacoras_Desarrolladores/Ideas futuras.md",
@@ -215,10 +219,6 @@
     "00_EduFlow_Index/02_FrontEnd/Arquitectura_FE.md",
     "00_EduFlow_Index/01_Diseño_UX_UI/Diagrama de Flujo General (Selerium).md",
     "@BK2_Antonio.md",
-    "00_EduFlow_Index/01_Visión_y_Alcance.md",
-    "00_EduFlow_Index/01_Diseño_UX_UI/Paginas para UX_UI.md",
-    "00_EduFlow_Index/04_Tareas_y_Backlog/Backlog.md",
-    "00_EduFlow_Index/03_BackEnd/Especificacion_API_REST.md",
     "Sin título.canvas",
     "Sin título.base",
     "Excalidraw",
