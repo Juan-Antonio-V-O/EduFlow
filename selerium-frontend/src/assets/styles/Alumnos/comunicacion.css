@@ -28,8 +28,6 @@
 
     .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
     .sidebar { display: flex; flex-direction: column; padding: 32px 20px; background: var(--azul-oscuro); color: var(--texto-lateral); }
-    .brand { padding: 0 10px; color: var(--blanco); font-size: 25px; font-weight: 700; }
-    .brand span { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 8px; background: var(--azul); }
     .school { margin: 30px 12px; font-size: 12px; line-height: 1.7; }
     .school strong { display: block; color: var(--blanco); }
     .school small { font-size: 11px; }

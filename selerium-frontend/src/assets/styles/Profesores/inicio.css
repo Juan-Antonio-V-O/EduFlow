@@ -22,25 +22,6 @@ body {
   color: var(--texto-lateral);
 }
 
-.brand {
-  padding: 0 10px;
-  color: var(--blanco);
-  font-size: 25px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.brand span {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-right: 10px;
-  border-radius: 10px;
-  background: var(--azul);
-  color: var(--blanco);
-}
-
 .school {
   margin: 24px 10px 30px;
   padding-bottom: 22px;
