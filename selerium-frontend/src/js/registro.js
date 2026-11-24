@@ -7,6 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('f');
   const toggleBtn = document.getElementById('toggle-password');
 
+  function avisar(mensaje, tipo) {
+    if (window.SeleriumUI) {
+      window.SeleriumUI.toast(mensaje, { type: tipo || 'info' });
+    } else {
+      alert(mensaje);
+    }
+  }
+
   // Precargar el correo si viene guardado en sessionStorage
   const savedEmail = sessionStorage.getItem('activationEmail');
   if (emailInput && savedEmail) {
@@ -75,18 +83,24 @@ document.addEventListener('DOMContentLoaded', () => {
       const newPassword = p ? p.value : '';
 
       if (!userId) {
-        alert('No se encontró el identificador de usuario para activación. Por favor, inicia sesión nuevamente.');
-        window.location.href = '../index.html';
+        avisar('No se encontró el identificador de usuario para activación. Inicia sesión nuevamente.', 'error');
+        window.setTimeout(() => {
+          window.location.href = '../index.html';
+        }, 1100);
         return;
       }
 
       if (!newPassword) {
-        alert('Por favor ingresa tu nueva contraseña.');
+        avisar('Por favor ingresa tu nueva contraseña.', 'error');
         return;
       }
 
-      b.disabled = true;
-      b.textContent = 'Activando cuenta...';
+      if (window.SeleriumUI) {
+        window.SeleriumUI.setButtonLoading(b, true, 'Activando cuenta…');
+      } else {
+        b.disabled = true;
+        b.textContent = 'Activando cuenta...';
+      }
 
       try {
         // Mismo criterio que src/services/api.js: funciona en localhost y en LAN.
@@ -106,45 +120,31 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error(result.message || 'Error al activar la cuenta.');
         }
 
-        alert('¡Cuenta activada exitosamente! Ya puedes iniciar sesión con tu nueva contraseña.');
+        avisar(
+          result.message || '¡Cuenta activada exitosamente! Ya puedes iniciar sesión con tu nueva contraseña.',
+          'success'
+        );
         sessionStorage.removeItem('activationUserId');
         sessionStorage.removeItem('activationEmail');
-        window.location.href = '../index.html';
+
+        window.setTimeout(() => {
+          window.location.href = '../index.html';
+        }, 1200);
 
       } catch (err) {
-        alert(err.message || 'Error de conexión con el servidor.');
-        b.disabled = false;
-        b.textContent = 'Registrarme →';
+        avisar(err.message || 'Error de conexión con el servidor.', 'error');
+
+        if (window.SeleriumUI) {
+          window.SeleriumUI.setButtonLoading(b, false);
+        } else {
+          b.disabled = false;
+          b.textContent = 'Registrarme →';
+        }
       }
     });
   }
 });
 
-// Lógica para las Ventanas Flotantes (Modales)
-const openModalLinks = document.querySelectorAll('.open-modal');
-const modals = document.querySelectorAll('.modal-overlay');
-const closeButtons = document.querySelectorAll('.modal-close, .close-btn');
-
-openModalLinks.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const targetId = link.getAttribute('data-target');
-    const modal = document.getElementById(targetId);
-    if (modal) modal.style.display = 'flex';
-  });
-});
-
-closeButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    modals.forEach(modal => modal.style.display = 'none');
-  });
-});
-
-// Cerrar haciendo clic fuera de la caja blanca
-modals.forEach(modal => {
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      modal.style.display = 'none';
-    }
-  });
-});
+// Los modales de privacidad, términos y soporte se gestionan desde
+// shared/ui.js: apertura, cierre con Escape, clic en el fondo, foco
+// atrapado y bloqueo del scroll.

@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calendario · Selerium</title>
+  <meta name="description" content="Selerium, campus académico.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/png" href="../../public/assets/Logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../../src/assets/styles/Alumnos/calendario.css">
   <link rel="stylesheet" href="../../src/assets/styles/navigation.css" />
+  <link rel="stylesheet" href="../../src/assets/styles/ui.css">
 </head>
 <body>
   <div class="app">
@@ -32,7 +36,7 @@
             <h1>Calendario académico</h1>
             <p class="subtitle">Clases, entregas y fechas importantes. Que nada se te escape.</p>
           </div>
-          <button class="button primary" type="button" onclick="alert('La creación de recordatorios todavía no está conectada.')">＋ Añadir recordatorio</button>
+          <button class="button primary" type="button" id="add-reminder">＋ Añadir recordatorio</button>
         </div>
 
         <div class="filters">

@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function mostrarMensaje(texto, esError) {
     list.innerHTML = '';
+    list.setAttribute('aria-busy', 'false');
+
     const mensaje = document.createElement('p');
     mensaje.className = 'note';
     mensaje.setAttribute('role', 'status');
@@ -160,6 +162,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function renderizar() {
     list.innerHTML = '';
+    list.setAttribute('aria-busy', 'false');
     if (count) count.textContent = String(cursos.length);
 
     if (cursos.length === 0) {
@@ -193,8 +196,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const user = await window.SeleriumAuthReady;
     if (!user) return;
   }
-
-  mostrarMensaje('Cargando tus clases...');
 
   try {
     const respuesta = await SeleriumAPI.getCursos();

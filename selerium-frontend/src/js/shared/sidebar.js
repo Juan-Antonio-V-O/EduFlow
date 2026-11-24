@@ -100,7 +100,10 @@
     if (activo) clases.push('active');
     if (item.deshabilitado) clases.push('is-disabled');
 
-    const atributos = [`class="${clases.join(' ')}"`];
+    const atributos = [
+      `class="${clases.join(' ')}"`,
+      `data-label="${item.texto}"`,
+    ];
     if (item.pagina) atributos.push(`href="${item.pagina}"`);
     if (activo) atributos.push('aria-current="page"');
     if (item.deshabilitado) atributos.push('aria-disabled="true"');
@@ -109,7 +112,7 @@
       ? `<span class="message-count" aria-label="${item.contador} mensajes nuevos">${item.contador}</span>`
       : '';
 
-    const contenido = `${icono(item.icono, 'nav-icon')}<span>${item.texto}</span>${contador}`;
+    const contenido = `${icono(item.icono, 'nav-icon')}<span class="nav-label">${item.texto}</span>${contador}`;
 
     return item.deshabilitado
       ? `<span ${atributos.join(' ')}>${contenido}</span>`
@@ -131,7 +134,7 @@
   }
 
   function cerrarSesionHtml() {
-    return `<a class="nav-link logout" href="${urlLogin()}">${icono('logout', 'nav-icon')}<span>Cerrar sesión</span></a>`;
+    return `<a class="nav-link logout" href="${urlLogin()}" data-label="Cerrar sesión">${icono('logout', 'nav-icon')}<span class="nav-label">Cerrar sesión</span></a>`;
   }
 
   /** Mismo punto de corte que navigation.css para el menú deslizante. */
@@ -266,6 +269,8 @@
    * permanece anclado al pie y la navegación conserva su propio scroll.
    */
   function ajustarMenu(sidebar) {
+    if (sidebar.classList.contains('sidebar--collapsed')) return;
+
     const navigation = sidebar.querySelector('.navigation');
     if (!navigation) return;
 
@@ -287,6 +292,104 @@
   function programarAjuste(sidebar) {
     window.clearTimeout(ajusteTimer);
     ajusteTimer = window.setTimeout(() => ajustarMenu(sidebar), 120);
+  }
+
+  // -----------------------------------------------------------------
+  // Menú compacto de escritorio
+  // -----------------------------------------------------------------
+  const COLAPSO_KEY = 'selerium:sidebar-collapsed';
+
+  function leerPreferenciaColapso() {
+    try {
+      return window.localStorage.getItem(COLAPSO_KEY) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function guardarPreferenciaColapso(colapsado) {
+    try {
+      window.localStorage.setItem(COLAPSO_KEY, colapsado ? '1' : '0');
+    } catch (error) {
+      // Sin localStorage el menú sigue funcionando, solo no recuerda el estado.
+    }
+  }
+
+  function aplicarColapso(sidebar, colapsado) {
+    const app = sidebar.closest('.app');
+    const toggle = sidebar.querySelector('[data-sidebar-collapse]');
+    const brand = sidebar.querySelector('.brand');
+
+    if (colapsado) {
+      // Los ajustes por altura no aplican al modo compacto de iconos.
+      sidebar.classList.remove('sidebar--tight', 'sidebar--compact');
+    }
+
+    sidebar.classList.toggle('sidebar--collapsed', colapsado);
+    if (app) app.classList.toggle('app--nav-collapsed', colapsado);
+
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', String(!colapsado));
+      toggle.setAttribute('aria-label', colapsado ? 'Expandir menú' : 'Contraer menú');
+      toggle.title = colapsado ? 'Expandir menú' : 'Contraer menú';
+    }
+
+    if (brand) {
+      if (colapsado) {
+        brand.title = 'Selerium';
+      } else {
+        brand.removeAttribute('title');
+      }
+    }
+
+    sidebar.querySelectorAll('.nav-link[data-label]').forEach((link) => {
+      if (colapsado) {
+        link.title = link.dataset.label;
+      } else {
+        link.removeAttribute('title');
+      }
+    });
+
+    if (!colapsado) ajustarMenu(sidebar);
+  }
+
+  function iniciarColapso(sidebar) {
+    const toggle = sidebar.querySelector('[data-sidebar-collapse]');
+    if (!toggle) return;
+
+    toggle.addEventListener('click', () => {
+      if (esDrawer()) return;
+
+      const colapsado = !sidebar.classList.contains('sidebar--collapsed');
+      guardarPreferenciaColapso(colapsado);
+      aplicarColapso(sidebar, colapsado);
+    });
+
+    const sincronizarConVentana = () => {
+      if (esDrawer()) {
+        const app = sidebar.closest('.app');
+        const brand = sidebar.querySelector('.brand');
+
+        sidebar.classList.remove('sidebar--collapsed');
+        if (app) app.classList.remove('app--nav-collapsed');
+
+        sidebar.querySelectorAll('.nav-link[data-label]').forEach((link) => {
+          link.removeAttribute('title');
+        });
+        if (brand) brand.removeAttribute('title');
+        return;
+      }
+
+      aplicarColapso(sidebar, leerPreferenciaColapso());
+    };
+
+    sincronizarConVentana();
+
+    if (typeof mediaDrawer.addEventListener === 'function') {
+      mediaDrawer.addEventListener('change', sincronizarConVentana);
+    } else if (typeof mediaDrawer.addListener === 'function') {
+      mediaDrawer.addListener(sincronizarConVentana);
+    }
   }
 
   function render() {
@@ -337,8 +440,13 @@
           <span class="brand-mark">
           <img src="${urlAsset('./public/assets/css.png')}" alt="Logo Selerium" style="height: 100%; width: 100%; padding: 6px; object-fit: contain; box-sizing: border-box;">
           </span>
-          Selerium
+          <span class="brand-text">Selerium</span>
         </a>
+        <button class="sidebar-collapse" type="button" data-sidebar-collapse aria-label="Contraer menú" aria-expanded="true" title="Contraer menú">
+          <svg class="sidebar-collapse-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m15 6-6 6 6 6"/>
+          </svg>
+        </button>
         <button class="sidebar-close" type="button" data-sidebar-close aria-label="Cerrar menú">
           <svg class="sidebar-close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="m6 6 12 12M18 6 6 18"/>
@@ -362,6 +470,7 @@
     `;
 
     iniciarDrawer(sidebar);
+    iniciarColapso(sidebar);
     ajustarMenu(sidebar);
     window.addEventListener('resize', () => programarAjuste(sidebar));
     window.addEventListener('load', () => ajustarMenu(sidebar), { once: true });

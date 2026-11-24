@@ -116,6 +116,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (els.tasksTip) {
         els.tasksTip.textContent = 'No hay tareas pendientes. Revisa más tarde o consulta con tu profesor.';
       }
+      els.taskItems.setAttribute('aria-busy', 'false');
       return;
     }
 
@@ -172,6 +173,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     els.taskItems.appendChild(fragment);
+    els.taskItems.setAttribute('aria-busy', 'false');
   }
 
   function renderizarDetalle(task) {
@@ -289,6 +291,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   async function recargarTareas(tareaSeleccionada) {
+    els.taskItems.setAttribute('aria-busy', 'true');
     const respuesta = await SeleriumAPI.getTareas();
     state.tasks = Array.isArray(respuesta.data) ? respuesta.data : [];
     renderizarEstadisticas();
@@ -319,27 +322,55 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     if (state.detail && state.detail.miEntrega) {
-      const continuar = window.confirm(
-        'Ya tienes una entrega para esta tarea. Si reenvías, se reemplazará el archivo y se borrará la calificación anterior. ¿Continuar?'
-      );
+      const mensaje =
+        'Ya tienes una entrega para esta tarea. Si reenvías, se reemplazará el archivo y se borrará la calificación anterior. ¿Continuar?';
+
+      const continuar = window.SeleriumUI
+        ? await window.SeleriumUI.confirm(mensaje, {
+            title: 'Reemplazar entrega',
+            confirmText: 'Reenviar entrega',
+            cancelText: 'Cancelar',
+            danger: true,
+          })
+        : window.confirm(mensaje);
+
       if (!continuar) return;
     }
 
     const tareaId = state.selectedId;
-    els.deliver.disabled = true;
-    els.deliver.textContent = 'Enviando...';
     setStatus('Subiendo archivo...');
+
+    if (window.SeleriumUI) {
+      window.SeleriumUI.setButtonLoading(els.deliver, true, 'Enviando…');
+    } else {
+      els.deliver.disabled = true;
+      els.deliver.textContent = 'Enviando...';
+    }
 
     try {
       const respuesta = await SeleriumAPI.entregarTarea(tareaId, state.file);
       state.file = null;
       if (els.fileInput) els.fileInput.value = '';
-      setStatus(respuesta.message || 'Tarea entregada correctamente.');
+
+      const mensajeExito = respuesta.message || 'Tarea entregada correctamente.';
+      setStatus(mensajeExito);
+      if (window.SeleriumUI) {
+        window.SeleriumUI.toast(mensajeExito, { type: 'success' });
+        window.SeleriumUI.setButtonLoading(els.deliver, false);
+      }
+
       await recargarTareas(tareaId);
     } catch (error) {
       setStatus(error.message || 'No se pudo entregar la tarea.', true);
+
+      if (window.SeleriumUI) {
+        window.SeleriumUI.setButtonLoading(els.deliver, false);
+      } else {
+        els.deliver.disabled = !state.file;
+        els.deliver.textContent = 'Entregar tarea';
+      }
+
       els.deliver.disabled = !state.file;
-      els.deliver.textContent = 'Entregar tarea';
     }
   }
 
@@ -397,6 +428,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     await recargarTareas(null);
   } catch (error) {
     setText(els.taskItems, '');
+    els.taskItems.setAttribute('aria-busy', 'false');
+
     const mensaje = document.createElement('p');
     mensaje.className = 'note';
     mensaje.style.padding = '20px';

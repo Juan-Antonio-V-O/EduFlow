@@ -3,7 +3,14 @@ const searchInput = document.getElementById("search-input");
       if (e.key === "Enter") {
         e.preventDefault();
         if (searchInput.value.trim() !== "") {
-          alert(`Buscando: "${searchInput.value}" en la plataforma...`);
+          const mensaje = `La búsqueda global todavía no está conectada. Buscaste: "${searchInput.value.trim()}".`;
+
+          if (window.SeleriumUI) {
+            window.SeleriumUI.toast(mensaje, { type: "info" });
+          } else {
+            alert(mensaje);
+          }
+
           searchInput.value = "";
         }
       }

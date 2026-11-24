@@ -1,0 +1,600 @@
+/* ============================================================
+   Capa de interfaz compartida de Selerium
+   ------------------------------------------------------------
+   Progreso global, spinners, skeletons, toasts y diálogos.
+   Se carga después del CSS de cada vista para no pisar estilos
+   existentes y funciona con o sin las variables de global.css.
+   ============================================================ */
+
+/* Utilidad para ocultar visualmente sin ocultar a lectores de pantalla. */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ------------------------------------------------------------
+   Barra de progreso global
+   ------------------------------------------------------------ */
+.global-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3000;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.global-progress.is-active {
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(49, 89, 215, 0.14),
+    rgba(128, 86, 217, 0.14)
+  );
+}
+
+.global-progress::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(
+    90deg,
+    var(--azul, #3159d7),
+    var(--morado, #8056d9),
+    var(--dorado, #e8cc89)
+  );
+  box-shadow: 0 0 10px rgba(49, 89, 215, 0.55);
+  animation: ui-progress 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes ui-progress {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+/* ------------------------------------------------------------
+   Spinner y estado de carga en botones
+   ------------------------------------------------------------ */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-spin 0.7s linear infinite;
+  vertical-align: -3px;
+}
+
+.spinner--sm {
+  width: 13px;
+  height: 13px;
+  border-width: 1.7px;
+}
+
+.is-loading {
+  cursor: progress;
+}
+
+.is-loading .spinner {
+  margin-right: 8px;
+}
+
+button.is-loading,
+.button.is-loading {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------
+   Skeletons
+   ------------------------------------------------------------ */
+.skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9edf5;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+  animation: ui-shimmer 1.35s ease-in-out infinite;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 999px;
+}
+
+.skeleton-line + .skeleton-line {
+  margin-top: 8px;
+}
+
+.skeleton-avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+}
+
+.skeleton-badge {
+  width: 74px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  border-top: 1px solid var(--borde, #e6e9f0);
+}
+
+.skeleton-row:first-child {
+  border-top: 0;
+}
+
+.skeleton-lines {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.skeleton-card {
+  overflow: hidden;
+  border: 1px solid var(--borde, #e6e9f0);
+  border-radius: 11px;
+  background: var(--blanco, #fff);
+}
+
+.skeleton-cover {
+  height: 110px;
+  border-radius: 0;
+}
+
+.skeleton-card-body {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+}
+
+.skeleton-block {
+  height: 42px;
+}
+
+.w-30 {
+  width: 30%;
+}
+
+.w-40 {
+  width: 40%;
+}
+
+.w-55 {
+  width: 55%;
+}
+
+.w-70 {
+  width: 70%;
+}
+
+.w-85 {
+  width: 85%;
+}
+
+@keyframes ui-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ------------------------------------------------------------
+   Toasts
+   ------------------------------------------------------------ */
+.toast-region {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 2500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1px solid var(--borde, #e6e9f0);
+  border-left: 4px solid var(--azul, #3159d7);
+  border-radius: 12px;
+  color: var(--texto, #1e293b);
+  background: var(--blanco, #fff);
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.18);
+  font-size: 13px;
+  line-height: 1.5;
+  pointer-events: auto;
+  animation: ui-toast-in 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.toast--success {
+  border-left-color: var(--verde, #32816b);
+}
+
+.toast--error {
+  border-left-color: var(--error, #ef4444);
+}
+
+.toast--warning {
+  border-left-color: var(--dorado-oscuro, #a8791f);
+}
+
+.toast__icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--azul, #3159d7);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.toast--success .toast__icon {
+  background: var(--verde, #32816b);
+}
+
+.toast--error .toast__icon {
+  background: var(--error, #ef4444);
+}
+
+.toast--warning .toast__icon {
+  background: var(--dorado-oscuro, #a8791f);
+}
+
+.toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__title {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.toast__message {
+  display: block;
+  color: var(--texto-secundario, #64748b);
+  font-size: 12px;
+}
+
+.toast__close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--texto-secundario, #64748b);
+  background: transparent;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.toast__close:hover {
+  color: var(--texto, #1e293b);
+  background: var(--fondo, #f5f6fa);
+}
+
+.toast--leaving {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ------------------------------------------------------------
+   Diálogo de confirmación
+   ------------------------------------------------------------ */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.confirm-overlay--open {
+  opacity: 1;
+}
+
+.confirm-dialog {
+  width: min(440px, 100%);
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--blanco, #fff);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.35);
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.confirm-overlay--open .confirm-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 8px;
+  color: var(--texto, #1e293b);
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.confirm-dialog p {
+  margin: 0;
+  color: var(--texto-secundario, #64748b);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.confirm-actions button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--borde, #e6e9f0);
+  border-radius: 9px;
+  color: var(--texto, #1e293b);
+  background: var(--blanco, #fff);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.confirm-actions button:hover {
+  background: var(--fondo, #f5f6fa);
+}
+
+.confirm-actions .confirm-accept {
+  border-color: var(--azul, #3159d7);
+  color: #fff;
+  background: var(--azul, #3159d7);
+}
+
+.confirm-actions .confirm-accept:hover {
+  background: var(--azul-hover, #2143b3);
+}
+
+.confirm-actions .confirm-accept--danger {
+  border-color: var(--error, #ef4444);
+  background: var(--error, #ef4444);
+}
+
+.confirm-actions .confirm-accept--danger:hover {
+  background: #dc2626;
+}
+
+/* ------------------------------------------------------------
+   Modales existentes (login / registro)
+   ------------------------------------------------------------ */
+.modal-overlay--open {
+  display: flex !important;
+  animation: ui-overlay-in 0.2s ease both;
+}
+
+/* Área táctil cómoda para la X de los modales de login y registro. */
+.modal-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: var(--fondo, #f5f6fa);
+}
+
+body.modal-open,
+html.modal-open {
+  overflow: hidden;
+}
+
+@keyframes ui-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------
+   Página 404
+   ------------------------------------------------------------ */
+.error-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 32px 20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(49, 89, 215, 0.12), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(128, 86, 217, 0.12), transparent 45%),
+    var(--fondo, #f5f6fa);
+}
+
+.error-card {
+  width: min(520px, 100%);
+  padding: 40px 32px;
+  border: 1px solid var(--borde, #e6e9f0);
+  border-radius: 20px;
+  background: var(--blanco, #fff);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+  text-align: center;
+}
+
+.error-card .error-logo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 18px;
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--azul-oscuro, #0f172a);
+  object-fit: contain;
+}
+
+.error-card .error-code {
+  margin: 0;
+  color: var(--azul, #3159d7);
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1;
+}
+
+.error-card h1 {
+  margin: 14px 0 10px;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+
+.error-card > p:not(.error-code) {
+  margin: 0 auto 24px;
+  max-width: 40ch;
+  color: var(--texto-secundario, #64748b);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.error-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--borde, #e6e9f0);
+  border-radius: 10px;
+  color: var(--texto, #1e293b);
+  background: var(--blanco, #fff);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.error-actions a.primary {
+  border-color: var(--azul, #3159d7);
+  color: #fff;
+  background: var(--azul, #3159d7);
+}
+
+.error-actions a:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* ------------------------------------------------------------
+   Movimiento reducido
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .skeleton::after {
+    display: none;
+  }
+
+  .global-progress.is-active::before {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+
+  .toast,
+  .confirm-dialog,
+  .confirm-overlay {
+    animation: none !important;
+    transition: none !important;
+  }
+}

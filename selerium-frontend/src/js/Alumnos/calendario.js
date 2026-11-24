@@ -18,3 +18,18 @@ const filters = document.querySelectorAll("[data-filter]");
         });
       });
     });
+
+    const addReminder = document.getElementById("add-reminder");
+
+    if (addReminder) {
+      addReminder.addEventListener("click", () => {
+        const mensaje =
+          "La creación de recordatorios todavía no está conectada. Estará disponible en una próxima actualización.";
+
+        if (window.SeleriumUI) {
+          window.SeleriumUI.toast(mensaje, { type: "info" });
+        } else {
+          alert(mensaje);
+        }
+      });
+    }

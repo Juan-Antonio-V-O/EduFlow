@@ -39,6 +39,48 @@
     if (!estaEnLogin()) window.location.replace(urlLogin());
   }
 
+  // -----------------------------------------------------------------
+  // Barra de progreso global
+  // -----------------------------------------------------------------
+  // Se crea de forma perezosa para que api.js pueda cargarse en el login
+  // antes de que exista el resto de la interfaz.
+  let peticionesActivas = 0;
+  let barraProgreso = null;
+
+  function obtenerBarraProgreso() {
+    if (barraProgreso && document.body.contains(barraProgreso)) {
+      return barraProgreso;
+    }
+
+    if (!document.body) return null;
+
+    barraProgreso = document.getElementById('selerium-global-progress');
+
+    if (!barraProgreso) {
+      barraProgreso = document.createElement('div');
+      barraProgreso.id = 'selerium-global-progress';
+      barraProgreso.className = 'global-progress';
+      barraProgreso.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barraProgreso);
+    }
+
+    return barraProgreso;
+  }
+
+  function iniciarProgreso() {
+    peticionesActivas += 1;
+    const barra = obtenerBarraProgreso();
+    if (barra) barra.classList.add('is-active');
+  }
+
+  function terminarProgreso() {
+    peticionesActivas = Math.max(0, peticionesActivas - 1);
+    if (peticionesActivas > 0) return;
+
+    const barra = obtenerBarraProgreso();
+    if (barra) barra.classList.remove('is-active');
+  }
+
   /**
    * Realiza una petición al backend.
    *
@@ -48,6 +90,7 @@
    * @param {*} [options.body] Objeto JSON, string o FormData.
    * @param {boolean} [options.auth=true] Adjuntar Authorization.
    * @param {Object} [options.headers] Cabeceras adicionales.
+   * @param {number} [options.timeout] Tiempo máximo en ms; 0 lo desactiva.
    * @returns {Promise<Object|null>} JSON de respuesta.
    */
   async function request(path, options = {}) {
@@ -59,6 +102,10 @@
     } = options;
 
     const finalHeaders = { ...headers };
+
+    if (!finalHeaders.Accept) {
+      finalHeaders.Accept = 'application/json';
+    }
 
     if (auth) {
       const token = obtenerToken();
@@ -75,22 +122,52 @@
       }
     }
 
+    // Las subidas pueden tardar más que una consulta normal.
+    const timeoutMs = Number.isFinite(options.timeout)
+      ? options.timeout
+      : body instanceof FormData
+        ? 60000
+        : 15000;
+
+    const controller = new AbortController();
+    const timeoutId = timeoutMs > 0
+      ? window.setTimeout(() => controller.abort(), timeoutMs)
+      : 0;
+
     let response;
+    let texto = '';
+
+    iniciarProgreso();
+
     try {
       response = await fetch(`${API_BASE_URL}${path}`, {
         method,
         headers: finalHeaders,
         body: payload,
+        signal: controller.signal,
       });
+
+      texto = await response.text();
     } catch (networkError) {
-      const error = new Error('No se pudo conectar con el servidor. Revisa que el backend esté encendido.');
+      const error = new Error(
+        networkError && networkError.name === 'AbortError'
+          ? 'La petición tardó demasiado. Comprueba tu conexión e inténtalo de nuevo.'
+          : 'No se pudo conectar con el servidor. Revisa que el backend esté encendido.'
+      );
+
       error.cause = networkError;
       error.status = 0;
+      if (networkError && networkError.name === 'AbortError') {
+        error.code = 'TIMEOUT';
+      }
+
       throw error;
+    } finally {
+      window.clearTimeout(timeoutId);
+      terminarProgreso();
     }
 
     let data = null;
-    const texto = await response.text();
 
     if (texto) {
       try {

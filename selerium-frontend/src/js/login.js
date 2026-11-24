@@ -40,7 +40,11 @@ document.addEventListener("DOMContentLoaded", () => {
       showStatus("Verificando credenciales con Selerium...", false);
 
       const submitBtn = loginForm.querySelector("button[type=\"submit\"]");
-      if (submitBtn) submitBtn.disabled = true;
+      if (window.SeleriumUI) {
+        window.SeleriumUI.setButtonLoading(submitBtn, true, "Entrando…");
+      } else if (submitBtn) {
+        submitBtn.disabled = true;
+      }
 
       try {
         const result = await SeleriumAPI.post(
@@ -93,8 +97,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       } catch (err) {
         showStatus(err.message || "Error al conectar con el servidor.", true);
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
+
+        if (window.SeleriumUI) {
+          window.SeleriumUI.setButtonLoading(submitBtn, false);
+        } else if (submitBtn) {
+          submitBtn.disabled = false;
+        }
       }
     });
   }
@@ -113,30 +121,5 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// Lógica para las Ventanas Flotantes (Modales) en el Login
-const openModalLinks = document.querySelectorAll('.open-modal');
-const modals = document.querySelectorAll('.modal-overlay');
-const closeButtons = document.querySelectorAll('.modal-close, .close-btn');
-
-openModalLinks.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const targetId = link.getAttribute('data-target');
-    const modal = document.getElementById(targetId);
-    if (modal) modal.style.display = 'flex';
-  });
-});
-
-closeButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    modals.forEach(modal => modal.style.display = 'none');
-  });
-});
-
-modals.forEach(modal => {
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      modal.style.display = 'none';
-    }
-  });
-});
+// Los modales de privacidad y soporte se gestionan desde shared/ui.js:
+// apertura, cierre con Escape, clic en el fondo, foco atrapado y scroll bloqueado.
