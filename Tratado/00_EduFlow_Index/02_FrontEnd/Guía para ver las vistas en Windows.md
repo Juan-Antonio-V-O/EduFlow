@@ -1,4 +1,4 @@
-Relaciones: [[Componentes_y_Vistas]], [[Arquitectura_FE]]
+Relaciones: [[Componentes_y_Vistas]], [[Arquitectura_FE]], [[Guía del enlace público para teléfonos]]
 
 ---
 
