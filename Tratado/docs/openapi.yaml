@@ -1,0 +1,2304 @@
+openapi: 3.1.0
+info:
+  title: Selerium API
+  version: 1.0.0
+  summary: Backend de gestión académica Selerium
+  description: |
+    API HTTP del backend de Selerium (Node.js + Express + Firestore).
+
+    Autenticación:
+    - `POST /api/auth/login` devuelve un JWT.
+    - En las rutas protegidas se envía `Authorization: Bearer <token>`.
+    - El rol (`student` o `teacher`) viaja dentro del token.
+    - Los permisos finos (dueño del curso, alumno inscrito) se validan en el
+      servicio y pueden responder `403`.
+
+    Archivos:
+    - Las subidas usan `multipart/form-data` en el campo `archivo`.
+    - Los `fileUrl` internos son URLs firmadas temporales. Se abren sin JWT,
+      pero la firma caduca (`FILES_URL_TTL_SECONDS`, 1 hora por defecto).
+    - El servidor descarga por HTTP desde `/files`; FTP/FTPS solo se usa entre
+      el backend y el servidor de almacenamiento.
+
+    Errores:
+    - Las respuestas de error usan `{ success: false, message, code?, details? }`.
+    - `details` solo aparece en errores de validación de forma/tipo y contiene
+      `{ field, message }`.
+  license:
+    name: Uso interno
+    identifier: LicenseRef-Uso-Interno
+servers:
+  - url: http://localhost:3000
+    description: Desarrollo local
+tags:
+  - name: Autenticación
+    description: Registro, login, activación, perfil y contraseña.
+  - name: Cursos
+    description: CRUD de cursos y consulta según el rol.
+  - name: Inscripciones
+    description: Gestión de alumnos inscritos en un curso.
+  - name: Tareas
+    description: CRUD de tareas y entrega de archivos por el alumno.
+  - name: Entregas y calificaciones
+    description: Revisión, calificación e historial académico.
+  - name: Biblioteca
+    description: Recursos propios o enlaces externos por curso.
+  - name: Archivos
+    description: Descarga HTTP protegida por URL firmada.
+  - name: Sistema
+    description: Comprobaciones básicas de disponibilidad.
+
+security:
+  - bearerAuth: []
+
+paths:
+  /:
+    get:
+      tags: [Sistema]
+      summary: Comprobar que la API está en línea
+      operationId: healthCheck
+      security: []
+      responses:
+        '200':
+          description: API en línea.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message]
+                properties:
+                  message:
+                    type: string
+                    example: API de Selerium en línea y funcionando correctamente.
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/auth/register:
+    post:
+      tags: [Autenticación]
+      summary: Registrar un alumno o profesor
+      operationId: register
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterInput'
+      responses:
+        '201':
+          description: Usuario registrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResult'
+              example:
+                status: SUCCESS
+                message: Usuario registrado exitosamente en Selerium.
+                user:
+                  uid: 6srHNRY7NZVYanZtFIksVeaDgHr1
+                  name: Ana García
+                  email: ana@escuela.edu
+                  matricula: A2026001
+                  role: student
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '409':
+          description: El correo o la matrícula ya estaban registrados.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                message: El correo electrónico ya está registrado.
+                code: EMAIL_ALREADY_REGISTERED
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/auth/login:
+    post:
+      tags: [Autenticación]
+      summary: Iniciar sesión con correo o matrícula
+      operationId: login
+      security: []
+      description: |
+        Acepta `identifier` (correo o matrícula) o el campo heredado `email`.
+        Si la cuenta aún no está activada, devuelve `requiresActivation: true`
+        y no emite token. La ruta tiene rate limit por IP.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+            example:
+              identifier: alumno2@escuela.edu
+              password: password123
+      responses:
+        '200':
+          description: |
+            Login correcto o cuenta pendiente de activación.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/LoginSuccess'
+                  - $ref: '#/components/schemas/LoginRequiresActivation'
+              examples:
+                exito:
+                  summary: Login correcto
+                  value:
+                    requiresActivation: false
+                    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+                    tokenType: Bearer
+                    expiresIn: 8h
+                    data:
+                      status: SUCCESS
+                      message: Inicio de sesión exitoso.
+                      user:
+                        uid: mock-uid-002
+                        name: Carlos Mendoza
+                        email: alumno2@escuela.edu
+                        matricula: A2024002
+                        role: student
+                requiereActivacion:
+                  summary: Cuenta sin activar
+                  value:
+                    requiresActivation: true
+                    data:
+                      status: REQUIERES_ACTIVACION
+                      message: Primer inicio de sesión detectado. Debe cambiar su contraseña.
+                      userId: mock-uid-001
+                      email: alumno@escuela.edu
+                      matricula: A2024001
+                      role: student
+        '400':
+          description: Cuerpo inválido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                message: Datos de entrada inválidos.
+                code: VALIDATION_ERROR
+                details:
+                  - field: password
+                    message: Invalid input
+        '401':
+          description: Usuario o contraseña incorrectos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                message: Contraseña incorrecta.
+                code: INVALID_CREDENTIALS
+        '429':
+          description: Demasiados intentos de login.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                message: Demasiados intentos de inicio de sesión. Espera unos minutos e intenta de nuevo.
+
+  /api/auth/activate:
+    post:
+      tags: [Autenticación]
+      summary: Activar la cuenta y establecer la contraseña definitiva
+      operationId: activateAccount
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivateInput'
+      responses:
+        '200':
+          description: Cuenta activada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActivateResult'
+        '400':
+          description: Datos inválidos o contraseña que no cumple los requisitos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '409':
+          description: La cuenta ya había sido activada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                message: Esta cuenta ya ha sido activada anteriormente.
+                code: ALREADY_ACTIVATED
+
+  /api/auth/me:
+    get:
+      tags: [Autenticación]
+      summary: Obtener el perfil del usuario autenticado
+      operationId: getMyProfile
+      responses:
+        '200':
+          description: Perfil público.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/PublicUser'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    patch:
+      tags: [Autenticación]
+      summary: Actualizar el nombre visible
+      operationId: updateMyProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileUpdateInput'
+      responses:
+        '200':
+          description: Perfil actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/PublicUser'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/auth/change-password:
+    post:
+      tags: [Autenticación]
+      summary: Cambiar la contraseña conociendo la actual
+      operationId: changePassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordInput'
+      responses:
+        '200':
+          description: Contraseña actualizada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                    example: Contraseña actualizada correctamente.
+                  data:
+                    type: object
+                    properties:
+                      changedAt:
+                        type: string
+                        format: date-time
+        '400':
+          description: Contraseña actual inválida, nueva demasiado corta o igual.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/cursos:
+    get:
+      tags: [Cursos]
+      summary: Listar cursos visibles para el usuario
+      operationId: listCourses
+      description: |
+        - `teacher`: cursos que imparte.
+        - `student`: cursos donde tiene una inscripción activa.
+        No incluye cursos con borrado lógico.
+      responses:
+        '200':
+          description: Listado de cursos.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, total]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Course'
+                  total:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    post:
+      tags: [Cursos]
+      summary: Crear un curso
+      operationId: createCourse
+      description: Solo `teacher`. El propietario se toma del JWT.
+      x-required-roles: [teacher]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '201':
+          description: Curso creado.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Course'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/cursos/{id}:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    get:
+      tags: [Cursos]
+      summary: Obtener el detalle de un curso
+      operationId: getCourse
+      description: El profesor debe ser dueño; el alumno debe estar inscrito.
+      responses:
+        '200':
+          description: Detalle del curso.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/Course'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/CourseNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    patch:
+      tags: [Cursos]
+      summary: Actualizar un curso
+      operationId: updateCourse
+      description: Solo el profesor dueño. El propietario y el ID son inmutables.
+      x-required-roles: [teacher]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseUpdateInput'
+      responses:
+        '200':
+          description: Curso actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Course'
+        '400':
+          description: Datos inválidos o intento de cambiar el propietario/ID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/CourseNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    delete:
+      tags: [Cursos]
+      summary: Eliminar lógicamente un curso
+      operationId: deleteCourse
+      description: |
+        Solo el profesor dueño. El curso debe estar vacío: sin tareas, recursos
+        ni alumnos activos.
+      x-required-roles: [teacher]
+      responses:
+        '200':
+          description: Curso eliminado.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    required: [id, deletedAt]
+                    properties:
+                      id:
+                        type: string
+                      deletedAt:
+                        type: string
+                        format: date-time
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/CourseNotFound'
+        '409':
+          $ref: '#/components/responses/CourseNotEmpty'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/cursos/{id}/alumnos:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    get:
+      tags: [Inscripciones]
+      summary: Listar los alumnos inscritos en un curso
+      operationId: listCourseStudents
+      description: Solo el profesor dueño del curso.
+      x-required-roles: [teacher]
+      responses:
+        '200':
+          description: Alumnos inscritos ordenados por nombre.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, total]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Enrollment'
+                  total:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/CourseNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    post:
+      tags: [Inscripciones]
+      summary: Inscribir un alumno
+      operationId: enrollStudent
+      description: |
+        Solo el profesor dueño. Se debe enviar exactamente uno de `studentId`,
+        `email` o `matricula`. Si existía una inscripción borrada lógicamente,
+        se reactiva conservando nota y asistencia.
+      x-required-roles: [teacher]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentInput'
+      responses:
+        '201':
+          description: Alumno inscrito o reinscrito.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Enrollment'
+        '400':
+          description: Identificadores inválidos o el usuario no es alumno.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Curso o alumno no encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: El alumno ya está inscrito.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                message: El alumno ya está inscrito en este curso.
+                code: ALREADY_ENROLLED
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/cursos/{id}/alumnos/{studentId}:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+      - name: studentId
+        in: path
+        required: true
+        description: UID del alumno.
+        schema:
+          type: string
+    delete:
+      tags: [Inscripciones]
+      summary: Desinscribir un alumno
+      operationId: unenrollStudent
+      description: |
+        Solo el profesor dueño. Hace borrado lógico de la inscripción; no borra
+        al usuario ni conserva el acceso del alumno al curso.
+      x-required-roles: [teacher]
+      responses:
+        '200':
+          description: Alumno desinscrito.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/EnrollmentDeleteResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Curso o inscripción no encontrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/tareas:
+    get:
+      tags: [Tareas]
+      summary: Listar tareas
+      operationId: listTasks
+      description: |
+        - `teacher`: tareas que creó.
+        - `student`: tareas de sus cursos, con el estado de su entrega.
+      responses:
+        '200':
+          description: Listado de tareas.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, total]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '#/components/schemas/Task'
+                        - $ref: '#/components/schemas/StudentTask'
+                  total:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    post:
+      tags: [Tareas]
+      summary: Crear una tarea
+      operationId: createTask
+      description: Solo un profesor dueño del curso.
+      x-required-roles: [teacher]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskInput'
+      responses:
+        '201':
+          description: Tarea creada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Task'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/CourseNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/tareas/entregar:
+    post:
+      tags: [Tareas]
+      summary: Entregar o reentregar una tarea
+      operationId: submitTask
+      description: |
+        Solo `student`. El alumno se toma del JWT; `alumnoId` se ignora.
+
+        Antes de guardar se valida el MIME declarado, la extensión y los magic
+        bytes del archivo. Si ya existía una entrega, se reemplaza el archivo y
+        se reinician la nota y el feedback.
+      x-required-roles: [student]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [tareaId, archivo]
+              properties:
+                tareaId:
+                  type: string
+                  description: ID de la tarea.
+                archivo:
+                  type: string
+                  format: binary
+                  description: |
+                    Archivo de la entrega. Máximo `MAX_FILE_SIZE_MB` (10 MB por
+                    defecto). Tipos permitidos: imágenes, PDF, Word, Excel,
+                    PowerPoint, texto, audio, video, zip y rar.
+      responses:
+        '201':
+          description: Primera entrega registrada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/SubmissionUploadResult'
+        '200':
+          description: Reentrega registrada (mismo formato que 201).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/SubmissionUploadResult'
+        '400':
+          description: |
+            Falta el archivo o `tareaId`, MIME/tamaño inválido, extensión que no
+            corresponde o contenido que no coincide con la firma real.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                contenido:
+                  value:
+                    success: false
+                    message: El contenido del archivo no coincide con el tipo declarado o el archivo está dañado.
+                    code: INVALID_FILE_CONTENT
+                sinArchivo:
+                  value:
+                    success: false
+                    message: No se ha adjuntado ningún archivo o el formato no es válido.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '502':
+          $ref: '#/components/responses/StorageFailure'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/tareas/{id}:
+    parameters:
+      - $ref: '#/components/parameters/TaskId'
+    get:
+      tags: [Tareas]
+      summary: Obtener el detalle de una tarea
+      operationId: getTask
+      description: El alumno recibe además `miEntrega` (objeto o `null`).
+      responses:
+        '200':
+          description: Detalle de la tarea.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    allOf:
+                      - $ref: '#/components/schemas/Task'
+                      - type: object
+                        properties:
+                          miEntrega:
+                            oneOf:
+                              - $ref: '#/components/schemas/Submission'
+                              - type: 'null'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    patch:
+      tags: [Tareas]
+      summary: Actualizar una tarea
+      operationId: updateTask
+      description: |
+        Solo el profesor dueño. `courseId` no se puede cambiar; enviarlo produce
+        `COURSE_IMMUTABLE`. Debe enviarse al menos un campo válido.
+      x-required-roles: [teacher]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskUpdateInput'
+      responses:
+        '200':
+          description: Tarea actualizada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Task'
+        '400':
+          description: Campos inválidos o intento de cambio de curso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    delete:
+      tags: [Tareas]
+      summary: Eliminar lógicamente una tarea
+      operationId: deleteTask
+      description: Conserva las entregas y calificaciones para el historial.
+      x-required-roles: [teacher]
+      responses:
+        '200':
+          description: Tarea eliminada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    required: [id, deletedAt]
+                    properties:
+                      id:
+                        type: string
+                      deletedAt:
+                        type: string
+                        format: date-time
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/tareas/{id}/entregas:
+    parameters:
+      - $ref: '#/components/parameters/TaskId'
+    get:
+      tags: [Entregas y calificaciones]
+      summary: Listar las entregas de una tarea
+      operationId: listTaskSubmissions
+      description: Solo el profesor dueño de la tarea.
+      x-required-roles: [teacher]
+      responses:
+        '200':
+          description: Entregas de la tarea.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, total, tarea]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Submission'
+                  total:
+                    type: integer
+                  tarea:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      title:
+                        type: string
+                      maxScore:
+                        type: number
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/tareas/{id}/mi-entrega:
+    parameters:
+      - $ref: '#/components/parameters/TaskId'
+    get:
+      tags: [Entregas y calificaciones]
+      summary: Consultar la propia entrega de una tarea
+      operationId: getMySubmission
+      description: Solo un alumno inscrito en el curso de la tarea.
+      x-required-roles: [student]
+      responses:
+        '200':
+          description: Entrega del alumno o `null` si aún no ha entregado.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, tareaId]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    oneOf:
+                      - $ref: '#/components/schemas/Submission'
+                      - type: 'null'
+                  tareaId:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TaskNotFound'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/entregas/{id}/calificar:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ID de la entrega.
+        schema:
+          type: string
+    patch:
+      tags: [Entregas y calificaciones]
+      summary: Calificar una entrega
+      operationId: gradeSubmission
+      description: |
+        Solo el profesor dueño de la tarea. `grade` se valida contra el
+        `maxScore` de la tarea. Se puede volver a calificar.
+      x-required-roles: [teacher]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GradeInput'
+      responses:
+        '200':
+          description: Entrega calificada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Submission'
+        '400':
+          description: Nota fuera de rango o feedback inválido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Entrega o tarea no encontrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/calificaciones:
+    get:
+      tags: [Entregas y calificaciones]
+      summary: Consultar el historial de calificaciones
+      operationId: listGrades
+      description: Solo `student`. Devuelve sus entregas calificadas y un resumen.
+      x-required-roles: [student]
+      responses:
+        '200':
+          description: Calificaciones del alumno.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, resumen]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Grade'
+                  resumen:
+                    $ref: '#/components/schemas/GradeSummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/biblioteca:
+    get:
+      tags: [Biblioteca]
+      summary: Listar recursos de biblioteca
+      operationId: listLibraryResources
+      description: |
+        - `teacher`: recursos que subió.
+        - `student`: recursos de sus cursos.
+      parameters:
+        - name: courseId
+          in: query
+          required: false
+          description: Filtra por curso. `all` equivale a sin filtro.
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          description: Filtra por tipo pedagógico. `all` equivale a sin filtro.
+          schema:
+            type: string
+        - name: format
+          in: query
+          required: false
+          description: Filtra por formato. `all` equivale a sin filtro.
+          schema:
+            type: string
+        - name: search
+          in: query
+          required: false
+          description: Búsqueda sin distinción de acentos ni mayúsculas.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Recursos visibles.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data, total]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LibraryResource'
+                  total:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    post:
+      tags: [Biblioteca]
+      summary: Crear un recurso propio o externo
+      operationId: createLibraryResource
+      description: |
+        Solo `teacher`. Se debe enviar un archivo en `archivo` **o** una
+        `fileUrl` externa, nunca ambos. Con archivo se usa multipart; con enlace
+        externo se puede usar JSON.
+      x-required-roles: [teacher]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LibraryResourceInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LibraryResourceMultipartInput'
+      responses:
+        '201':
+          description: Recurso creado.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/LibraryResource'
+        '400':
+          description: |
+            Metadatos inválidos, falta archivo/URL, se enviaron ambos, MIME no
+            permitido o contenido que no coincide con la firma real.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/CourseNotFound'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '502':
+          $ref: '#/components/responses/StorageFailure'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /api/biblioteca/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ID del recurso.
+        schema:
+          type: string
+    get:
+      tags: [Biblioteca]
+      summary: Obtener un recurso de biblioteca
+      operationId: getLibraryResource
+      description: |
+        Profesor: quien subió el recurso o dueño actual del curso.
+        Alumno: inscrito en el curso del recurso.
+      responses:
+        '200':
+          description: Detalle del recurso.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/LibraryResource'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Recurso o curso no encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+    delete:
+      tags: [Biblioteca]
+      summary: Eliminar lógicamente un recurso
+      operationId: deleteLibraryResource
+      description: Solo el profesor dueño del curso. Elimina también el archivo físico.
+      x-required-roles: [teacher]
+      responses:
+        '200':
+          description: Recurso eliminado.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, message, data]
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    required: [id, deletedAt]
+                    properties:
+                      id:
+                        type: string
+                      deletedAt:
+                        type: string
+                        format: date-time
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Recurso no encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          $ref: '#/components/responses/FirestoreUnavailable'
+
+  /files/{path}:
+    get:
+      tags: [Archivos]
+      summary: Descargar un archivo con URL firmada
+      operationId: downloadFile
+      security: []
+      description: |
+        Solo acepta URLs emitidas por la API. La firma HMAC-SHA256 se calcula
+        sobre `"<ruta>\n<exp>"`. Sin firma, con firma alterada o expirada
+        responde `403 FILE_URL_INVALID`. No revela si el archivo existe: un
+        archivo inexistente con firma válida responde `404`.
+
+        El `fileUrl` guardado en Firestore es canónico (sin firma); la API
+        genera una URL nueva al serializar cada recurso.
+      parameters:
+        - name: path
+          in: path
+          required: true
+          description: Ruta relativa dentro del almacenamiento, por ejemplo `tareas/abc/entrega.pdf`.
+          schema:
+            type: string
+        - name: exp
+          in: query
+          required: true
+          description: Expiración en segundos epoch.
+          schema:
+            type: integer
+            format: int64
+        - name: sig
+          in: query
+          required: true
+          description: Firma HMAC-SHA256 en base64url.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Contenido del archivo.
+          headers:
+            Cache-Control:
+              description: Cache privada limitada al tiempo restante de la firma.
+              schema:
+                type: string
+            X-Content-Type-Options:
+              description: Siempre `nosniff`.
+              schema:
+                type: string
+                const: nosniff
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '403':
+          description: URL sin firma, alterada o expirada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                success: false
+                message: El enlace de descarga no es válido o expiró. Vuelve a abrir el recurso desde la aplicación.
+                code: FILE_URL_INVALID
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT emitido por `POST /api/auth/login`.
+
+  parameters:
+    CourseId:
+      name: id
+      in: path
+      required: true
+      description: ID del curso.
+      schema:
+        type: string
+    TaskId:
+      name: id
+      in: path
+      required: true
+      description: ID de la tarea.
+      schema:
+        type: string
+
+  responses:
+    Unauthorized:
+      description: Token ausente, inválido o expirado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: Token no proporcionado. Inicia sesión nuevamente.
+            code: UNAUTHORIZED
+    Forbidden:
+      description: Rol incorrecto o sin permiso sobre el recurso.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: No tienes permiso para realizar esta acción.
+            code: FORBIDDEN
+    ValidationError:
+      description: Datos de entrada inválidos.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: Datos de entrada inválidos.
+            code: VALIDATION_ERROR
+            details:
+              - field: name
+                message: Invalid input
+    NotFound:
+      description: Ruta o recurso no encontrado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: 'Ruta no encontrada: GET /api/no-existe'
+    CourseNotFound:
+      description: Curso inexistente o eliminado lógicamente.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: Curso no encontrado.
+            code: COURSE_NOT_FOUND
+    TaskNotFound:
+      description: Tarea inexistente o eliminada lógicamente.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: Tarea no encontrada.
+            code: TASK_NOT_FOUND
+    UserNotFound:
+      description: El usuario del token no existe o fue eliminado lógicamente.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: Usuario no encontrado.
+            code: USER_NOT_FOUND
+    CourseNotEmpty:
+      description: El curso todavía tiene contenido activo.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: No se puede eliminar el curso porque todavía tiene 2 tareas, 1 recurso de biblioteca y 3 alumnos inscritos.
+            code: COURSE_NOT_EMPTY
+    PayloadTooLarge:
+      description: El archivo supera el límite configurado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: El archivo supera el límite de 10 MB.
+            code: LIMIT_FILE_SIZE
+    StorageFailure:
+      description: Falló el almacenamiento local o FTPS.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: No se pudo almacenar el archivo. Intenta de nuevo más tarde.
+            code: FTP_UPLOAD
+    FirestoreUnavailable:
+      description: Firestore no está disponible porque el servidor está en MOCK_MODE.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: Firestore no está disponible porque el servidor está en MOCK_MODE.
+            code: FIRESTORE_UNAVAILABLE
+    InternalError:
+      description: Error interno no controlado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            message: Error interno del servidor.
+
+  schemas:
+    Error:
+      type: object
+      required: [success, message]
+      properties:
+        success:
+          type: boolean
+          const: false
+        message:
+          type: string
+        code:
+          type: string
+          description: Código interno estable para el frontend.
+        details:
+          type: array
+          description: Solo en errores de validación de forma/tipo.
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+
+    Role:
+      type: string
+      enum: [student, teacher]
+
+    PublicUser:
+      type: object
+      required: [uid, name, email, matricula, role, isActivated, createdAt, updatedAt]
+      properties:
+        uid:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        matricula:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+        isActivated:
+          type: boolean
+        createdAt:
+          type: [string, 'null']
+          format: date-time
+        updatedAt:
+          type: [string, 'null']
+          format: date-time
+
+    AuthUser:
+      type: object
+      required: [uid, name, email, matricula, role]
+      properties:
+        uid:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        matricula:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+
+    RegisterInput:
+      type: object
+      required: [name, email, matricula, role, password]
+      additionalProperties: true
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        matricula:
+          type: string
+          minLength: 1
+          maxLength: 30
+          description: Debe iniciar con A (alumno) o P (profesor).
+        role:
+          $ref: '#/components/schemas/Role'
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+
+    RegisterResult:
+      type: object
+      required: [status, message, user]
+      properties:
+        status:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        user:
+          $ref: '#/components/schemas/AuthUser'
+
+    LoginInput:
+      type: object
+      required: [password]
+      additionalProperties: true
+      description: Se debe enviar `identifier` o el campo heredado `email`.
+      properties:
+        identifier:
+          type: string
+          maxLength: 254
+          description: Correo o matrícula.
+        email:
+          type: string
+          maxLength: 254
+          description: Alternativa heredada a `identifier`.
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+
+    LoginPayload:
+      type: object
+      required: [status, message, user]
+      properties:
+        status:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        user:
+          $ref: '#/components/schemas/AuthUser'
+
+    LoginSuccess:
+      type: object
+      required: [requiresActivation, token, tokenType, expiresIn, data]
+      properties:
+        requiresActivation:
+          type: boolean
+          const: false
+        token:
+          type: string
+        tokenType:
+          type: string
+          const: Bearer
+        expiresIn:
+          type: string
+          example: 8h
+        data:
+          $ref: '#/components/schemas/LoginPayload'
+
+    LoginRequiresActivation:
+      type: object
+      required: [requiresActivation, data]
+      properties:
+        requiresActivation:
+          type: boolean
+          const: true
+        data:
+          type: object
+          required: [status, message, userId, email, matricula, role]
+          properties:
+            status:
+              type: string
+              const: REQUIERES_ACTIVACION
+            message:
+              type: string
+            userId:
+              type: string
+            email:
+              type: string
+              format: email
+            matricula:
+              type: string
+            role:
+              $ref: '#/components/schemas/Role'
+
+    ActivateInput:
+      type: object
+      required: [userId, newPassword]
+      additionalProperties: true
+      properties:
+        userId:
+          type: string
+        newPassword:
+          type: string
+          minLength: 8
+          maxLength: 128
+
+    ActivateResult:
+      type: object
+      required: [status, message]
+      properties:
+        status:
+          type: string
+          const: ACTIVATED
+        message:
+          type: string
+
+    ProfileUpdateInput:
+      type: object
+      required: [name]
+      additionalProperties: true
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+
+    ChangePasswordInput:
+      type: object
+      required: [currentPassword, newPassword]
+      additionalProperties: true
+      properties:
+        currentPassword:
+          type: string
+          minLength: 1
+          maxLength: 128
+        newPassword:
+          type: string
+          minLength: 8
+          maxLength: 128
+
+    Course:
+      type: object
+      required:
+        [id, name, description, coverUrl, teacherId, teacherIds, createdAt, updatedAt, isDeleted]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        coverUrl:
+          type: [string, 'null']
+          format: uri
+        teacherId:
+          type: [string, 'null']
+        teacherIds:
+          type: array
+          items:
+            type: string
+        teacherName:
+          type: [string, 'null']
+        createdAt:
+          type: [string, 'null']
+          format: date-time
+        updatedAt:
+          type: [string, 'null']
+          format: date-time
+        isDeleted:
+          type: boolean
+
+    CourseInput:
+      type: object
+      required: [name]
+      additionalProperties: true
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: [string, 'null']
+          maxLength: 2000
+        coverUrl:
+          type: [string, 'null']
+          format: uri
+          maxLength: 2048
+          description: Solo http o https.
+
+    CourseUpdateInput:
+      type: object
+      additionalProperties: true
+      description: Al menos un campo editable. El propietario y el ID son inmutables.
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: [string, 'null']
+          maxLength: 2000
+        coverUrl:
+          type: [string, 'null']
+          format: uri
+          maxLength: 2048
+
+    EnrollmentStudent:
+      type: object
+      required: [id, name, email, matricula]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        matricula:
+          type: string
+
+    Enrollment:
+      type: object
+      required:
+        [id, courseId, studentId, student, grade, attendance, source, createdAt, updatedAt]
+      properties:
+        id:
+          type: [string, 'null']
+          description: Puede ser null en inscripciones legacy embebidas.
+        courseId:
+          type: string
+        studentId:
+          type: string
+        student:
+          oneOf:
+            - $ref: '#/components/schemas/EnrollmentStudent'
+            - type: 'null'
+        grade:
+          type: [number, 'null']
+        attendance:
+          type: [number, 'null']
+        source:
+          type: string
+          enum: [enrollment, embedded]
+        createdAt:
+          type: [string, 'null']
+          format: date-time
+        updatedAt:
+          type: [string, 'null']
+          format: date-time
+
+    EnrollmentInput:
+      type: object
+      additionalProperties: true
+      description: Enviar exactamente uno de studentId, email o matricula.
+      properties:
+        studentId:
+          type: string
+          maxLength: 200
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        matricula:
+          type: string
+          maxLength: 30
+
+    EnrollmentDeleteResult:
+      type: object
+      required: [courseId, studentId, enrollmentIds, removedFromEmbedded, deletedAt]
+      properties:
+        courseId:
+          type: string
+        studentId:
+          type: string
+        enrollmentIds:
+          type: array
+          items:
+            type: string
+        removedFromEmbedded:
+          type: boolean
+        deletedAt:
+          type: string
+          format: date-time
+
+    Task:
+      type: object
+      required:
+        [id, courseId, teacherId, title, description, dueDate, maxScore, attachmentUrl, createdAt, updatedAt, isDeleted]
+      properties:
+        id:
+          type: string
+        courseId:
+          type: string
+        teacherId:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        dueDate:
+          type: [string, 'null']
+          format: date-time
+        maxScore:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1000
+        attachmentUrl:
+          type: [string, 'null']
+          format: uri
+        createdAt:
+          type: [string, 'null']
+          format: date-time
+        updatedAt:
+          type: [string, 'null']
+          format: date-time
+        isDeleted:
+          type: boolean
+        courseName:
+          type: [string, 'null']
+        teacherName:
+          type: [string, 'null']
+
+    TaskInput:
+      type: object
+      required: [courseId, title]
+      additionalProperties: true
+      properties:
+        courseId:
+          type: string
+          maxLength: 200
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: [string, 'null']
+          maxLength: 5000
+        dueDate:
+          type: [string, 'null']
+          format: date-time
+        maxScore:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1000
+          default: 10
+        attachmentUrl:
+          type: [string, 'null']
+          format: uri
+          maxLength: 2048
+          description: Solo http o https.
+
+    TaskUpdateInput:
+      type: object
+      additionalProperties: true
+      description: Al menos un campo. Enviar courseId produce COURSE_IMMUTABLE.
+      properties:
+        courseId:
+          type: string
+          description: No modificable.
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: [string, 'null']
+          maxLength: 5000
+        dueDate:
+          type: [string, 'null']
+          format: date-time
+        maxScore:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1000
+        attachmentUrl:
+          type: [string, 'null']
+          format: uri
+          maxLength: 2048
+
+    StudentTask:
+      allOf:
+        - $ref: '#/components/schemas/Task'
+        - type: object
+          required:
+            [hasSubmitted, submissionStatus, submissionId, submissionFileName, grade, submittedAt, isLate]
+          properties:
+            hasSubmitted:
+              type: boolean
+            submissionStatus:
+              type: string
+              enum: [pending, overdue, submitted, late, graded]
+            submissionId:
+              type: [string, 'null']
+            submissionFileName:
+              type: [string, 'null']
+            grade:
+              type: [number, 'null']
+            submittedAt:
+              type: [string, 'null']
+              format: date-time
+            isLate:
+              type: boolean
+
+    Submission:
+      type: object
+      required:
+        [id, assignmentId, studentId, fileUrl, storagePath, fileName, mimeType, size, submittedAt, grade, feedback, gradedAt, gradedBy, isLate, status, isDeleted]
+      properties:
+        id:
+          type: string
+        assignmentId:
+          type: string
+        studentId:
+          type: string
+        fileUrl:
+          type: [string, 'null']
+          format: uri
+          description: URL firmada temporal en archivos internos.
+        storagePath:
+          type: [string, 'null']
+        fileName:
+          type: [string, 'null']
+        mimeType:
+          type: [string, 'null']
+        size:
+          type: [integer, 'null']
+          format: int64
+        submittedAt:
+          type: [string, 'null']
+          format: date-time
+        grade:
+          type: [number, 'null']
+        feedback:
+          type: string
+        gradedAt:
+          type: [string, 'null']
+          format: date-time
+        gradedBy:
+          type: [string, 'null']
+        isLate:
+          type: boolean
+        status:
+          type: string
+          enum: [submitted, graded]
+        isDeleted:
+          type: boolean
+        student:
+          $ref: '#/components/schemas/EnrollmentStudent'
+        studentName:
+          type: [string, 'null']
+        studentEmail:
+          type: [string, 'null']
+        studentMatricula:
+          type: [string, 'null']
+
+    SubmissionUploadResult:
+      allOf:
+        - $ref: '#/components/schemas/Submission'
+        - type: object
+          required: [tareaId, alumnoId, esReentrega]
+          properties:
+            tareaId:
+              type: string
+            alumnoId:
+              type: string
+            esReentrega:
+              type: boolean
+
+    GradeInput:
+      type: object
+      required: [grade]
+      additionalProperties: true
+      properties:
+        grade:
+          type: number
+          minimum: 0
+          maximum: 1000
+          description: También debe ser menor o igual al maxScore de la tarea.
+        feedback:
+          type: [string, 'null']
+          maxLength: 2000
+
+    Grade:
+      type: object
+      required:
+        [id, assignmentId, assignmentTitle, assignmentDeleted, courseId, courseName, fileName, submittedAt, grade, maxScore, gradeSobre10, feedback, gradedAt, isLate, status]
+      properties:
+        id:
+          type: string
+        assignmentId:
+          type: string
+        assignmentTitle:
+          type: string
+        assignmentDeleted:
+          type: boolean
+        courseId:
+          type: string
+        courseName:
+          type: string
+        fileName:
+          type: [string, 'null']
+        submittedAt:
+          type: [string, 'null']
+          format: date-time
+        grade:
+          type: number
+        maxScore:
+          type: number
+        gradeSobre10:
+          type: number
+          description: Nota normalizada a escala 0-10.
+        feedback:
+          type: string
+        gradedAt:
+          type: [string, 'null']
+          format: date-time
+        isLate:
+          type: boolean
+        status:
+          type: string
+          const: graded
+
+    GradeSummary:
+      type: object
+      required: [total, promedioSobre10, porCurso]
+      properties:
+        total:
+          type: integer
+        promedioSobre10:
+          type: number
+        porCurso:
+          type: array
+          items:
+            type: object
+            required: [courseId, courseName, total, promedioSobre10]
+            properties:
+              courseId:
+                type: string
+              courseName:
+                type: string
+              total:
+                type: integer
+              promedioSobre10:
+                type: number
+
+    LibraryResource:
+      type: object
+      required:
+        [id, title, description, type, courseId, courseName, courseSubject, uploadedBy, teacherName, fileUrl, coverUrl, storagePath, fileName, mimeType, size, format, createdAt, updatedAt, isDeleted]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        courseId:
+          type: string
+        courseName:
+          type: [string, 'null']
+        courseSubject:
+          type: [string, 'null']
+        uploadedBy:
+          type: [string, 'null']
+        teacherName:
+          type: [string, 'null']
+        fileUrl:
+          type: [string, 'null']
+          format: uri
+          description: URL firmada si es archivo propio; enlace original si es externo.
+        coverUrl:
+          type: [string, 'null']
+          format: uri
+        storagePath:
+          type: [string, 'null']
+        fileName:
+          type: [string, 'null']
+        mimeType:
+          type: [string, 'null']
+        size:
+          type: [integer, 'null']
+          format: int64
+        format:
+          type: [string, 'null']
+        createdAt:
+          type: [string, 'null']
+          format: date-time
+        updatedAt:
+          type: [string, 'null']
+          format: date-time
+        isDeleted:
+          type: boolean
+
+    LibraryResourceInput:
+      type: object
+      required: [courseId, title]
+      additionalProperties: true
+      description: Enviar fileUrl para recursos externos; no enviar archivo en JSON.
+      properties:
+        courseId:
+          type: string
+          maxLength: 200
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: [string, 'null']
+          maxLength: 5000
+        type:
+          type: [string, 'null']
+          maxLength: 50
+        fileUrl:
+          type: [string, 'null']
+          format: uri
+          maxLength: 2048
+          description: Solo http o https.
+        coverUrl:
+          type: [string, 'null']
+          format: uri
+          maxLength: 2048
+          description: Solo http o https.
+        fileName:
+          type: [string, 'null']
+          maxLength: 255
+        mimeType:
+          type: [string, 'null']
+          maxLength: 200
+        size:
+          type: [integer, 'null']
+          format: int64
+          minimum: 0
+        format:
+          type: [string, 'null']
+          maxLength: 20
+          pattern: '^[a-zA-Z0-9._-]+$'
+
+    LibraryResourceMultipartInput:
+      type: object
+      required: [courseId, title, archivo]
+      additionalProperties: true
+      properties:
+        courseId:
+          type: string
+          maxLength: 200
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 5000
+        type:
+          type: string
+          maxLength: 50
+        coverUrl:
+          type: string
+          format: uri
+          maxLength: 2048
+        fileName:
+          type: string
+          maxLength: 255
+        mimeType:
+          type: string
+          maxLength: 200
+        size:
+          type: integer
+          format: int64
+          minimum: 0
+        format:
+          type: string
+          maxLength: 20
+          pattern: '^[a-zA-Z0-9._-]+$'
+        archivo:
+          type: string
+          format: binary
+          description: Obligatorio si no se envía fileUrl externa.
