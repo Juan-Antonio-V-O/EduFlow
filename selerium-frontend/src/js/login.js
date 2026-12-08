@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggleBtn = document.getElementById("toggle-password");
   const statusText = document.getElementById("status");
   const schoolLoginBtn = document.getElementById("school-login");
+  const submitBtn = loginForm
+    ? loginForm.querySelector('button[type="submit"]')
+    : null;
 
   // 1. Mostrar / Ocultar Contraseña
   if (toggleBtn && passwordInput) {
@@ -39,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // Feedback visual de carga
       showStatus("Verificando credenciales con Selerium...", false);
 
-      const submitBtn = loginForm.querySelector("button[type=\"submit\"]");
       if (window.SeleriumUI) {
         window.SeleriumUI.setButtonLoading(submitBtn, true, "Entrando…");
       } else if (submitBtn) {
@@ -119,6 +121,40 @@ document.addEventListener("DOMContentLoaded", () => {
     statusText.textContent = message;
     statusText.className = isError ? "status error" : "status";
   }
+
+  /**
+   * La página puede volver desde la caché del navegador (bfcache) con el
+   * botón bloqueado, el spinner de "Entrando…" y las credenciales escritas.
+   * Al salir o restaurar la página dejamos el formulario limpio y usable.
+   */
+  function restablecerFormulario() {
+    showStatus("", false);
+
+    if (window.SeleriumUI) {
+      window.SeleriumUI.setButtonLoading(submitBtn, false);
+    } else if (submitBtn) {
+      submitBtn.disabled = false;
+    }
+
+    if (identifierInput) identifierInput.value = "";
+    if (passwordInput) {
+      passwordInput.value = "";
+      passwordInput.type = "password";
+    }
+
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-label", "Mostrar contraseña");
+      toggleBtn.innerHTML =
+        '<svg class="icon" aria-hidden="true"><use href="#eye-off"/></svg>';
+    }
+  }
+
+  // pagehide deja una copia limpia antes de que el navegador la guarde.
+  // pageshow cubre a quienes restauran el DOM sin ejecutar pagehide.
+  window.addEventListener("pagehide", restablecerFormulario);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restablecerFormulario();
+  });
 });
 
 // Los modales de privacidad y soporte se gestionan desde shared/ui.js:

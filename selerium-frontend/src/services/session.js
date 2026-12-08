@@ -17,6 +17,31 @@
   const USER_KEY = 'user';
   const ACTIVATION_USER_KEY = 'activationUserId';
   const ACTIVATION_EMAIL_KEY = 'activationEmail';
+  const LOGOUT_MARK_KEY = 'selerium:logoutMark';
+
+  /**
+   * Marca compartida entre pestañas para invalidar copias que el navegador
+   * guarda en la caché de historial (bfcache).
+   *
+   * sessionStorage se restaura junto con la entrada del historial, así que no
+   * sirve para detectar un logout ocurrido después de cachear la página.
+   */
+  function getLogoutMark() {
+    try {
+      return localStorage.getItem(LOGOUT_MARK_KEY) || '0';
+    } catch (error) {
+      return '0';
+    }
+  }
+
+  function markLogout() {
+    try {
+      localStorage.setItem(LOGOUT_MARK_KEY, String(Date.now()));
+    } catch (error) {
+      // Sin localStorage el logout normal sigue funcionando; solo se pierde
+      // la invalidación de páginas restauradas desde bfcache.
+    }
+  }
 
   /**
    * Guarda la respuesta completa de POST /api/auth/login.
@@ -74,11 +99,17 @@
   }
 
   function clearSession() {
+    const teniaToken = Boolean(sessionStorage.getItem(TOKEN_KEY));
+
     sessionStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(TOKEN_TYPE_KEY);
     sessionStorage.removeItem(USER_KEY);
     sessionStorage.removeItem(ACTIVATION_USER_KEY);
     sessionStorage.removeItem(ACTIVATION_EMAIL_KEY);
+
+    // Solo invalidamos las copias cacheadas si de verdad había una sesión.
+    // Así, abrir una vista protegida sin sesión no afecta a otras pestañas.
+    if (teniaToken) markLogout();
   }
 
   window.SeleriumSession = {
@@ -89,5 +120,6 @@
     getRole,
     isAuthenticated,
     clearSession,
+    getLogoutMark,
   };
 })();

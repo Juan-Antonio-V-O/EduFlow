@@ -104,6 +104,22 @@
     return;
   }
 
+  // Al volver con Atrás/Adelante, el navegador puede restaurar esta página
+  // desde su caché (bfcache) con el DOM y el sessionStorage antiguos. La
+  // marca de logout nos dice si la sesión se cerró después de cachearla.
+  const marcaLogoutAlCargar = SeleriumSession.getLogoutMark();
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+
+    if (
+      !SeleriumSession.isAuthenticated() ||
+      SeleriumSession.getLogoutMark() !== marcaLogoutAlCargar
+    ) {
+      irAlLogin();
+    }
+  });
+
   window.SeleriumAuthReady = (async function () {
     try {
       const respuesta = await SeleriumAPI.get('/api/auth/me');
